@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Melayu Arab Darjah 2 V1.8.21 — Semakan Selepas Intervensi</title>
+<title>Melayu Arab Darjah 2 V1.8.27 — RPH DOCX sebenar</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -66,6 +66,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .schoolList{background:#20351f;border-radius:12px;padding:10px;margin:8px 0}.schoolItem{display:flex;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #ffffff22;font-size:14px}
 .schoolNote{font-size:12px;color:#ffe9a8;line-height:1.5}
 </style>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 </head>
 <body>
 <div id="scene"></div>
@@ -815,7 +816,7 @@ function ar2AutoTask(code){const d=ar2FindSP(code);if(!d)return;const skill=code
 4. Semak jawapan dan hantar tugasan.`;const success=`Kriteria kejayaan: Murid melaksanakan kemahiran “${d.spText}” pada sekurang-kurangnya 5 item. Guru menyemak ketepatan berdasarkan bukti yang dihantar.`;const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val;};set('taskSK',d.sk);set('taskTitle',title);set('taskObjective',objective);set('taskActivity',String(activity));set('taskInstructions',steps);set('taskSuccess',success);const skText=document.getElementById('taskSKText');if(skText)skText.textContent='SK '+d.sk+': '+d.skText;const spText=document.getElementById('taskSPText');if(spText)spText.textContent='SP '+d.sp+': '+d.spText;}
 function rphDateSetup(){const d=document.getElementById('rphDate');if(!d)return;const now=new Date();const iso=x=>{const z=new Date(x.getTime()-x.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};d.min=iso(now);const max=new Date(now);max.setFullYear(max.getFullYear()+5);d.max=iso(max);d.value=iso(now);const show=()=>{const x=new Date(d.value+'T12:00:00');document.getElementById('rphDay').textContent='اليوم: '+x.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};d.onchange=show;show();}
 function rphDrawAttendance(){const cl=document.getElementById('rphClass')?.value;const code=document.getElementById('activeTeacher')?.value;const box=document.getElementById('rphAttendance');if(!box)return;const c=schoolData.classes.find(x=>x.name===cl&&x.teacherCode===code);const members=(c?.studentCodes||[]).map(id=>schoolData.users.find(u=>u.code===id)).filter(Boolean);box.innerHTML=members.length?members.map(st=>`<div class="schoolItem"><b>${escSchool(st.name)}</b><select class="schoolField" data-rph-att="${escSchool(st.code)}"><option value="">Pilih status</option><option value="Hadir">Hadir</option><option value="Tidak hadir">Tidak hadir</option></select></div>`).join(''):'<p class="small">Tiada murid dalam kelas ini. Masukkan murid melalui senarai ahli kelas dahulu.</p>';}
-function rphArabicDoc(){
+async function rphArabicDoc(){
  const teacher=schoolData.users.find(u=>u.code===document.getElementById('activeTeacher')?.value);
  const cl=document.getElementById('rphClass')?.value;
  const date=document.getElementById('rphDate')?.value;
@@ -824,8 +825,7 @@ function rphArabicDoc(){
  const sp=document.getElementById('taskSP')?.value;
  const d=ar2FindSP(sp);
  const theme=document.getElementById('taskTheme')?.selectedOptions[0]?.textContent||'';
- const activity=document.getElementById('taskActivity');
- const activityText=activity?.selectedOptions[0]?.textContent||'';
+ const activityText=document.getElementById('taskActivity')?.selectedOptions[0]?.textContent||'';
  const title=document.getElementById('taskTitle')?.value||'';
  const objective=document.getElementById('taskObjective')?.value||'';
  const instructions=document.getElementById('taskInstructions')?.value||'';
@@ -837,6 +837,7 @@ function rphArabicDoc(){
  if(!roster.length){alert('Kelas ini belum mempunyai murid. Masukkan murid ke kelas dahulu.');return;}
  if(!statuses.length||statuses.some(x=>!x.value)){alert('Sila tetapkan status kehadiran setiap murid.');return;}
  if(!start||!end||end<=start){alert('Masa tamat mesti selepas masa mula.');return;}
+ if(!window.docx){alert('Pustaka dokumen Word belum dapat dimuatkan. Semak sambungan internet dan cuba semula.');return;}
  const attendance=statuses.map(x=>({name:roster.find(u=>u.code===x.dataset.rphAtt)?.name||x.dataset.rphAtt,status:x.value}));
  const dt=new Date(date+'T12:00:00');
  const dateAr=dt.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -844,50 +845,32 @@ function rphArabicDoc(){
  const arabObjective='أن يكون التلميذ قادراً على '+(sp.startsWith('1.')?'الاستماع والتحدث':sp.startsWith('2.')?'القراءة':'الكتابة')+' وفق معيار التعلم المحدد، مع إنجاز خمسة تدريبات على الأقل.';
  const arabSteps=sp.startsWith('1.')?['يستمع التلميذ إلى نطق الكلمات باللغة العربية.','يكرر التلميذ الكلمات بعد سماع النموذج.','ينطق التلميذ خمس كلمات على الأقل.','يسجل التلميذ صوته ويرسل الدليل إلى المعلم.']:sp.startsWith('2.')?['ينظر التلميذ إلى الكلمات العربية المعروضة.','يقرأ التلميذ الكلمات بصوت واضح.','يطابق التلميذ الكلمات بالصور أو المعاني.','يكمل التلميذ التدريبات ويرسل الإجابة.']:['يلاحظ التلميذ نموذج الكتابة.','ينسخ الحروف أو الكلمات أو العبارات وفق المثال.','يراجع التلميذ شكل الحروف وترتيبها.','يرسل التلميذ عمله إلى المعلم.'];
  const reflection=document.getElementById('rphReflection')?.value||'يُستكمل بعد تنفيذ الدرس بناءً على الأدلة الفعلية.';
- // RTF is a genuine Word-readable editable document format; unlike the previous HTML renamed .doc.
- const rtfEsc=v=>{let out='';for(const ch of String(v??'')){const cp=ch.codePointAt(0);if(cp===92)out+='\\\\';else if(cp===123)out+='\\{';else if(cp===125)out+='\\}';else if(cp===10)out+='\\line ';else if(cp>=32&&cp<=126)out+=ch;else{const units=ch.length===2?[ch.charCodeAt(0),ch.charCodeAt(1)]:[ch.charCodeAt(0)];for(const u of units)out+='\\u'+(u>32767?u-65536:u)+'?';}}return out;};
- const para=(text,opts='')=>`\pard${opts} ${rtfEsc(text)}\par
-`;
- let body='';
- body+=para('خطة الدرس اليومية','\qc\b\fs34');
- body+=para('RANCANGAN PENGAJARAN HARIAN · BAHASA ARAB TAHUN 2','\qc\b\fs26');
- body+=para('Maklumat PdP','\b\fs26');
- body+=para('Nama sekolah: '+(schoolData.school||''));
- body+=para('Nama guru: '+(teacher?.name||''));
- body+=para('Tarikh: '+dateAr+' ('+dayMs+', '+date+')');
- body+=para('Masa: '+start+' hingga '+end);
- body+=para('Kelas: '+cl);
- body+=para('Tema: '+theme);
- body+=para('Kemahiran / Aktiviti: '+activityText);
- body+=para('Tajuk tugasan: '+title);
- body+=para('المعايير التعليمية','\qc\b\fs28');
- body+=para('معيار المحتوى (SK): '+d.sk+' — '+d.skText,'\rtlpar\qr');
- body+=para('معيار التعلم (SP): '+d.sp+' — '+d.spText,'\rtlpar\qr');
- body+=para('أهداف التعلم','\qc\b\fs28');
- body+=para(arabObjective,'\rtlpar\qr');
- body+=para('Objektif pembelajaran (boleh disesuaikan): '+objective);
- body+=para('الأنشطة التعليمية وخطوات الدرس','\qc\b\fs28');
- arabSteps.forEach((x,i)=>body+=para((i+1)+'. '+x,'\rtlpar\qr'));
- body+=para('Arahan guru: '+instructions);
- body+=para('معايير النجاح والتقييم','\qc\b\fs28');
- body+=para(success,'\rtlpar\qr');
- body+=para('Kehadiran murid','\b\fs26');
- attendance.forEach((a,i)=>body+=para((i+1)+'. '+a.name+' — '+(a.status==='Hadir'?'Hadir / حاضر':'Tidak hadir / غائب')));
- body+=para('التأمل بعد الدرس','\qc\b\fs28');
- body+=para(reflection,'\rtlpar\qr');
- body+=para('Catatan refleksi hendaklah disemak dan dilengkapkan selepas PdP berdasarkan bukti sebenar.');
- const rtf=String.raw`{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 Arial;}{\f1 Arial;}}\viewkind4\uc1\f0\fs22
-${body}}`;
- const fileName=`RPH_Bahasa_Arab_Tahun2_${date}.rtf`;
- const blob=new Blob([rtf],{type:'application/rtf;charset=utf-8'});
- const file=new File([blob],fileName,{type:'application/rtf'});
- /* Android: buka helaian kongsi sistem supaya pengguna boleh terus memilih Microsoft Word. */
- if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-   navigator.share({files:[file],title:'RPH Bahasa Arab Tahun 2',text:'Buka dokumen ini dengan Microsoft Word.'}).catch(err=>{if(err&&err.name!=='AbortError')alert('Tidak dapat membuka menu aplikasi. Sila cuba jana semula.');});
- }else{
-   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
-   alert('Menu Buka dengan aplikasi tidak disokong oleh pelayar ini. Fail RPH telah dimuat turun; buka fail itu dan pilih Word.');
- }
+ const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=window.docx;
+ const paras=[];
+ const add=(text,{rtl=false,bold=false,size=24,center=false}={})=>paras.push(new Paragraph({bidirectional:rtl,alignment:center?AlignmentType.CENTER:(rtl?AlignmentType.RIGHT:AlignmentType.LEFT),spacing:{after:120},children:[new TextRun({text:String(text??''),bold,size,font:'Arial',rightToLeft:rtl})]}));
+ const heading=(text,rtl=false)=>{paras.push(new Paragraph({bidirectional:rtl,alignment:rtl?AlignmentType.RIGHT:AlignmentType.LEFT,heading:HeadingLevel.HEADING_2,spacing:{before:220,after:120},children:[new TextRun({text,bold:true,size:28,font:'Arial',rightToLeft:rtl})]}));};
+ add('خطة الدرس اليومية',{rtl:true,bold:true,size:34,center:true});
+ add('RANCANGAN PENGAJARAN HARIAN · BAHASA ARAB TAHUN 2',{bold:true,size:28,center:true});
+ heading('معلومات الدرس',true);
+ add('Nama sekolah: '+(schoolData.school||'')); add('Nama guru: '+(teacher?.name||''));
+ add('Tarikh: '+dateAr+' ('+dayMs+', '+date+')'); add('Masa: '+start+' hingga '+end); add('Kelas: '+cl);
+ add('Tema: '+theme); add('Kemahiran / Aktiviti: '+activityText); add('Tajuk tugasan: '+title);
+ heading('المعايير التعليمية',true);
+ add('معيار المحتوى (SK): '+d.sk+' — '+d.skText,{rtl:true});
+ add('معيار التعلم (SP): '+d.sp+' — '+d.spText,{rtl:true});
+ heading('أهداف التعلم',true); add(arabObjective,{rtl:true}); add('Objektif pembelajaran: '+objective);
+ heading('الأنشطة التعليمية وخطوات الدرس',true); arabSteps.forEach((x,i)=>add((i+1)+'. '+x,{rtl:true}));
+ add('Arahan guru: '+instructions);
+ heading('معايير النجاح والتقييم',true); add(success,{rtl:true});
+ heading('الحضور'); attendance.forEach((a,i)=>add((i+1)+'. '+a.name+' — '+(a.status==='Hadir'?'Hadir / حاضر':'Tidak hadir / غائب')));
+ heading('التأمل بعد الدرس',true); add(reflection,{rtl:true});
+ add('Catatan refleksi hendaklah disemak dan dilengkapkan selepas PdP berdasarkan bukti sebenar.');
+ const doc=new Document({sections:[{properties:{},children:paras}]});
+ const blob=await Packer.toBlob(doc);
+ const fileName=`RPH_Bahasa_Arab_Tahun2_${date}.docx`;
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ alert('Dokumen Word (.docx) telah dijana dan dimuat turun. Tekan notifikasi muat turun atau buka fail tersebut daripada Downloads untuk membukanya dalam Microsoft Word.');
 }
 function renderRole(){
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
