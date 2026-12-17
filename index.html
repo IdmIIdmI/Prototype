@@ -824,64 +824,62 @@ async function rphArabicDoc(){
  const end=document.getElementById('rphEnd')?.value;
  const sp=document.getElementById('taskSP')?.value;
  const d=ar2FindSP(sp);
- const theme=document.getElementById('taskTheme')?.selectedOptions[0]?.textContent||'';
- const activityText=document.getElementById('taskActivity')?.selectedOptions[0]?.textContent||'';
- const title=document.getElementById('taskTitle')?.value||'';
- const objective=document.getElementById('taskObjective')?.value||'';
- const instructions=document.getElementById('taskInstructions')?.value||'';
- const success=document.getElementById('taskSuccess')?.value||'';
+ const themeCode=document.getElementById('taskTheme')?.selectedIndex??0;
+ const activityCode=document.getElementById('taskActivity')?.value||'1';
  const classObj=schoolData.classes.find(x=>x.name===cl&&x.teacherCode===teacher?.code);
  const roster=(classObj?.studentCodes||[]).map(id=>schoolData.users.find(u=>u.code===id)).filter(Boolean);
  const statuses=[...document.querySelectorAll('[data-rph-att]')];
- if(!date||!cl||!d){alert('Pilih tarikh, kelas dan Standard Pembelajaran dahulu.');return;}
- if(!roster.length){alert('Kelas ini belum mempunyai murid. Masukkan murid ke kelas dahulu.');return;}
- if(!statuses.length||statuses.some(x=>!x.value)){alert('Sila tetapkan status kehadiran setiap murid.');return;}
- if(!start||!end||end<=start){alert('Masa tamat mesti selepas masa mula.');return;}
- if(!window.docx){alert('Pustaka dokumen Word belum dapat dimuatkan. Semak sambungan internet dan cuba semula.');return;}
- const attendance=statuses.map(x=>({name:roster.find(u=>u.code===x.dataset.rphAtt)?.name||x.dataset.rphAtt,status:x.value}));
+ if(!date||!cl||!d){alert('يرجى اختيار التاريخ والصف ومعيار التعلم.');return;}
+ if(!roster.length){alert('لا يوجد تلاميذ في هذا الصف.');return;}
+ if(!statuses.length||statuses.some(x=>!x.value)){alert('يرجى تحديد حالة الحضور لجميع التلاميذ.');return;}
+ if(!start||!end||end<=start){alert('يجب أن يكون وقت الانتهاء بعد وقت البداية.');return;}
+ if(!window.docx){alert('تعذر تحميل مكتبة إنشاء مستند Word. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.');return;}
+ const attendance=statuses.map(x=>({name:roster.find(u=>u.code===x.dataset.rphAtt)?.name||'',status:x.value}));
  const dt=new Date(date+'T12:00:00');
  const dateAr=dt.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- const dayMs=dt.toLocaleDateString('ms-MY',{weekday:'long'});
- const arabObjective='أن يكون التلميذ قادراً على '+(sp.startsWith('1.')?'الاستماع والتحدث':sp.startsWith('2.')?'القراءة':'الكتابة')+' وفق معيار التعلم المحدد، مع إنجاز خمسة تدريبات على الأقل.';
- const arabSteps=sp.startsWith('1.')?['يستمع التلميذ إلى نطق الكلمات باللغة العربية.','يكرر التلميذ الكلمات بعد سماع النموذج.','ينطق التلميذ خمس كلمات على الأقل.','يسجل التلميذ صوته ويرسل الدليل إلى المعلم.']:sp.startsWith('2.')?['ينظر التلميذ إلى الكلمات العربية المعروضة.','يقرأ التلميذ الكلمات بصوت واضح.','يطابق التلميذ الكلمات بالصور أو المعاني.','يكمل التلميذ التدريبات ويرسل الإجابة.']:['يلاحظ التلميذ نموذج الكتابة.','ينسخ الحروف أو الكلمات أو العبارات وفق المثال.','يراجع التلميذ شكل الحروف وترتيبها.','يرسل التلميذ عمله إلى المعلم.'];
- const reflection=document.getElementById('rphReflection')?.value||'يُستكمل بعد تنفيذ الدرس بناءً على الأدلة الفعلية.';
+ const themeAr=['الأَدَوَاتُ الدِّرَاسِيَّةُ','التَّعَارُفُ','الأُسْرَةُ','أَعْضَاءُ الْجِسْمِ'][themeCode]||'الأَدَوَاتُ الدِّرَاسِيَّةُ';
+ const activityAr=({'1':'نُطْقُ الْمُفْرَدَاتِ','2':'نُطْقُ الْمُفْرَدَاتِ وَتَكْوِينُ الْجُمَلِ','3':'السُّؤَالُ وَالْجَوَابُ: مَا هَذَا؟','4':'الأَعْدَادُ مِنْ وَاحِدٍ إِلَى عِشْرِينَ','5':'التَّدْرِيبَاتُ وَالاخْتِبَارُ'})[activityCode]||'التَّدْرِيبَاتُ اللُّغَوِيَّةُ';
+ const skArabic={'1.1':'الاستماع إلى أصوات الحروف الهجائية وتمييزها ونطقها','1.2':'الاستماع إلى المقاطع الصوتية ونطقها في مواقع الكلمة المختلفة','1.3':'الاستماع إلى المفردات ونطقها وفق الموضوعات المحددة','1.4':'الاستماع إلى العبارات ونطقها وفق الموضوعات المحددة','1.5':'الاستماع إلى الأعداد من أحد عشر إلى عشرين ونطقها','2.1':'قراءة الحروف الهجائية في مواقعها المختلفة قراءة صحيحة','2.2':'قراءة المقاطع الصوتية في الكلمات قراءة صحيحة','2.3':'قراءة المفردات وفق الموضوعات المحددة قراءة صحيحة','2.4':'قراءة العبارات وفق الموضوعات المحددة قراءة صحيحة','2.5':'قراءة الأعداد من أحد عشر إلى عشرين قراءة صحيحة','3.1':'نسخ الحروف الهجائية متصلة ومنفصلة نسخًا صحيحًا','3.2':'نسخ المقاطع الصوتية في الكلمات نسخًا صحيحًا','3.3':'نسخ المفردات وفق الموضوعات المحددة نسخًا صحيحًا','3.4':'نسخ العبارات وفق الموضوعات المحددة نسخًا صحيحًا','3.5':'نسخ الأعداد من أحد عشر إلى عشرين نسخًا صحيحًا'};
+ const spArabic={'1.1.1':'تقليد أصوات الحروف المسموعة وتكرارها ونطقها','1.1.2':'تحديد أصوات الحروف المسموعة','1.1.3':'التمييز بين أصوات الحروف المسموعة','1.1.4':'تكوين الحروف المسموعة','1.2.1':'تقليد المقاطع المسموعة وتكرارها ونطقها','1.2.2':'تحديد المقاطع المسموعة','1.2.3':'التمييز بين المقاطع المسموعة','1.3.1':'تقليد المفردات وتكرارها ونطقها','1.3.2':'حفظ المفردات المسموعة وتسميعها','1.3.3':'تحديد المفردات المسموعة','1.3.4':'التمييز بين المفردات المسموعة','1.3.5':'تكوين المفردات من الحروف المسموعة','1.3.6':'إنتاج ملصق ودفتر قصاصات للمفردات المسموعة','1.4.1':'الاستماع إلى العبارات وتقليدها وتكرارها ونطقها بالتنغيم الصحيح','1.4.2':'حفظ العبارات المسموعة وتسميعها','1.4.3':'تحديد العبارات المسموعة','1.4.4':'التمييز بين العبارات المسموعة','1.4.5':'تمثيل العبارات المسموعة تمثيلًا عفويًا','1.5.1':'الاستماع إلى الأعداد وتكرارها ونطقها','1.5.2':'ترتيب الأعداد المسموعة شفهيًا','1.5.3':'التمييز بين الأعداد المسموعة','1.5.4':'تسميع الأعداد المحفوظة والعد من ١١ إلى ٢٠','2.3.1':'تقليد المفردات وتكرارها وقراءتها','2.3.2':'تهجئة المفردات','2.3.3':'تحديد المفردات المقروءة','2.3.4':'التمييز بين المفردات المقروءة','2.4.1':'تقليد العبارات وتكرارها وقراءتها بالتنغيم الصحيح','2.5.1':'تقليد الأعداد وتكرارها وقراءتها','3.1.1':'نسخ الحروف الهجائية متصلة ومنفصلة نسخًا صحيحًا','3.2.1':'نسخ المقاطع الصوتية في الكلمات نسخًا صحيحًا','3.3.1':'نسخ المفردات وفق الموضوعات المحددة نسخًا صحيحًا','3.4.1':'نسخ العبارات وفق الموضوعات المحددة نسخًا صحيحًا','3.5.1':'نسخ الأعداد من ١١ إلى ٢٠ نسخًا صحيحًا'};
+ const objective='أن يكون التلميذ قادرًا على '+(spArabic[sp]||'أداء المهارة اللغوية المحددة')+'، وأن ينجز خمسة تدريبات على الأقل بنجاح.';
+ const steps=sp.startsWith('1.')?['يستمع التلميذ إلى النموذج الصوتي للكلمات أو الحروف.','يكرر التلميذ ما يسمعه مرتين على الأقل.','ينطق التلميذ العناصر المستهدفة نطقًا واضحًا.','يحدد التلميذ الإجابة الصحيحة في النشاط التفاعلي.']:sp.startsWith('2.')?['ينظر التلميذ إلى الحروف أو الكلمات المعروضة.','يقرأ التلميذ العناصر المستهدفة قراءة جهرية.','يطابق التلميذ الكلمات بالصور المناسبة.','ينجز التلميذ التدريبات القرائية المحددة.']:['يلاحظ التلميذ نموذج الكتابة المعروض.','ينسخ التلميذ الحروف أو الكلمات وفق النموذج.','يراعي التلميذ اتجاه الكتابة وشكل الحروف واتصالها.','يراجع التلميذ عمله ويصحح الأخطاء.'];
+ const reflection=document.getElementById('rphReflection')?.value?.trim();
  const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=window.docx;
  const paras=[];
- const add=(text,{rtl=false,bold=false,size=24,center=false}={})=>paras.push(new Paragraph({bidirectional:rtl,alignment:center?AlignmentType.CENTER:(rtl?AlignmentType.RIGHT:AlignmentType.LEFT),spacing:{after:120},children:[new TextRun({text:String(text??''),bold,size,font:'Arial',rightToLeft:rtl})]}));
- const heading=(text,rtl=false)=>{paras.push(new Paragraph({bidirectional:rtl,alignment:rtl?AlignmentType.RIGHT:AlignmentType.LEFT,heading:HeadingLevel.HEADING_2,spacing:{before:220,after:120},children:[new TextRun({text,bold:true,size:28,font:'Arial',rightToLeft:rtl})]}));};
- add('خطة الدرس اليومية',{rtl:true,bold:true,size:34,center:true});
- add('RANCANGAN PENGAJARAN HARIAN · BAHASA ARAB TAHUN 2',{bold:true,size:28,center:true});
- heading('معلومات الدرس',true);
- add('Nama sekolah: '+(schoolData.school||'')); add('Nama guru: '+(teacher?.name||''));
- add('Tarikh: '+dateAr+' ('+dayMs+', '+date+')'); add('Masa: '+start+' hingga '+end); add('Kelas: '+cl);
- add('Tema: '+theme); add('Kemahiran / Aktiviti: '+activityText); add('Tajuk tugasan: '+title);
- heading('المعايير التعليمية',true);
- add('معيار المحتوى (SK): '+d.sk+' — '+d.skText,{rtl:true});
- add('معيار التعلم (SP): '+d.sp+' — '+d.spText,{rtl:true});
- heading('أهداف التعلم',true); add(arabObjective,{rtl:true}); add('Objektif pembelajaran: '+objective);
- heading('الأنشطة التعليمية وخطوات الدرس',true); arabSteps.forEach((x,i)=>add((i+1)+'. '+x,{rtl:true}));
- add('Arahan / langkah tugasan yang dipilih guru: '+(instructions||'Guru membimbing murid mengikut aktiviti yang dipilih dalam sistem.'));
- add('Langkah pelaksanaan PdP:',{bold:true});
- add('1. Set induksi: Guru memperkenalkan tema '+theme+' dan mengaitkannya dengan pengetahuan sedia ada murid.');
- add('2. Penerangan: Guru menerangkan objektif dan memperdengarkan / menunjukkan contoh bagi aktiviti '+activityText+'.');
- add('3. Aktiviti utama: Murid melaksanakan tugasan '+(title||theme)+' dengan mengikuti arahan: '+(instructions||'Arahan tugasan seperti yang ditetapkan guru dalam sistem.'));
- add('4. Bimbingan: Guru memantau respons murid dan memberi maklum balas serta-merta berdasarkan kesilapan yang dikenal pasti.');
- add('5. Penutup: Guru menyemak pencapaian berdasarkan kriteria kejayaan dan menetapkan tindakan susulan.');
- heading('معايير النجاح والتقييم',true); add(success,{rtl:true});
- heading('معايير النجاح والتقييم',true); add('Kriteria kejayaan: '+(success||'Guru menilai pencapaian berdasarkan objektif dan bukti aktiviti murid.'));
- heading('الحضور'); attendance.forEach((a,i)=>add((i+1)+'. '+a.name+' — '+(a.status==='Hadir'?'Hadir / حاضر':'Tidak hadir / غائب')));
- const taskEvidence=schoolData.tasks.filter(t=>t.teacherCode===teacher?.code&&t.className===cl);
- heading('Bukti pembelajaran dan tindakan susulan');
- add('Bilangan tugasan berkaitan kelas yang direkodkan dalam sistem: '+taskEvidence.length);
- add('Rekod bukti murid dan status penguasaan boleh disemak melalui bahagian Laporan Kelas dan Rekod Individu. RPH ini tidak menganggap murid menguasai kemahiran tanpa bukti.');
- heading('التأمل بعد الدرس',true); add(reflection,{rtl:true});
- add('Catatan refleksi hendaklah disemak dan dilengkapkan selepas PdP berdasarkan bukti sebenar.');
- const doc=new Document({sections:[{properties:{},children:paras}]});
+ const add=(text,{bold=false,size=24,center=false}={})=>paras.push(new Paragraph({bidirectional:true,alignment:center?AlignmentType.CENTER:AlignmentType.RIGHT,readingOrder:'rtl',spacing:{after:120},children:[new TextRun({text:String(text??''),bold,size,font:'Arial',rightToLeft:true})]}));
+ const heading=(text)=>paras.push(new Paragraph({bidirectional:true,alignment:AlignmentType.RIGHT,readingOrder:'rtl',heading:HeadingLevel.HEADING_2,spacing:{before:220,after:120},children:[new TextRun({text,bold:true,size:28,font:'Arial',rightToLeft:true})]}));
+ add('خُطَّةُ الدَّرْسِ الْيَوْمِيَّةُ',{bold:true,size:36,center:true});
+ add('مَادَّةُ اللُّغَةِ الْعَرَبِيَّةِ · الصَّفُّ الثَّانِي',{bold:true,size:28,center:true});
+ heading('بَيَانَاتُ الدَّرْسِ');
+ add('الْمَدْرَسَةُ: '+(schoolData.school||''));
+ add('الْمُعَلِّمُ: '+(teacher?.name||''));
+ add('التَّارِيخُ: '+dateAr); add('الْوَقْتُ: مِنْ '+start+' إِلَى '+end); add('الصَّفُّ: '+cl);
+ add('الْمَوْضُوعُ: '+themeAr); add('النَّشَاطُ: '+activityAr);
+ heading('مَعَايِيرُ التَّعْلِيمِ');
+ add('مِعْيَارُ الْمُحْتَوَى: '+d.sk+' — '+(skArabic[d.sk]||'المهارة اللغوية المحددة'));
+ add('مِعْيَارُ التَّعَلُّمِ: '+d.sp+' — '+(spArabic[d.sp]||'أداء المهارة المحددة'));
+ heading('أَهْدَافُ التَّعَلُّمِ'); add(objective);
+ heading('مَعَايِيرُ النَّجَاحِ');
+ add('١. أَنْ يُنْجِزَ التِّلْمِيذُ خَمْسَةَ تَدْرِيبَاتٍ عَلَى الْأَقَلِّ.');
+ add('٢. أَنْ يُؤَدِّيَ الْمَهَارَةَ الْمُسْتَهْدَفَةَ بِدِقَّةٍ.');
+ add('٣. أَنْ يُصَحِّحَ أَخْطَاءَهُ بَعْدَ التَّوْجِيهِ.');
+ heading('خُطُوَاتُ التَّدْرِيسِ وَالتَّعَلُّمِ');
+ add('١. التَّمْهِيدُ: يُعَرِّفُ الْمُعَلِّمُ التَّلَامِيذَ بِمَوْضُوعِ '+themeAr+' وَيَرْبِطُهُ بِخِبْرَاتِهِمُ السَّابِقَةِ.');
+ add('٢. الْعَرْضُ: يُقَدِّمُ الْمُعَلِّمُ الْمِثَالَ الصَّحِيحَ وَيُوَضِّحُ الْمَهَارَةَ الْمَطْلُوبَةَ.');
+ steps.forEach((x,i)=>add((['٣','٤','٥','٦'][i]||'')+'. '+x));
+ add('٧. النَّشَاطُ التَّطْبِيقِيُّ: يُنَفِّذُ التَّلَامِيذُ نَشَاطَ '+activityAr+' مِنْ خِلَالِ اللُّعْبَةِ التَّفَاعُلِيَّةِ.');
+ add('٨. التَّقْوِيمُ وَالْخِتَامُ: يَتَحَقَّقُ الْمُعَلِّمُ مِنْ تَحَقُّقِ الْأَهْدَافِ وَيُقَدِّمُ التَّغْذِيَةَ الرَّاجِعَةَ.');
+ heading('الْوَسَائِلُ التَّعْلِيمِيَّةُ'); add('اللُّعْبَةُ التَّعْلِيمِيَّةُ ثُلَاثِيَّةُ الْأَبْعَادِ، وَالصُّوَرُ، وَالْكَلِمَاتُ الْعَرَبِيَّةُ، وَالتَّسْجِيلَاتُ الصَّوْتِيَّةُ.');
+ heading('التَّقْوِيمُ'); add('الْمُلَاحَظَةُ الْمُبَاشِرَةُ، وَالأَسْئِلَةُ الشَّفَهِيَّةُ، وَنَتَائِجُ الْمُحَاوَلَاتِ فِي اللُّعْبَةِ.');
+ heading('الْحُضُورُ وَالْغِيَابُ'); attendance.forEach((a,i)=>add((i+1)+'۔ '+a.name+' — '+(a.status==='Hadir'?'حَاضِرٌ':'غَائِبٌ')));
+ heading('الْعِلَاجُ وَالإِثْرَاءُ'); add('الْعِلَاجُ: يُعِيدُ التِّلْمِيذُ التَّدْرِيبَ عَلَى الْمَهَارَةِ الَّتِي لَمْ يُتْقِنْهَا بِمُسَاعَدَةِ الصُّوَرِ وَالصَّوْتِ وَالتَّوْجِيهِ الْمُبَاشِرِ.'); add('الإِثْرَاءُ: يُنَفِّذُ التِّلْمِيذُ الْمُتْقِنُ تَدْرِيبَاتٍ إِضَافِيَّةً وَيُكَوِّنُ عِبَارَاتٍ قَصِيرَةً.');
+ heading('التَّأَمُّلُ بَعْدَ الدَّرْسِ'); add(reflection&&/[\u0600-\u06FF]/.test(reflection)?reflection:'يُسْتَكْمَلُ هَذَا الْقِسْمُ بَعْدَ تَنْفِيذِ الدَّرْسِ وَفْقَ أَدِلَّةِ التَّعَلُّمِ الْفِعْلِيَّةِ.');
+ add('مُلَاحَظَةٌ: يُحَدِّدُ الْمُعَلِّمُ مُسْتَوَى الإِتْقَانِ وَالإِجْرَاءَاتِ اللَّاحِقَةَ بَعْدَ مُرَاجَعَةِ أَدِلَّةِ التَّعَلُّمِ.');
+ const doc=new Document({sections:[{properties:{bidi:true},children:paras}]});
  const blob=await Packer.toBlob(doc);
- const fileName=`RPH_Bahasa_Arab_Tahun2_${date}.docx`;
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),60000);
- alert('Dokumen Word (.docx) telah dijana dan dimuat turun. Tekan notifikasi muat turun atau buka fail tersebut daripada Downloads untuk membukanya dalam Microsoft Word.');
+ const fileName=`خطة_درس_اللغة_العربية_${date}.docx`;
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ alert('تم إنشاء ملف Word باللغة العربية وتحميله.');
 }
 function renderRole(){
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
