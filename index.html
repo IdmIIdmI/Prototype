@@ -86,7 +86,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #arabskCloudModal #arabskSignIn{grid-column:1/-1;background:linear-gradient(135deg,#fff0a5,#ffd04f)!important;font-size:15px!important;min-height:54px}
 #arabskCloudModal #arabskSignUp{background:rgba(225,244,220,.12)!important;color:#f7f4df!important;border:1px solid rgba(225,244,220,.35)!important;box-shadow:none!important}
 #arabskCloudModal #arabskSignOut{background:rgba(255,190,175,.12)!important;color:#ffd4c9!important;border:1px solid rgba(255,190,175,.4)!important;box-shadow:none!important}
-#arabskCloudModal #arabskCloudMsg{display:block;min-height:18px;margin:12px 0;color:#ffe7a0;font-size:13px}
+#arabskCloudModal #arabskCloudMsg{display:block;min-height:34px;margin:12px 0;padding:9px 10px;border-radius:10px;background:#10281d;color:#ffe7a0;font-size:13px;line-height:1.45}#arabskCloudModal button:disabled{opacity:.55;filter:grayscale(.35)}
 #arabskCloudModal #arabskCloudChoice{padding:14px!important;border:1px solid rgba(255,225,122,.2);border-radius:16px;background:rgba(0,0,0,.14)}
 #arabskCloudModal #arabskCloudChoice .schoolBtn{margin:5px 0}
 #arabskCloudModal #arabskCloudClose{display:block;margin:18px auto 0!important;min-width:116px;border-radius:999px!important;background:rgba(255,255,255,.09)!important;color:#f5f0d9!important;border:1px solid rgba(255,255,255,.2)!important;padding:11px 22px!important}
@@ -1139,20 +1139,89 @@ function arabskCloudClient(){
  return arabskSupabase;
 }
 async function arabskActivityApi(action, extra={}){
- const c=arabskCloudClient(); const {data:{session},error}=await c.auth.getSession(); if(error)throw error;
- if(!session?.access_token)throw new Error('Sila log masuk akaun guru dahulu.');
- const res=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});
- const out=await res.json().catch(()=>({})); if(!res.ok||!out.success)throw new Error(out.message||'Gagal menyimpan tetapan aktiviti.'); return out;
+ const c=arabskCloudClient();
+ // Utamakan sesi yang baru dipulangkan oleh signInWithPassword; jika tiada, baca sesi tersimpan.
+ let session=arabskSession;
+ if(!session?.access_token){
+  const {data,error}=await c.auth.getSession();
+  if(error)throw error;
+  session=data.session;
+  arabskSession=session||null;
+ }
+ if(!session?.access_token)throw new Error('Sesi guru belum aktif. Buka LOG MASUK / SYNC ARABSK dan log masuk semula.');
+ const res=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},
+  body:JSON.stringify({action,...extra})
+ });
+ const out=await res.json().catch(()=>({}));
+ if(!res.ok||out.success===false)throw new Error(out.message||out.error||('Permintaan kawalan aktiviti gagal (HTTP '+res.status+').'));
+ return out;
 }
 async function arabskCloudGetSession(){const c=arabskCloudClient();const {data,error}=await c.auth.getSession();if(error)throw error;arabskSession=data.session;arabskCloudSetStatus(arabskSession?('log masuk: '+arabskSession.user.email):'belum log masuk');return arabskSession;}
 async function arabskCloudRead(){const c=arabskCloudClient();const {data,error}=await c.from('arabsk_cloud_backups').select('payload,updated_at').eq('owner_id',arabskSession.user.id).maybeSingle();if(error)throw error;return data;}
 async function arabskCloudWrite(){if(!arabskSession||arabskCloudBusy)return;arabskCloudBusy=true;try{const c=arabskCloudClient();const payload=JSON.parse(localStorage.getItem('ma_school_demo')||'{}');const {error}=await c.from('arabsk_cloud_backups').upsert({owner_id:arabskSession.user.id,payload,updated_at:new Date().toISOString()},{onConflict:'owner_id'});if(error)throw error;arabskCloudSetStatus('disimpan · '+new Date().toLocaleTimeString('ms-MY'));}catch(e){arabskCloudSetStatus('gagal simpan: '+(e.message||'ralat'));console.error('ArabSK cloud save:',e);throw e;}finally{arabskCloudBusy=false;}}
 function arabskQueueCloudSave(){if(!arabskSession)return;clearTimeout(arabskCloudTimer);arabskCloudTimer=setTimeout(()=>arabskCloudWrite(),1400);}
 async function arabskCloudAfterLogin(){const row=await arabskCloudRead();if(row){arabskCloudPending=row;document.getElementById('arabskCloudChoice').style.display='block';arabskCloudMessage('Sandaran ditemui, dikemas kini: '+new Date(row.updated_at).toLocaleString('ms-MY')+'. Pilih pulih atau simpan data peranti.');}else{document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Akaun berjaya disambungkan. Belum ada sandaran awan; data peranti semasa boleh disimpan.');await arabskCloudWrite();}}
-document.getElementById('arabskCloudOpen').onclick=async()=>{arabskCloudModal.style.display='block';try{await arabskCloudGetSession();if(arabskSession){await arabskCloudAfterLogin();await refreshRemoteActivityAccess();}}catch(e){arabskCloudMessage(e.message||String(e));}};
+document.getElementById('arabskCloudOpen').onclick=async()=>{
+ arabskCloudModal.style.display='block';
+ arabskCloudMessage('Menyemak sesi akaun guru…');
+ try{
+  await arabskCloudGetSession();
+  if(arabskSession){
+   arabskCloudSetStatus('log masuk: '+arabskSession.user.email);
+   await refreshRemoteActivityAccess();
+   try{await arabskCloudAfterLogin();}
+   catch(e){arabskCloudMessage('Log masuk berjaya, tetapi sandaran awan gagal dibaca: '+(e.message||String(e))+'. Kawalan aktiviti telah disemak.');}
+  }else{arabskCloudMessage('Belum log masuk. Masukkan e-mel dan kata laluan guru.');}
+ }catch(e){arabskCloudMessage('Gagal menyemak sesi: '+(e.message||String(e)));}
+};
 document.getElementById('arabskCloudClose').onclick=()=>arabskCloudModal.style.display='none';
-document.getElementById('arabskSignUp').onclick=async()=>{try{const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;if(!email||password.length<8)throw new Error('Masukkan e-mel sah dan kata laluan sekurang-kurangnya 8 aksara.');const {data,error}=await arabskCloudClient().auth.signUp({email,password});if(error)throw error;arabskSession=data.session;arabskCloudMessage(data.session?'Akaun didaftarkan dan log masuk.':'Akaun didaftarkan. Semak e-mel untuk pengesahan, kemudian log masuk.');if(arabskSession){await arabskCloudAfterLogin();await refreshRemoteActivityAccess();}}catch(e){arabskCloudMessage(e.message||String(e));}};
-document.getElementById('arabskSignIn').onclick=async()=>{try{const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;if(!email||!password)throw new Error('Isi e-mel dan kata laluan.');const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});if(error)throw error;arabskSession=data.session;await arabskCloudAfterLogin();arabskCloudSetStatus('log masuk: '+email);renderArabSKStudentRegistration();await refreshRemoteActivityAccess();}catch(e){arabskCloudMessage(e.message||String(e));}};
+document.getElementById('arabskSignUp').onclick=async()=>{
+ const b=document.getElementById('arabskSignUp');b.disabled=true;
+ try{
+  const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;
+  if(!email||password.length<8)throw new Error('Masukkan e-mel sah dan kata laluan sekurang-kurangnya 8 aksara.');
+  arabskCloudMessage('Sedang mendaftarkan akaun…');
+  const {data,error}=await arabskCloudClient().auth.signUp({email,password});if(error)throw error;
+  arabskSession=data.session||null;
+  if(arabskSession){
+   arabskCloudSetStatus('log masuk: '+arabskSession.user.email);
+   arabskCloudMessage('Akaun didaftarkan. Menyemak kawalan aktiviti…');
+   await refreshRemoteActivityAccess();
+   try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun berjaya, tetapi sandaran awan gagal: '+(e.message||String(e)));}
+  }else{arabskCloudMessage('Akaun didaftarkan. Semak e-mel untuk pengesahan, kemudian log masuk.');}
+ }catch(e){arabskCloudMessage('Gagal daftar: '+(e.message||String(e)));}
+ finally{b.disabled=false;}
+};
+document.getElementById('arabskSignIn').onclick=async()=>{
+ const b=document.getElementById('arabskSignIn');b.disabled=true;
+ try{
+  const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;
+  if(!email||!password)throw new Error('Isi e-mel dan kata laluan.');
+  arabskCloudMessage('Sedang log masuk ke Supabase…');
+  const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});
+  if(error)throw error;
+  arabskSession=data.session||null;
+  if(!arabskSession)throw new Error('Log masuk tidak memulangkan sesi. Cuba semula.');
+  arabskCloudSetStatus('log masuk: '+email);
+  arabskCloudMessage('Log masuk berjaya. Menyemak kebenaran kawalan aktiviti…');
+  renderArabSKStudentRegistration();
+  await refreshRemoteActivityAccess();
+  try{
+   await arabskCloudAfterLogin();
+  }catch(e){
+   arabskCloudMessage('Log masuk berjaya dan sesi guru aktif. Namun sandaran awan bermasalah: '+(e.message||String(e))+'. Kawalan aktiviti telah disemak.');
+  }
+ }catch(e){
+  arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));
+  arabskCloudSetStatus('log masuk gagal');
+ }finally{b.disabled=false;}
+};
+arabskCloudClient().auth.onAuthStateChange((_event,session)=>{
+ arabskSession=session||null;
+ if(session)arabskCloudSetStatus('log masuk: '+(session.user.email||'guru'));
+});
 document.getElementById('arabskRestore').onclick=()=>{if(!arabskCloudPending?.payload)return;if(!confirm('Gantikan semua data ArabSK pada peranti ini dengan sandaran awan? Data peranti yang belum disimpan akan hilang.'))return;localStorage.setItem('ma_school_demo',JSON.stringify(arabskCloudPending.payload));location.reload();};
 document.getElementById('arabskUpload').onclick=async()=>{if(!confirm('Gantikan sandaran awan akaun ini dengan data pada peranti sekarang?'))return;try{await arabskCloudWrite();arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Data peranti dihantar ke awan.');}catch(e){arabskCloudMessage(e.message||String(e));}};
 document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=await arabskCloudClient().auth.signOut();if(error)throw error;arabskSession=null;arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudSetStatus('telah log keluar');arabskCloudMessage('Log keluar berjaya. Data tempatan tidak dipadam.');}catch(e){arabskCloudMessage(e.message||String(e));}};
