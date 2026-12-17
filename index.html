@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Melayu Arab Darjah 2 V1.8.19 — Intervensi Individu</title>
+<title>Melayu Arab Darjah 2 V1.8.21 — Semakan Selepas Intervensi</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -620,23 +620,51 @@ function getInterventionItems(code){
  return quizItems.map(item=>({item,rec:m[item.ms]})).filter(x=>x.rec&&(x.rec.wrong||0)>0&&masteryStatus(x.rec).label!=='Menguasai').sort((a,b)=>(b.rec.wrong||0)-(a.rec.wrong||0)).slice(0,8).map(x=>x.item);
 }
 let interventionItems=[],interventionIndex=0,interventionCorrect=0,interventionAnswered=false;
+let interventionPhase='practice',verificationResults={};
 function startIntervention(){
- interventionItems=getInterventionItems(window.activeTaskContext?.studentCode||'');interventionIndex=0;interventionCorrect=0;interventionAnswered=false;
+ interventionItems=getInterventionItems(window.activeTaskContext?.studentCode||'');interventionIndex=0;interventionCorrect=0;interventionAnswered=false;interventionPhase='practice';verificationResults={};
  if(!interventionItems.length){quizMenu();return}
  logLearningEvent({eventType:'intervensi_dimulakan',section:'Latihan pemulihan individu',detail:`${interventionItems.length} perkataan sasaran`});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));
  showInterventionQuestion();
 }
+function startVerification(){
+ interventionPhase='verification';interventionIndex=0;interventionCorrect=0;interventionAnswered=false;
+ interventionItems=interventionItems.slice();
+ verificationResults={};interventionItems.forEach(x=>verificationResults[x.ms]={correct:0,total:0});
+ showInterventionQuestion();
+}
 function showInterventionQuestion(){
  if(interventionIndex>=interventionItems.length){
-  const total=interventionItems.length;content.innerHTML=`<h2>Latihan pemulihan selesai</h2><div class="bigArabic">أَحْسَنْتَ!</div><div class="translation">${interventionCorrect} / ${total} jawapan betul</div><p class="small">Rekod latihan ini telah ditambah pada profil pembelajaran. Guru boleh menyemak perubahan selepas latihan.</p><div class="rowBtns"><button class="choice" id="againIntervention">Ulang latihan</button><button class="choice" id="backIntervention">Menu kuiz</button></div>`;
-  logLearningEvent({eventType:'intervensi_selesai',section:'Latihan pemulihan individu',detail:`${interventionCorrect}/${total} betul`});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));
+  if(interventionPhase==='practice'){
+   const total=interventionItems.length;content.innerHTML=`<h2>Latihan pemulihan selesai</h2><div class="bigArabic">أَحْسَنْتَ!</div><div class="translation">${interventionCorrect} / ${total} jawapan betul</div><p class="small">Sekarang sistem akan membuat semakan baharu. Semakan ini menggunakan soalan berbeza bentuk untuk melihat sama ada kamu boleh mengenal perkataan tanpa bantuan latihan tadi.</p><button class="choice" id="beginVerification">Mula semakan selepas latihan</button>`;
+   logLearningEvent({eventType:'intervensi_selesai',section:'Latihan pemulihan individu',detail:`${interventionCorrect}/${total} betul`});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));document.getElementById('beginVerification').onclick=startVerification;return;
+  }
+  const rows=interventionItems.map(x=>{const r=verificationResults[x.ms]||{correct:0,total:0};const status=r.correct>=2?'Bukti awal pulih': 'Masih perlu bimbingan';return `<div class="schoolItem"><span><b>${x.ar}</b><br><small>${escSchool(x.ms)}</small></span><span><b>${r.correct}/${r.total}</b><br><small>${status}</small></span></div>`}).join('');
+  content.innerHTML=`<h2>Keputusan semakan selepas latihan</h2><p class="small">Setiap perkataan diuji semula melalui 3 bentuk soalan. Keputusan ini ialah petunjuk pembelajaran dalam permainan, bukan TP PBD rasmi.</p>${rows}<p class="schoolNote">“Bukti awal pulih” bermaksud sekurang-kurangnya 2 daripada 3 jawapan semakan betul. Guru masih perlu membuat pertimbangan berdasarkan pemerhatian dan bukti lain.</p><div class="rowBtns"><button class="choice" id="againIntervention">Ulang latihan pemulihan</button><button class="choice" id="backIntervention">Menu kuiz</button></div>`;
+  const code=window.activeTaskContext?.studentCode||'';schoolData.interventionChecks=schoolData.interventionChecks||{};schoolData.interventionChecks[code]=schoolData.interventionChecks[code]||{};
+  interventionItems.forEach(x=>{const r=verificationResults[x.ms]||{correct:0,total:0};schoolData.interventionChecks[code][x.ms]={...r,status:r.correct>=2?'Bukti awal pulih':'Masih perlu bimbingan',checkedAt:new Date().toISOString()}});
+  logLearningEvent({eventType:'semakan_intervensi_selesai',section:'Semakan selepas intervensi',detail:interventionItems.map(x=>`${x.ms}: ${verificationResults[x.ms].correct}/3`).join('; ')});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));
   document.getElementById('againIntervention').onclick=startIntervention;document.getElementById('backIntervention').onclick=quizMenu;return;
  }
- interventionAnswered=false;const item=interventionItems[interventionIndex];const choices=[item,...quizItems.filter(x=>x.ms!==item.ms).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
- content.innerHTML=`<p class="small">INTERVENSI INDIVIDU · ${interventionIndex+1}/${interventionItems.length}</p><h2>Kenali semula perkataan ini</h2><div style="font-size:64px;text-align:center">${item.emoji}</div><div class="bigArabic">${item.ar}</div><p class="translation">Apakah maksud perkataan ini?</p><div class="quizGrid">${choices.map(x=>`<button class="choice" data-intervention="${escSchool(x.ms)}">${escSchool(x.ms)}</button>`).join('')}</div><div class="feedback" id="interventionFeedback">Dengar sebutan, kemudian pilih maksud yang betul.</div><div class="rowBtns"><button class="choice" id="hearIntervention">🔊 Dengar sebutan</button></div>`;
+ interventionAnswered=false;const item=interventionItems[interventionIndex];
+ const pool=[item,...quizItems.filter(x=>x.ms!==item.ms).sort(()=>Math.random()-.5).slice(0,3)];
+ const mode=interventionPhase==='practice'?interventionIndex%3: (interventionIndex%3);
+ const choices=pool.sort(()=>Math.random()-.5);
+ let prompt='',choiceHtml='',instruction='';
+ if(mode===0){prompt=`<div style="font-size:64px;text-align:center">${item.emoji}</div><div class="bigArabic">${item.ar}</div>`;instruction='Lihat gambar dan perkataan Arab. Pilih maksud yang betul.';choiceHtml=choices.map(x=>`<button class="choice" data-intervention="${escSchool(x.ms)}">${escSchool(x.ms)}</button>`).join('');}
+ else if(mode===1){prompt=`<div style="font-size:42px;text-align:center">${item.emoji}</div><div class="translation">Maksud: <b>${escSchool(item.ms)}</b></div>`;instruction='Pilih perkataan Arab yang sepadan dengan maksud Melayu.';choiceHtml=choices.map(x=>`<button class="choice" data-intervention="${escSchool(x.ms)}"><span class="bigArabic" style="font-size:28px">${x.ar}</span></button>`).join('');}
+ else{prompt=`<div style="font-size:64px;text-align:center">🎧</div><div class="translation">Dengar sebutan. Kemudian pilih maksudnya.</div>`;instruction='Tekan butang dengar jika mahu ulang audio, kemudian pilih maksud.';choiceHtml=choices.map(x=>`<button class="choice" data-intervention="${escSchool(x.ms)}">${escSchool(x.ms)}</button>`).join('');}
+ const phaseLabel=interventionPhase==='practice'?'LATIHAN PEMULIHAN':'SEMAKAN SELEPAS LATIHAN';
+ content.innerHTML=`<p class="small">${phaseLabel} · ${interventionIndex+1}/${interventionItems.length} · ${mode===0?'KENAL GAMBAR':mode===1?'KENAL TULISAN ARAB':'KENAL MELALUI AUDIO'}</p><h2>${interventionPhase==='verification'?'Buktikan kefahaman kamu':mode===0?'Kenali gambar dan perkataan':mode===1?'Padankan maksud dengan tulisan Arab':'Dengar dan kenal perkataan'}</h2>${prompt}<p class="translation">${instruction}</p><div class="quizGrid">${choiceHtml}</div><div class="feedback" id="interventionFeedback">${mode===2?'Dengar audio dahulu sebelum memilih.':'Pilih satu jawapan.'}</div><div class="rowBtns"><button class="choice" id="hearIntervention">🔊 Dengar sebutan</button></div>`;
  document.getElementById('hearIntervention').onclick=()=>speak(item.ar,item.ms);
- content.querySelectorAll('[data-intervention]').forEach(b=>b.onclick=()=>{if(interventionAnswered)return;const ok=b.dataset.intervention===item.ms;interventionAnswered=true;recordWordAttempt(item,'Intervensi individu',ok);if(ok){interventionCorrect++;b.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent='Betul! Bagus. Cuba ingat perkataan ini.'}else{b.style.background='#ffb9b9';const right=content.querySelector(`[data-intervention="${CSS.escape(item.ms)}"]`);if(right)right.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent=`Belum tepat. Jawapan: ${item.ms}. Dengar dan cuba ingat.`}const next=document.createElement('button');next.className='choice';next.textContent=interventionIndex===interventionItems.length-1?'Lihat keputusan':'Perkataan seterusnya';next.onclick=()=>{interventionIndex++;showInterventionQuestion()};content.appendChild(next);});
- speak(item.ar,`Lihat gambar dan dengar. Apakah maksud perkataan ini: ${item.ms}?`);
+ if(mode===2)speak(item.ar,'Dengar sebutan ini. Pilih maksud yang betul.');
+ content.querySelectorAll('[data-intervention]').forEach(b=>b.onclick=()=>{if(interventionAnswered)return;const ok=b.dataset.intervention===item.ms;interventionAnswered=true;interventionCorrect+=ok?1:0;
+  if(interventionPhase==='practice')recordWordAttempt(item,`Intervensi individu · ${mode===0?'Gambar':mode===1?'Tulisan Arab':'Audio'}`,ok);
+  else{const r=verificationResults[item.ms];r.total++;if(ok)r.correct++;recordWordAttempt(item,`Semakan selepas intervensi · ${mode===0?'Gambar':mode===1?'Tulisan Arab':'Audio'}`,ok)}
+  if(ok){b.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent='Betul! Bagus.'}else{b.style.background='#ffb9b9';const right=content.querySelector(`[data-intervention="${CSS.escape(item.ms)}"]`);if(right)right.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent=`Belum tepat. Jawapan: ${item.ms}.`}
+  const next=document.createElement('button');next.className='choice';next.textContent=interventionIndex===interventionItems.length-1?(interventionPhase==='practice'?'Teruskan ke semakan':'Lihat keputusan'):'Seterusnya';next.onclick=()=>{interventionIndex++;showInterventionQuestion()};content.appendChild(next);
+ });
+ if(mode!==2)speak(item.ar,mode===0?`Lihat gambar dan dengar. Apakah maksud perkataan ini: ${item.ms}?`:`Dengar dan perhatikan perkataan Arab. Maksudnya ${item.ms}.`);
 }
 
 function startQuiz(sec){
