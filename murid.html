@@ -604,7 +604,7 @@ function refreshActivityFocusUI(){
  const status=document.getElementById('activityFocusStatus');
  if(status){const names=opened.map(n=>ACTIVITY_NAMES[n]);status.textContent=names.length?'Aktiviti yang dibuka untuk murid: '+names.join(', ')+'. Aktiviti yang lain kekal dikunci.':'Semua aktiviti dikunci. Tekan butang aktiviti untuk membukanya.';}
  const studentCode=window.activeTaskContext?.studentCode||window.activeStudentCode||'';
- const studentOpened=studentCode?getTeacherOpenActivities(getStudentTeacherCode(studentCode)):[];
+ const studentOpened=studentCode?getTeacherOpenActivities('remote'):[];
  document.querySelectorAll('#activityBar .act').forEach(btn=>{
   const n=Number(btn.dataset.act);
   const locked=!!studentCode&&!studentOpened.includes(n);
@@ -613,12 +613,11 @@ function refreshActivityFocusUI(){
   btn.setAttribute('aria-disabled',String(locked));
  });
 }
+window.refreshArabSKActivityButtons=refreshActivityFocusUI;
 function openPanel(n){
  const studentCode=window.activeTaskContext?.studentCode||window.activeStudentCode||'';
  if(studentCode){
-  const teacherCode=getStudentTeacherCode(studentCode);
-  const opened=getTeacherOpenActivities(teacherCode);
-  if(!teacherCode){showToast('Akaun murid belum dimasukkan ke kelas di bawah akaun guru.');return;}
+  const opened=getTeacherOpenActivities('remote');
   if(!opened.includes(Number(n))){showToast('Aktiviti ini dikunci oleh guru. Tunggu guru membukanya.');return;}
  }
  activeActivity=n;
@@ -864,13 +863,7 @@ function getStudentTeacherCode(studentCode){
  const cls=schoolData.classes.find(c=>c.studentCodes.includes(studentCode));
  return cls?.teacherCode||'';
 }
-function getTeacherOpenActivities(teacherCode){
- if(!teacherCode)return [];
- const v=schoolData.activityFocusByTeacher?.[teacherCode];
- if(Array.isArray(v))return v.map(Number).filter(n=>[1,2,3,4,5].includes(n));
- // Migrasi tetapan versi lama: aktiviti yang pernah dibuka kekal dibuka.
- return [1,2,3,4,5].includes(Number(v))?[Number(v)]:[];
-}
+function getTeacherOpenActivities(teacherCode){return Array.isArray(window.arabskAllowedActivities)?window.arabskAllowedActivities:[];}
 refreshActivityFocusUI();
 // V1.8.18: log peristiwa append-only supaya sejarah percubaan tidak hilang apabila ringkasan tugasan dikemas kini.
 function logLearningEvent(event){schoolData.events=Array.isArray(schoolData.events)?schoolData.events:[];const ctx=window.activeTaskContext||{};const task=schoolData.tasks.find(t=>t.id===(event.taskId||ctx.taskId));schoolData.events.push({eventId:'evt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentCode:event.studentCode||ctx.studentCode||'',taskId:event.taskId||ctx.taskId||'',teacherCode:task?.teacherCode||'',className:task?.className||'',taskTitle:task?.title||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',occurredAt:new Date().toISOString()});if(schoolData.events.length>10000)schoolData.events=schoolData.events.slice(-10000);}
@@ -1200,13 +1193,18 @@ try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatu
  const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
  const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
  const gate=document.getElementById('studentLoginGate'), msg=document.getElementById('studentLoginMsg'), btn=document.getElementById('studentLoginBtn');
- let client=null, session=null;
- function supa(){if(!window.supabase?.createClient)throw new Error('Sambungan ArabSK belum dimuatkan. Semak internet dan cuba semula.');if(!client)client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return client;}
- function showGame(user){session=user;const code=(user.user_metadata?.student_code||user.email?.split('@')[0]||'').toUpperCase();window.activeStudentCode=code;window.activeStudentName=user.user_metadata?.full_name||code;localStorage.setItem('arabsk_student_session',JSON.stringify({code,name:window.activeStudentName,email:user.email}));gate.style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('studentLogout').style.display='block';}
- btn.addEventListener('click',async()=>{const raw=document.getElementById('studentLoginId').value.trim();const password=document.getElementById('studentLoginPassword').value;msg.textContent='Sedang mengesahkan akaun…';btn.disabled=true;try{if(!raw||!password)throw new Error('Masukkan ID dan kata laluan.');const email=raw.includes('@')?raw:raw.toLowerCase()+'@arabsk.edu.my';const {data,error}=await supa().auth.signInWithPassword({email,password});if(error)throw error;const user=data.user;if(!user)throw new Error('Akaun tidak dapat disahkan.');const role=user.user_metadata?.role;if(role&&role!=='student')throw new Error('Akaun ini bukan akaun murid.');showGame(user);}catch(e){msg.textContent=e.message||'Log masuk gagal. Semak ID dan kata laluan.';}finally{btn.disabled=false;}});
+ let client=null, session=null, allowedActivities=[];
+ function supa(){if(!window.supabase?.createClient)throw new Error('Sambungan ArabSK belum dimuatkan. Semak internet dan cuba semula.');if(!client)client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'arabsk-student-auth'}});return client;}
+ async function loadActivityAccess(){
+  const {data:{session:sess},error}=await supa().auth.getSession();if(error)throw error;if(!sess?.access_token)throw new Error('Sesi murid tiada.');
+  const res=await fetch(URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+sess.access_token},body:JSON.stringify({action:'get_activity_access',expected_role:'student'})});
+  const out=await res.json().catch(()=>({}));if(!res.ok||!out.success)throw new Error(out.message||'Gagal membaca kunci aktiviti.');allowedActivities=out.open_activities||[];window.arabskAllowedActivities=allowedActivities;window.refreshArabSKActivityButtons?.();return allowedActivities;
+ }
+ function showGame(user){session=user;const code=(user.user_metadata?.student_code||user.email?.split('@')[0]||'').toUpperCase();window.activeStudentCode=code;window.activeStudentName=user.user_metadata?.full_name||code;window.refreshArabSKActivityButtons?.();localStorage.setItem('arabsk_student_session',JSON.stringify({code,name:window.activeStudentName,email:user.email}));gate.style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('studentLogout').style.display='block';}
+ btn.addEventListener('click',async()=>{const raw=document.getElementById('studentLoginId').value.trim();const password=document.getElementById('studentLoginPassword').value;msg.textContent='Sedang mengesahkan akaun…';btn.disabled=true;try{if(!raw||!password)throw new Error('Masukkan ID dan kata laluan.');const email=raw.includes('@')?raw:raw.toLowerCase()+'@arabsk.edu.my';const {data,error}=await supa().auth.signInWithPassword({email,password});if(error)throw error;const user=data.user;if(!user)throw new Error('Akaun tidak dapat disahkan.');const role=user.user_metadata?.role;if(role&&role!=='student')throw new Error('Akaun ini bukan akaun murid.');await loadActivityAccess();showGame(user);}catch(e){msg.textContent=e.message||'Log masuk gagal. Semak ID dan kata laluan.';}finally{btn.disabled=false;}});
  document.getElementById('studentLoginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
- document.getElementById('studentLogout').addEventListener('click',async()=>{try{await supa().auth.signOut();}catch(e){}session=null;window.activeStudentCode=null;localStorage.removeItem('arabsk_student_session');document.getElementById('studentLogout').style.display='none';document.getElementById('menu').style.display='none';gate.style.display='flex';document.getElementById('studentLoginPassword').value='';msg.textContent='Anda telah log keluar.';});
- supa().auth.getSession().then(({data,error})=>{if(!error&&data.session&&data.session.user){showGame(data.session.user);}}).catch(()=>{});
+ document.getElementById('studentLogout').addEventListener('click',async()=>{try{await supa().auth.signOut();}catch(e){}session=null;allowedActivities=[];window.arabskAllowedActivities=[];window.activeStudentCode=null;localStorage.removeItem('arabsk_student_session');document.getElementById('studentLogout').style.display='none';document.getElementById('menu').style.display='none';gate.style.display='flex';document.getElementById('studentLoginPassword').value='';msg.textContent='Anda telah log keluar.';});
+ supa().auth.getSession().then(async ({data,error})=>{if(!error&&data.session&&data.session.user){try{await loadActivityAccess();showGame(data.session.user);}catch(e){await supa().auth.signOut();msg.textContent=e.message||'Sesi tidak sah.';}}}).catch(()=>{});
 })();
 </script>
 </body></html>
