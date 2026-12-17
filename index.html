@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Melayu Arab Darjah 2 V1.8.37 — RPH Word Download Fix</title>
+<title>Melayu Arab Darjah 2 V1.8.38 — Daftar Murid ArabSK</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -73,7 +73,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .focusToggle.on{background:#d8f7df;border-color:#159447;color:#075b2c}
 .focusStatus{font-size:12px;margin:8px 0;color:#425466}
 
-/* ArabSK V1.8.37 — kemasan modal akaun guru */
+/* ArabSK V1.8.38 — kemasan modal akaun guru dan daftar murid */
 #arabskCloudModal{background:rgba(4,17,27,.82)!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:22px!important;display:none}
 #arabskCloudModal>div{max-width:420px!important;margin:7vh auto!important;padding:26px 22px!important;border:1px solid rgba(255,225,122,.55)!important;border-radius:26px!important;background:linear-gradient(155deg,#304b31 0%,#1c3428 100%)!important;box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important}
 #arabskCloudModal h2{font-size:24px;line-height:1.25;margin:0 0 12px;color:#ffe17a;letter-spacing:-.4px}
@@ -91,6 +91,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #arabskCloudModal #arabskCloudChoice .schoolBtn{margin:5px 0}
 #arabskCloudModal #arabskCloudClose{display:block;margin:18px auto 0!important;min-width:116px;border-radius:999px!important;background:rgba(255,255,255,.09)!important;color:#f5f0d9!important;border:1px solid rgba(255,255,255,.2)!important;padding:11px 22px!important}
 @media(max-width:380px){#arabskCloudModal{padding:12px!important}#arabskCloudModal>div{margin:4vh auto!important;padding:22px 17px!important}#arabskCloudModal h2{font-size:21px}}
+
+/* ArabSK: pendaftaran akaun murid terus dari ruang guru */
+#arabskStudentRegister{border:1px solid #ffe17a88;border-radius:16px;padding:14px;margin:12px 0;background:#182f22}
+#arabskStudentRegister h3{margin:0 0 8px;color:#ffe17a}
+#arabskStudentRegister .schoolBtn{width:100%;margin-top:7px}
+#arabskStudentRegister .schoolNote{margin:8px 0}
 </style>
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 </head>
@@ -128,7 +134,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  <div class="panelHead"><h2 id="panelTitle">Aktiviti</h2><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="exit" id="exit">KELUAR ✕</button></div></div>
  <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
 </div></div>
-<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><h2>Pengurusan Sekolah · V1.8.37</h2><button class="exit" id="closeSchool">TUTUP ✕</button></div><p class="schoolNote">Data kekal pada peranti dan boleh disandarkan ke awan melalui akaun guru. Log masuk awan memerlukan jadual ArabSK V1.8.37 yang disediakan bersama fail ini.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><h2>Pengurusan Sekolah · V1.8.38</h2><button class="exit" id="closeSchool">TUTUP ✕</button></div><p class="schoolNote">Data kekal pada peranti dan boleh disandarkan ke awan melalui akaun guru. Log masuk awan memerlukan jadual ArabSK V1.8.37 yang disediakan bersama fail ini.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -1094,15 +1100,48 @@ function renderRole(){
   if(students.length){const draw=()=>{const code=document.getElementById('activeStudent').value;window.activeStudentCode=code;refreshActivityFocusUI();const classes=schoolData.classes.filter(c=>c.studentCodes.includes(code));document.getElementById('studentClasses').innerHTML=classes.map(c=>`<div class="schoolItem"><span><b>${escSchool(c.name)}</b><br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')}</small></span></div>`).join('')||'<p class="small">Belum dimasukkan ke mana-mana kelas.</p>';const tasks=schoolData.tasks.filter(t=>classes.some(c=>c.name===t.className&&c.teacherCode===t.teacherCode));document.getElementById('studentTasks').innerHTML=tasks.map(t=>{const r=schoolData.results.find(x=>x.taskId===t.id&&x.studentCode===code);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)} · SP ${escSchool(t.sp||'—')}</small>${t.objective?`<br><small>Objektif: ${escSchool(t.objective)}</small>`:''}${t.instructions?`<br><small>Arahan: ${escSchool(t.instructions).replace(/\n/g,' · ')}</small>`:''}<br><small>Status: ${r?'Selesai'+(r.mark!==null?' · Markah '+r.mark+'/'+r.total:''):'Belum dihantar'}</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}</span><button class="schoolBtn" data-starttask="${escSchool(t.id)}" style="padding:6px 9px">${r?'Ulang':'Mula'}</button></div>`}).join('')||'<p class="small">Tiada tugasan diberikan.</p>';document.querySelectorAll('[data-starttask]').forEach(b=>b.onclick=()=>{const task=schoolData.tasks.find(t=>t.id===b.dataset.starttask);if(!task)return;schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true;window.activeTaskContext={taskId:task.id,studentCode:code};logLearningEvent({studentCode:code,taskId:task.id,eventType:'tugasan_dimulakan',section:task.activityLabel,detail:'Murid memulakan tugasan'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));openPanel(task.activity);if(task.activity===1){setTimeout(()=>renderSpeakingTask(task,code),250)}else if(task.activity!==5){setTimeout(()=>{const area=document.getElementById('panelContent');if(!area||document.getElementById('submitTaskResult'))return;const b=document.createElement('button');b.id='submitTaskResult';b.className='choice';b.textContent='✓ Hantar tugasan selesai';b.style.cssText='display:block;margin:14px auto;background:#b9f6ca;color:#123';b.onclick=()=>{saveTaskResult(task.id,code,null,null,task.activityLabel);window.activeTaskContext=null;b.disabled=true;b.textContent='✓ Tugasan telah dihantar';alert('Tugasan berjaya dihantar.');};area.appendChild(b);},250)}});};draw();document.getElementById('activeStudent').onchange=draw;document.getElementById('goPlay').onclick=()=>{schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true};}
  }
 }
-document.getElementById('openSchool').onclick=()=>{schoolPanel.style.display='block';renderSchoolUsers();renderRole()};document.getElementById('closeSchool').onclick=()=>schoolPanel.style.display='none';document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;renderRole()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{}};saveSchool();renderRole()}};
+document.getElementById('openSchool').onclick=()=>{schoolPanel.style.display='block';renderSchoolUsers();renderRole();renderArabSKStudentRegistration()};document.getElementById('closeSchool').onclick=()=>schoolPanel.style.display='none';document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;renderRole();renderArabSKStudentRegistration()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{}};saveSchool();renderRole()}};
 
-// ArabSK V1.8.37 — sandaran awan guru. Data asal/localStorage dikekalkan.
+// ArabSK V1.8.38 — sandaran awan guru dan pendaftaran murid. Data asal/localStorage dikekalkan.
 const ARABSK_SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
 const ARABSK_SUPABASE_KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
 let arabskSupabase=null,arabskSession=null,arabskCloudTimer=null,arabskCloudBusy=false,arabskCloudPending=null;
 const arabskCloudModal=document.getElementById('arabskCloudModal');
 const arabskCloudMsg=document.getElementById('arabskCloudMsg');
 const arabskCloudStatus=document.getElementById('arabskCloudStatus');
+function renderArabSKStudentRegistration(){
+ const old=document.getElementById('arabskStudentRegister');if(old)old.remove();
+ if(schoolRole!=='teacher')return;
+ const wrap=document.createElement('section');wrap.id='arabskStudentRegister';
+ const signedIn=!!arabskSession;
+ wrap.innerHTML=signedIn?`<h3>🧑‍🎓 Daftar akaun murid ArabSK</h3><p class="schoolNote">Isi nama, ID murid dan kata laluan. Akaun Supabase murid akan diwujudkan terus; ID log masuk menjadi <b>@arabsk.edu.my</b>.</p><label>Nama penuh murid</label><input id="arStudentName" class="schoolField" maxlength="100" placeholder="Contoh: Ahmad bin Ali"><label>ID murid</label><input id="arStudentCode" class="schoolField" maxlength="32" autocapitalize="off" placeholder="Contoh: M2"><label>Kata laluan murid (minimum 8 aksara)</label><input id="arStudentPassword" class="schoolField" type="password" autocomplete="new-password" minlength="8" placeholder="Tetapkan kata laluan"><button class="schoolBtn" id="arCreateStudent" type="button">＋ DAFTAR MURID KE ARABSK</button><div class="schoolNote" id="arStudentRegisterMsg" aria-live="polite"></div>`:`<h3>🧑‍🎓 Daftar akaun murid ArabSK</h3><p class="schoolNote">Guru perlu log masuk ke akaun awan ArabSK terlebih dahulu.</p><button class="schoolBtn" id="arStudentLogin" type="button">LOG MASUK AKAUN GURU</button>`;
+ roleArea.prepend(wrap);
+ const login=wrap.querySelector('#arStudentLogin');if(login)login.onclick=()=>{arabskCloudModal.style.display='block';};
+ const create=wrap.querySelector('#arCreateStudent');if(!create)return;
+ create.onclick=async()=>{
+  const name=wrap.querySelector('#arStudentName').value.trim();
+  const code=wrap.querySelector('#arStudentCode').value.trim().toUpperCase();
+  const password=wrap.querySelector('#arStudentPassword').value;
+  const msg=wrap.querySelector('#arStudentRegisterMsg');
+  const setMsg=t=>{if(msg)msg.textContent=t};
+  if(!arabskSession){setMsg('Sesi guru tamat. Log masuk semula.');return;}
+  if(!name){setMsg('Masukkan nama penuh murid.');return;}
+  if(!/^[A-Z0-9._-]{1,32}$/.test(code)){setMsg('ID murid: guna huruf, nombor, titik, garis atau garis bawah sahaja.');return;}
+  if(password.length<8){setMsg('Kata laluan mesti sekurang-kurangnya 8 aksara.');return;}
+  if(schoolData.users.some(u=>String(u.code).toUpperCase()===code)){setMsg('ID ini sudah wujud dalam rekod peranti.');return;}
+  create.disabled=true;create.textContent='SEDANG MENDAFTAR…';setMsg('Menghubungi ArabSK…');
+  try{
+   const response=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+arabskSession.access_token},body:JSON.stringify({action:'create_student',student_code:code,full_name:name,password})});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||result.success===false)throw new Error(result.message||result.error||('Pendaftaran gagal (HTTP '+response.status+').'));
+   const email=code.toLowerCase()+'@arabsk.edu.my';
+   if(!schoolData.users.some(u=>String(u.code).toUpperCase()===code))schoolData.users.push({name,code,role:'student',email,authProvider:'supabase'});
+   saveSchool();setMsg('Berjaya! Akaun '+name+' ('+email+') telah didaftarkan.');
+   wrap.querySelector('#arStudentName').value='';wrap.querySelector('#arStudentCode').value='';wrap.querySelector('#arStudentPassword').value='';
+  }catch(e){setMsg(e.message||'Ralat semasa mendaftar.');}
+  finally{create.disabled=false;create.textContent='＋ DAFTAR MURID KE ARABSK';}
+ };
+}
 function arabskCloudMessage(t){if(arabskCloudMsg)arabskCloudMsg.textContent=t;}
 function arabskCloudSetStatus(t){if(arabskCloudStatus)arabskCloudStatus.textContent='Awan ArabSK: '+t;}
 function arabskCloudClient(){
@@ -1118,14 +1157,14 @@ async function arabskCloudAfterLogin(){const row=await arabskCloudRead();if(row)
 document.getElementById('arabskCloudOpen').onclick=async()=>{arabskCloudModal.style.display='block';try{await arabskCloudGetSession();if(arabskSession)await arabskCloudAfterLogin();}catch(e){arabskCloudMessage(e.message||String(e));}};
 document.getElementById('arabskCloudClose').onclick=()=>arabskCloudModal.style.display='none';
 document.getElementById('arabskSignUp').onclick=async()=>{try{const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;if(!email||password.length<8)throw new Error('Masukkan e-mel sah dan kata laluan sekurang-kurangnya 8 aksara.');const {data,error}=await arabskCloudClient().auth.signUp({email,password});if(error)throw error;arabskSession=data.session;arabskCloudMessage(data.session?'Akaun didaftarkan dan log masuk.':'Akaun didaftarkan. Semak e-mel untuk pengesahan, kemudian log masuk.');if(arabskSession)await arabskCloudAfterLogin();}catch(e){arabskCloudMessage(e.message||String(e));}};
-document.getElementById('arabskSignIn').onclick=async()=>{try{const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;if(!email||!password)throw new Error('Isi e-mel dan kata laluan.');const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});if(error)throw error;arabskSession=data.session;await arabskCloudAfterLogin();arabskCloudSetStatus('log masuk: '+email);}catch(e){arabskCloudMessage(e.message||String(e));}};
+document.getElementById('arabskSignIn').onclick=async()=>{try{const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;if(!email||!password)throw new Error('Isi e-mel dan kata laluan.');const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});if(error)throw error;arabskSession=data.session;await arabskCloudAfterLogin();arabskCloudSetStatus('log masuk: '+email);renderArabSKStudentRegistration();}catch(e){arabskCloudMessage(e.message||String(e));}};
 document.getElementById('arabskRestore').onclick=()=>{if(!arabskCloudPending?.payload)return;if(!confirm('Gantikan semua data ArabSK pada peranti ini dengan sandaran awan? Data peranti yang belum disimpan akan hilang.'))return;localStorage.setItem('ma_school_demo',JSON.stringify(arabskCloudPending.payload));location.reload();};
 document.getElementById('arabskUpload').onclick=async()=>{if(!confirm('Gantikan sandaran awan akaun ini dengan data pada peranti sekarang?'))return;try{await arabskCloudWrite();arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Data peranti dihantar ke awan.');}catch(e){arabskCloudMessage(e.message||String(e));}};
 document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=await arabskCloudClient().auth.signOut();if(error)throw error;arabskSession=null;arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudSetStatus('telah log keluar');arabskCloudMessage('Log keluar berjaya. Data tempatan tidak dipadam.');}catch(e){arabskCloudMessage(e.message||String(e));}};
 // Pantau perubahan localStorage untuk kunci data sekolah sahaja; simpanan diselaraskan secara tertangguh.
 const arabskOriginalSetItem=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo')arabskQueueCloudSave();return result;};
-try{arabskCloudGetSession().then(async session=>{if(session)arabskCloudSetStatus('log masuk: '+session.user.email);}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
+try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatus('log masuk: '+session.user.email);renderArabSKStudentRegistration();}}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
 
 </script>
 </body></html>
