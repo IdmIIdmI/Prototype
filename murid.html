@@ -479,6 +479,18 @@ renderer.domElement.addEventListener('pointerup',e=>{
     while(obj && !obj.userData.word)obj=obj.parent;
     if(obj && obj.userData.word){
       const [ar,ms]=obj.userData.word;
+      // Semua sentuhan objek ialah fungsi pembelajaran: mod biasa = Sebutan.
+      // Dalam portal murid, semak kebenaran awan sebelum sebarang tindakan/audio.
+      if(window.ARABSK_STUDENT_PORTAL===true){
+        const requiredActivity=currentMode==='sentence'?2:currentMode==='question'?3:1;
+        const allowed=Array.isArray(window.arabskAllowedActivities)?window.arabskAllowedActivities:[];
+        if(!window.arabskStudentPortalSession || !allowed.includes(requiredActivity)){
+          try{speechSynthesis?.cancel()}catch(e){}
+          if(currentMode){currentMode='';activeActivity=0;const badge=document.getElementById('modeBadge');if(badge)badge.style.display='none';}
+          showToast(requiredActivity===1?'Sebutan telah dikunci oleh guru.':requiredActivity===2?'Bina Ayat telah dikunci oleh guru.':'Soal Jawab telah dikunci oleh guru.');
+          return;
+        }
+      }
       if(currentMode==='sentence'){
         // Semak semula kebenaran setiap kali murid menyentuh objek 3D.
         // Ini menutup laluan pintas jika guru mengunci Bina Ayat ketika mod masih aktif.
