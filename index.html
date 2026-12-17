@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Melayu Arab Darjah 2 V1.8.33 — RPH Word Download Fix</title>
+<title>Melayu Arab Darjah 2 V1.8.34 — RPH Word Download Fix</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -903,8 +903,8 @@ async function rphArabicDoc(){
  const reflection=document.getElementById('rphReflection')?.value?.trim();
  const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=window.docx;
  const paras=[];
- const add=(text,{bold=false,size=24,center=false}={})=>paras.push(new Paragraph({bidirectional:true,alignment:center?AlignmentType.CENTER:AlignmentType.RIGHT,readingOrder:'rtl',spacing:{after:120},children:[new TextRun({text:String(text??''),bold,size,font:'Arial',rightToLeft:true})]}));
- const heading=(text)=>paras.push(new Paragraph({bidirectional:true,alignment:AlignmentType.RIGHT,readingOrder:'rtl',heading:HeadingLevel.HEADING_2,spacing:{before:220,after:120},children:[new TextRun({text,bold:true,size:28,font:'Arial',rightToLeft:true})]}));
+ const add=(text,{bold=false,size=24,center=false}={})=>paras.push(new Paragraph({bidirectional:true,rightToLeft:true,alignment:center?'center':'right',readingOrder:'rtl',spacing:{after:120},children:[new TextRun({text:String(text??''),bold,size,font:'Arial',rightToLeft:true})]}));
+ const heading=(text)=>paras.push(new Paragraph({bidirectional:true,rightToLeft:true,alignment:'right',readingOrder:'rtl',heading:HeadingLevel.HEADING_2,spacing:{before:220,after:120},children:[new TextRun({text,bold:true,size:28,font:'Arial',rightToLeft:true})]}));
  add('خُطَّةُ الدَّرْسِ الْيَوْمِيَّةُ',{bold:true,size:36,center:true});
  add('مَادَّةُ اللُّغَةِ الْعَرَبِيَّةِ · الصَّفُّ الثَّانِي',{bold:true,size:28,center:true});
  heading('بَيَانَاتُ الدَّرْسِ');
