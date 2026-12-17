@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Melayu Arab Darjah 2 V1.8.19 — Intervensi Individu</title>
+<style>
+:root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
+#scene{position:fixed;inset:0;touch-action:none}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.pill{pointer-events:auto;background:#263b24dd;border:1px solid #d5e7a188;border-radius:14px;padding:8px 12px;box-shadow:0 4px 18px #0006;font-size:12px}
+.pill strong{color:var(--gold)}
+#hint{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:#071a32dd;border:1px solid #ffffff33;border-radius:18px;padding:7px 12px;font-size:12px;text-align:center;max-width:92%;white-space:nowrap}
+#activityBar{position:absolute;left:8px;right:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 38px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;pointer-events:auto}
+#returnMain{display:none;position:fixed;z-index:1000;left:50%;bottom:calc(max(3px,env(safe-area-inset-bottom)) + 3px);transform:translateX(-50%);pointer-events:auto;border:1.5px solid #fff0a0;border-radius:14px 22px 14px 22px;padding:7px 18px;background:linear-gradient(145deg,#fff6bd 0%,#ffd65e 48%,#e9a92f 100%);color:#263b24;font-size:11px;font-weight:1000;letter-spacing:.35px;box-shadow:inset 0 1px 0 #ffffffb8,0 3px 0 #95651c,0 5px 10px #0006;white-space:nowrap;min-width:154px;min-height:36px;text-shadow:0 1px #fff8}
+#returnMain:active{transform:translateX(-50%) translateY(2px)}
+.panelBottom{display:flex;justify-content:center;margin:18px 0 4px}
+#panelMain{border:1px solid #ffe17a;border-radius:999px;padding:10px 24px;background:linear-gradient(135deg,#fff1a8,#f4c95d);color:#263b24;font-weight:1000;box-shadow:0 4px 0 #9b7628}
+.act{position:relative;border:1px solid #ffffffb8;border-radius:17px 25px 17px 25px;padding:9px 3px;min-width:0;min-height:58px;touch-action:manipulation;color:#102b39;font-weight:900;font-size:clamp(10px,2.6vw,13px);background:linear-gradient(150deg,#ffffff 0%,#d8f7ff 48%,#9edcf1 100%);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #3484a6,0 9px 15px #0005; text-shadow:0 1px #fff9;transition:transform .12s,filter .12s}
+.act:nth-child(2){background:linear-gradient(150deg,#fff9ce,#ffe08a 52%,#ffc64c);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #b17b18,0 9px 15px #0005}
+.act:nth-child(3){background:linear-gradient(150deg,#f0e6ff,#cdb5ff 52%,#a98af0);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #6546a8,0 9px 15px #0005}
+.act:nth-child(4){background:linear-gradient(150deg,#e5fff0,#9bf0bd 52%,#63d99b);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #298d5a,0 9px 15px #0005}
+.act:nth-child(5){background:linear-gradient(150deg,#ffeaf3,#ffb9d3 52%,#f486b1);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #a94370,0 9px 15px #0005}
+#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#789b4a99,#263b24f2 70%);padding:18px}
+.menuCard{width:min(560px,100%);text-align:center;border:1px solid #e3d49a88;border-radius:26px;padding:22px 18px;background:linear-gradient(150deg,#536f3bee,#263b24ee);box-shadow:0 18px 60px #0009}
+.logo{font-weight:1000;letter-spacing:1px;font-size:clamp(25px,7vw,44px);color:#ffe16a;text-shadow:0 3px 0 #9a5b15,0 0 22px #28dfff}
+.menuCard p{line-height:1.55;color:#d7f4ff}
+.primary{border:0;border-radius:16px;padding:14px 30px;font-size:18px;font-weight:900;color:#08203a;background:linear-gradient(135deg,#fff27a,#ff9f35);box-shadow:0 5px 0 #a95d1c}
+#panel{position:fixed;z-index:8;inset:0;background:#263b24f2;display:none;overflow:auto;padding:16px}
+.panelCard{max-width:720px;margin:5vh auto 24px;background:linear-gradient(145deg,#647c45,#34472b);border:1px solid #64dfff88;border-radius:22px;padding:18px;box-shadow:0 15px 50px #0008}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.exit{border:0;border-radius:12px;padding:10px 15px;font-weight:900;background:#ffcf56;color:#241700}
+h2{margin:4px 0 12px;color:#ffe17a}
+.bigArabic{font-size:clamp(30px,8vw,48px);font-weight:900;text-align:center;direction:rtl;margin:12px 0;color:#fff}
+.translation{text-align:center;font-size:20px;color:#9defff;font-weight:800}
+.rowBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.choice{border:1px solid #72dcff66;border-radius:14px;background:#fff8df;color:#263b24;padding:12px 15px;font-size:17px;font-weight:800;min-width:90px}
+.choice:active,.act:active{transform:translateY(2px)}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:360px){#activityBar{gap:4px;left:5px;right:5px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + 46px)}#returnMain{bottom:calc(max(3px,env(safe-area-inset-bottom)) + 3px);min-width:140px;padding:6px 14px;font-size:10px;min-height:32px}.act{font-size:9px;min-height:52px;border-radius:14px 20px 14px 20px}.topbar{left:5px;right:5px;gap:4px}.pill{padding:6px 7px}}
+@media(orientation:landscape) and (max-height:500px){#hint{top:48px;font-size:10px}#activityBar{bottom:42px}#returnMain{bottom:3px;min-width:130px;padding:5px 12px;font-size:10px;min-height:30px}.act{min-height:44px;padding:5px 2px}.topbar{top:5px}.panelCard{margin:2vh auto 12px;padding:12px}}
+.feedback{text-align:center;min-height:34px;font-weight:900;color:#ffe17a;margin:10px}
+.quizTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.quizTab{border:1px solid #7ce8ff88;border-radius:13px;padding:11px 8px;background:#fff8df;color:#263b24;font-weight:900}
+.quizInput{width:100%;max-width:420px;display:block;margin:12px auto;padding:14px;border-radius:12px;border:2px solid #72dcff;font-size:25px;text-align:center;direction:rtl}
+.quizTile{border:3px solid transparent;border-radius:12px;padding:10px 8px;font-weight:900;min-width:100px;color:#08223b;background:#fff}
+.quizTile.selected{border-color:#ffe16b;box-shadow:0 0 0 3px #ffe16b66}
+.quizGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.quizObjectFrame{width:min(100%,360px);height:210px;margin:12px auto 16px;border:2px solid #d7e8a1;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#f7f1d9,#b9cc91);overflow:hidden;box-shadow:inset 0 2px 12px #40552c55}
+.quizObjectFrame canvas{width:100%;height:100%;display:block}.quizObjectCaption{text-align:center;font-size:12px;color:#d8f0c2;margin-top:-8px}
+.small{font-size:12px;color:#b9d9ed;text-align:center}
+#toast{position:fixed;z-index:9;left:50%;top:18%;transform:translateX(-50%);display:none;background:#071a32ed;border:2px solid #ffe17a;border-radius:18px;padding:14px 22px;font-weight:900;text-align:center;min-width:180px;max-width:88%;box-shadow:0 8px 28px #0009}
+#toast .toastAr{display:block;font-size:clamp(27px,6vw,42px);color:#ffe16b;direction:rtl}
+#toast .toastMs{display:block;font-size:clamp(16px,3.5vw,21px);color:#fff;margin-top:5px}
+#modeBadge{display:none;position:fixed;z-index:7;top:108px;left:50%;transform:translateX(-50%);background:#263b24ed;color:#ffe17a;border:2px solid #ffe17a;border-radius:14px;padding:9px 14px;font-weight:900;text-align:center;max-width:92%;box-shadow:0 4px 18px #0008}
+#modeBadge button{margin-left:8px;border:0;border-radius:8px;padding:5px 8px;font-weight:900;background:#ffe17a;color:#263b24}
+@media(max-width:420px){.pill{font-size:10px;padding:7px 9px}#hint{font-size:10px;top:59px}.act{min-height:56px;padding:7px 2px}.menuCard{padding:18px 13px}}
+
+#schoolPanel{position:fixed;z-index:20;inset:0;display:none;overflow:auto;background:#172b20f5;padding:14px;color:#fffdf2}
+.schoolCard{max-width:760px;margin:3vh auto;background:linear-gradient(145deg,#647c45,#34472b);border:1px solid #d5e7a188;border-radius:20px;padding:16px;box-shadow:0 12px 40px #0008}
+.schoolTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.schoolTabs button,.schoolBtn{border:0;border-radius:12px;padding:11px 7px;font-weight:900;background:#ffe17a;color:#263b24}
+.schoolField{width:100%;padding:12px;border-radius:10px;border:1px solid #b4d47a;margin:5px 0 10px;font-size:16px}
+.schoolList{background:#20351f;border-radius:12px;padding:10px;margin:8px 0}.schoolItem{display:flex;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #ffffff22;font-size:14px}
+.schoolNote{font-size:12px;color:#ffe9a8;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="hud">
+ <div class="topbar">
+  <div class="pill">⭐ Markah: <strong id="score">0</strong></div>
+  <div class="pill">🏅 Rekod: <strong id="best">0</strong></div>
+  <div class="pill"><button id="reset" style="border:0;background:none;color:#ffe17a;font-weight:900">↻ Reset</button></div>
+  
+ </div>
+ <div id="hint">Seret skrin untuk pusing kelas · Cubit untuk zum · Sentuh objek untuk mendengar sebutan Arab dan maksud Melayu</div>
+ <div id="activityBar">
+  <button class="act" data-act="1">🔊<br>1. Sebutan</button>
+  <button class="act" data-act="2">🗣️<br>2. Bina ayat</button>
+  <button class="act" data-act="3">❓<br>3. Apa ini?</button>
+  <button class="act" data-act="4">🔢<br>4. Nombor 1–20</button>
+  <button class="act" data-act="5">🏆<br>5. Kuiz</button>
+ </div>
+ <button id="returnMain" type="button">⌂ MENU UTAMA</button>
+</div>
+<div id="menu">
+ <div class="menuCard">
+  <div class="logo">مَلَايُو عَرَبِيّ</div>
+  <h2>BAHASA ARAB · DARJAH 2</h2>
+  <div style="font-size:48px;margin:8px">📚 ✏️ 📏 🎒 🖊️</div>
+  <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
+  <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
+  <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><div style="height:12px"></div><button class="primary" id="openSchool" type="button" style="font-size:14px;padding:11px 18px;background:linear-gradient(135deg,#d9f5ff,#76c9e8)">PENGURUSAN SEKOLAH · DEMO</button><p class="small">Modul percubaan: data disimpan pada peranti ini sahaja.</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · V1.8.16 · PROTOTIP</p>
+ </div>
+</div>
+<div id="panel"><div class="panelCard">
+ <div class="panelHead"><h2 id="panelTitle">Aktiviti</h2><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="exit" id="exit">KELUAR ✕</button></div></div>
+ <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
+</div></div>
+<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><h2>Pengurusan Sekolah · V1.7.1</h2><button class="exit" id="closeSchool">TUTUP ✕</button></div><p class="schoolNote">PROTOTIP TEMPATAN — rekod hanya berada dalam storan pelayar/peranti ini. Ini belum sistem akaun sebenar atau pangkalan data berpusat. Jangan masukkan maklumat peribadi murid sebenar.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const root=document.getElementById('scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xc9d9a1); scene.fog=new THREE.Fog(0xc9d9a1,22,48);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,100); camera.position.set(0,5.2,12.8);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; root.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.06; controls.minDistance=7; controls.maxDistance=22; controls.maxPolarAngle=Math.PI*.48; controls.target.set(0,2.3,0);
+scene.add(new THREE.HemisphereLight(0xf7f0d2,0x53613a,2.0));
+const sun=new THREE.DirectionalLight(0xffffff,2.5); sun.position.set(-5,12,8); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
+const fill=new THREE.PointLight(0xd4e89a,45,22); fill.position.set(0,6,-5); scene.add(fill);
+const mat=(color,rough=.65,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const floorMat=mat(0xc6b98a), wallMat=mat(0xfff0cf), roofMat=mat(0x657d43,.4,.25);
+function box(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,r,m,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
+const room=new THREE.Group(); scene.add(room);
+// floor and walls
+box(room,15,.25,12,floorMat,0,0,0);
+box(room,15,6,.25,wallMat,0,3,-5.9);
+// Dinding kiri dan kanan dibuang supaya ruang kelas terbuka, pandangan luas dan kamera bebas bergerak.
+// Bumbung dan papan tanda utama di tepi hadapan bumbung, menghadap kamera murid.
+box(room,15,.28,12,roofMat,0,6.15,0);
+const roofSignPostMat=mat(0xffd83d,.35,.2);
+for(const x of [-4.65,4.65]) box(room,.16,.72,.16,roofSignPostMat,x,6.62,5.45);
+box(room,10.8,.16,.28,roofSignPostMat,0,8.02,5.45);
+box(room,10.5,2.05,.24,mat(0x829b4c,.25,.25),0,7.12,5.45);
+const roofSignCanvas=document.createElement('canvas');roofSignCanvas.width=1500;roofSignCanvas.height=620;
+const roofSignCtx=roofSignCanvas.getContext('2d');
+const roofSignGrad=roofSignCtx.createLinearGradient(0,0,1500,620);roofSignGrad.addColorStop(0,'#536f3b');roofSignGrad.addColorStop(.5,'#829b4c');roofSignGrad.addColorStop(1,'#34472b');
+roofSignCtx.fillStyle=roofSignGrad;roofSignCtx.fillRect(0,0,1500,620);roofSignCtx.strokeStyle='#ffd84c';roofSignCtx.lineWidth=20;roofSignCtx.strokeRect(12,12,1476,596);roofSignCtx.textAlign='center';
+roofSignCtx.fillStyle='#fff';roofSignCtx.font='bold 88px Arial';roofSignCtx.fillText('MELAYU ARAB',750,112);
+roofSignCtx.fillStyle='#ffe16b';roofSignCtx.font='bold 76px Arial';roofSignCtx.fillText('DARJAH 2',750,205);
+roofSignCtx.fillStyle='#9df5ff';roofSignCtx.font='bold 62px Arial';roofSignCtx.fillText('BAHASA ARAB',750,285);
+roofSignCtx.fillStyle='#fff';roofSignCtx.font='bold 66px Arial';roofSignCtx.direction='rtl';roofSignCtx.fillText('أَدَوَاتُ الدِّرَاسَةِ',750,390);roofSignCtx.direction='ltr';
+roofSignCtx.fillStyle='#ffe16b';roofSignCtx.font='bold 48px Arial';roofSignCtx.fillText('ALAT PEMBELAJARAN',750,475);
+roofSignCtx.fillStyle='#e9f1d0';roofSignCtx.font='30px Arial';roofSignCtx.fillText('27 KOSA KATA  ·  5 AKTIVITI',750,550);
+const roofSignTexture=new THREE.CanvasTexture(roofSignCanvas);roofSignTexture.colorSpace=THREE.SRGBColorSpace;
+const roofSignMesh=new THREE.Mesh(new THREE.PlaneGeometry(10.25,1.9),new THREE.MeshBasicMaterial({map:roofSignTexture,side:THREE.DoubleSide}));
+roofSignMesh.position.set(0,7.12,5.31);room.add(roofSignMesh);
+// windows
+for(const x of [-5.5,-2.5,2.5,5.5]){box(room,1.5,1.7,.12,mat(0x46c9ee,.25),x,3.6,-5.72);box(room,1.6,.08,.16,mat(0xffffff),x,3.6,-5.62);box(room,.08,1.8,.16,mat(0xffffff),x,3.6,-5.62)}
+// classroom board
+box(room,4.2,2.2,.18,mat(0x42623a),0,3.1,-5.48);box(room,4.35,.12,.25,mat(0xffc94c),0,4.25,-5.35);
+// Papan hijau di hadapan kelas dikekalkan kosong; tajuk utama berada di papan tanda bumbung.
+// ceiling lights
+for(const x of [-4,0,4]){const l=new THREE.PointLight(0xfff4c4,22,9);l.position.set(x,5.6,0);room.add(l);box(room,1.5,.08,.55,mat(0xfff2b1,.3),x,5.85,0)}
+// desks
+const deskMat=mat(0xb66b37), legMat=mat(0x455b6a,.45,.4);
+for(const z of [-1.8,1.3])for(const x of [-4.5,-1.5,1.5,4.5]){box(room,1.55,.16,.9,deskMat,x,1.45,z);for(const dx of [-.62,.62])for(const dz of [-.32,.32])box(room,.09,1.35,.09,legMat,x+dx,.72,z+dz)}
+
+// Pameran 27 objek pembelajaran 3D. Setiap objek dipautkan kepada kosa kata Arab dan Melayu.
+const displayItems=[
+ ['قَلَمٌ','Pen','pen'],['قَلَمُ رَصَاصٍ','Pensel','pencil'],['قَلَمُ حِبْرٍ','Pen dakwat','inkpen'],
+ ['قَلَمُ تَلْوِينٍ','Pensel warna','crayon'],['مِمْحَاةٌ','Pemadam','eraser'],['مِبْرَاةٌ','Pengasah pensel','sharpener'],
+ ['مِسْطَرَةٌ','Pembaris','ruler'],['مِقْلَمَةٌ','Bekas pensel','pencilcase'],['حَقِيبَةٌ','Beg sekolah','bag'],
+ ['مِقَصٌّ','Gunting','scissors'],['صَمْغٌ','Gam','glue'],['فِرْجَارٌ','Jangka lukis','compass'],
+ ['كِتَابٌ','Buku teks','book'],['كُرَّاسَةٌ','Buku tulis','notebook'],['دَفْتَرٌ','Buku catatan','exercisebook'],
+ ['مَجَلَّةٌ','Majalah','magazine'],['صَحِيفَةٌ','Akhbar','newspaper'],['وَرَقَةٌ','Helai kertas','paper'],
+ ['سَبُّورَةٌ','Papan tulis','board'],['طَبْشُورٌ','Kapur tulis','chalk'],['مِمْسَحَةٌ','Pemadam papan tulis','duster'],
+ ['مَكْتَبٌ','Meja','desk'],['كُرْسِيٌّ','Kerusi','chair'],['خِزَانَةٌ','Almari','cupboard'],['دُولَابٌ','Almari','cupboard2'],
+ ['سَلَّةُ الْمُهْمَلَاتِ','Bakul sampah','basket'],['سَاعَةٌ','Jam dinding','clock']
+];
+const propMats=[mat(0xc84b3c),mat(0x3479c9),mat(0xf0c64b),mat(0x3c9a69),mat(0xf3eee0),mat(0x292f38),mat(0xa86b3d)];
+function labelTexture(ar,ms){
+ const c=document.createElement('canvas');c.width=512;c.height=150;const q=c.getContext('2d');
+ q.fillStyle='#fff8df';q.fillRect(0,0,512,150);q.strokeStyle='#647c45';q.lineWidth=9;q.strokeRect(5,5,502,140);
+ q.textAlign='center';q.direction='rtl';q.fillStyle='#263b24';q.font='bold 48px Arial';q.fillText(ar,256,66);
+ q.direction='ltr';q.fillStyle='#34472b';q.font='bold 31px Arial';q.fillText(ms,256,115);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+// Model 3D sebenar (GLB) CC0. Jika rangkaian gagal, model prosedural di bawah kekal sebagai fallback.
+const glbLoader=new GLTFLoader();
+const realModelURLs={
+ bag:'https://cdn.mint.gg/owned-artifacts/830d8078b58e7e5e89a5fa379f7f74c0d137c089498aa3e73b8eca336c64046b',
+ scissors:'https://cdn.mint.gg/owned-artifacts/c81b52cd9fd30aa1edc463d5b760b92161da10d103b1c82fb31259737e0d5d8b',
+};
+const realModelCache=new Map();
+function loadRealProp(kind,group){
+ const key=kind;
+ const url=realModelURLs[key]; if(!url)return;
+ const apply=(source)=>{
+   // Kekalkan interaksi pada kumpulan induk; hanya mesh visual diganti.
+   while(group.children.length){const child=group.children[0];group.remove(child);}
+   const model=source.clone(true);
+   if(key==='scissors') model.rotation.z=Math.PI/2;
+   const initial=new THREE.Box3().setFromObject(model);
+   const size=initial.getSize(new THREE.Vector3());
+   const maxDim=Math.max(size.x,size.y,size.z)||1;
+   const target=key==='notebook'?1.05:key==='scissors'?1.18:1.22;
+   model.scale.setScalar(target/maxDim);
+   const bounds=new THREE.Box3().setFromObject(model);
+   const center=bounds.getCenter(new THREE.Vector3());
+   model.position.x-=center.x; model.position.z-=center.z; model.position.y+=.40-bounds.min.y;
+   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   group.add(model);
+ };
+ if(realModelCache.has(key)){apply(realModelCache.get(key));return;}
+ glbLoader.load(url,gltf=>{realModelCache.set(key,gltf.scene);apply(gltf.scene);},undefined,err=>console.warn('Model GLB tidak dapat dimuat:',key,err));
+}
+
+function makeProp(kind,g){
+ const m=(i)=>propMats[i%propMats.length];
+ const b=(w,h,d,ma,x,y,z)=>box(g,w,h,d,ma,x,y,z);
+ const cyl=(r1,r2,h,ma,x,y,z,rotZ=0)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),ma);o.position.set(x,y,z);o.rotation.z=rotZ;o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+ const sph=(r,ma,x,y,z,sx=1,sy=1,sz=1)=>sphere(g,r,ma,x,y,z,sx,sy,sz);
+ const tor=(R,r,ma,x,y,z,rotX=0)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(R,r,12,36),ma);o.position.set(x,y,z);o.rotation.x=rotX;g.add(o);return o};
+ const metal=mat(0xb8c3c9,.28,.78), dark=mat(0x303a42,.42,.35), white=mat(0xfff9e8), wood=mat(0x986039);
+ switch(kind){
+ case 'book':
+   // Buku teks: kulit keras tebal, blok halaman, tulang belakang dan panel tajuk.
+   b(.92,.18,1.08,mat(0x173f78),0,.82,0);b(.84,.035,1.00,mat(0xf5edda),0,.925,.015);
+   b(.10,.19,1.08,mat(0x102c54),-.41,.82,0);
+   b(.66,.012,.76,mat(0xd8b75d),.035,.948,-.02);
+   b(.56,.012,.12,mat(0x173f78),.035,.96,-.27);
+   b(.44,.012,.025,mat(0xf5edda),.035,.96,-.08);
+   for(let k=0;k<3;k++)b(.46,.008,.018,mat(0x173f78),.035,.96,.10+k*.13);
+   break;
+ case 'notebook':
+   // Buku tulis: kulit nipis, garisan biru dan lingkar dawai di tepi.
+   b(.88,.075,1.08,mat(0x2787a7),0,.80,0);b(.82,.022,1.00,white,0,.851,.012);
+   b(.12,.10,1.08,mat(0x17647e),-.39,.80,0);
+   for(let k=0;k<7;k++)b(.62,.008,.012,mat(0x75a9d7),.015,.868,-.34+k*.105);
+   b(.018,.012,.84,mat(0xd65a55),-.25,.87,.01);
+   for(let k=0;k<9;k++){const ring=tor(.045,.012,metal,-.43,.86,-.42+k*.105,Math.PI/2);ring.scale.set(.7,1,1)}
+   break;
+ case 'magazine':
+   // Majalah: nipis, kulit berwarna terang dan muka hadapan bergambar.
+   b(.90,.055,1.10,mat(0xe9a52b),0,.79,0);b(.86,.018,1.06,mat(0xf7f1df),0,.829,.01);
+   b(.86,.018,1.06,mat(0xd84d42),0,.85,.01);
+   b(.68,.012,.52,mat(0x38a6a0),.03,.865,-.16);
+   sph(.19,mat(0xf3d16b),.03,.91,-.14,1.25,.16,.85);
+   b(.66,.012,.09,mat(0xfff3d2),.02,.865,-.48);
+   b(.55,.01,.025,mat(0xfff3d2),.02,.865,.27);
+   break;
+ case 'exercisebook':
+   // Buku catatan: buku tebal bersampul merah, jahitan tengah dan helaian kosong.
+   b(.88,.14,1.08,mat(0x9b3037),0,.81,0);b(.78,.018,1.00,mat(0xfff8e8),0,.889,.012);
+   b(.07,.15,1.08,mat(0x6e2028),-.405,.81,0);
+   for(let k=0;k<8;k++)b(.58,.006,.012,mat(0x9bb8d3),.02,.902,-.34+k*.095);
+   b(.58,.014,.045,mat(0xe9c76b),.03,.904,-.43);break;
+ case 'newspaper':
+   // Akhbar: helaian lebar terbuka dengan lajur berita dan tajuk besar.
+   b(1.12,.035,.86,mat(0xf5f1e5),0,.78,0);
+   b(.94,.012,.12,mat(0x252525),0,.805,-.31);
+   for(let col=-1;col<=1;col++)for(let k=0;k<5;k++)b(.25,.008,.018,mat(0x777777),col*.31,.806,-.12+k*.09);
+   b(.42,.012,.20,mat(0x9c9c9c),-.25,.807,.28);b(.42,.012,.20,mat(0xb8b8b8),.25,.807,.28);break;
+ case 'folder':
+   b(.94,.07,1.12,mat(0xe2b84d),0,.79,0);b(.88,.025,1.04,mat(0xf3d77d),0,.84,.015);
+   b(.42,.045,.22,mat(0xe2b84d),-.22,.86,-.48);b(.48,.012,.16,mat(0xf8e8ae),.12,.86,-.40);
+   break;
+ case 'paper':
+   b(.88,.035,1.02,white,0,.77,0);for(let k=0;k<6;k++)b(.58,.008,.012,mat(0x8db4d7),.02,.795,-.35+k*.13);b(.12,.01,.12,mat(0xd66b62),-.31,.80,.34);break;
+ case 'bag':
+   sph(.46,m(1),0,.98,0,1,1.15,.62);b(.68,.58,.18,m(0),0,.82,.27);b(.58,.12,.05,dark,0,.58,.38);
+   for(const x of [-.28,.28]){const strap=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,12,28,Math.PI),m(6));strap.position.set(x,1.04,-.16);strap.rotation.z=Math.PI;g.add(strap)}
+   tor(.17,.045,m(6),0,1.53,-.02,Math.PI/2);sph(.045,metal,0,1.36,.39);break;
+ case 'pen': case 'inkpen': case 'pencil': case 'crayon': case 'chalk':
+   {const color=kind==='pen'?mat(0x2455b5):kind==='inkpen'?mat(0x222831):kind==='pencil'?mat(0xe6bd45):kind==='chalk'?white:m(0);
+   cyl(.085,.085,.88,color,0,.95,0,Math.PI/2);cyl(.086,.086,.12,metal,-.47,.95,0,Math.PI/2);
+   if(kind==='pencil'){cyl(.084,.008,.17,mat(0xd7b28a),.52,.95,0,Math.PI/2);cyl(.025,.008,.06,dark,.63,.95,0,Math.PI/2)}
+   else if(kind==='pen'){cyl(.088,.06,.12,mat(0x1c3e83),.48,.95,0,Math.PI/2);b(.035,.24,.025,metal,-.05,1.04,.09);sph(.03,metal,.57,.95,0)}
+   else if(kind==='inkpen'){cyl(.09,.06,.15,mat(0x171b22),.48,.95,0,Math.PI/2);cyl(.085,.085,.12,mat(0xd7dce2),-.48,.95,0,Math.PI/2);b(.025,.25,.025,mat(0xc6a34b),-.02,1.04,.09);cyl(.045,.012,.12,mat(0xc6a34b),.60,.95,0,Math.PI/2);}
+   else if(kind==='crayon'){cyl(.085,.02,.14,white,.49,.95,0,Math.PI/2)}
+   else{cyl(.085,.025,.1,white,.48,.95,0,Math.PI/2)} }
+   break;
+ case 'eraser':
+   sph(.22,mat(0xf3a5b3),0,.82,0,1.8,.55,1.25);b(.72,.045,.32,white,0,.91,0);break;
+ case 'ruler':
+   b(1.45,.09,.27,mat(0xf2c94c),0,.79,0);b(1.35,.018,.19,mat(0xffe59a),0,.84,0);
+   for(let k=0;k<=12;k++){const x=-.62+k*.103;b(.012,.025,k%3===0?.13:.07,dark,x,.86,-.035)}
+   for(let k=0;k<5;k++)b(.05,.012,.012,mat(0x6b5632),-.48+k*.24,.86,.08);break;
+ case 'sharpener':
+   sph(.25,m(2),0,.84,0,1.2,.75,1);b(.25,.07,.18,dark,0,1.02,.19);b(.13,.018,.11,metal,0,1.06,.22);b(.07,.025,.12,dark,.02,1.07,.26);break;
+ case 'board':
+   b(1.35,1.02,.14,wood,0,1.12,0);b(1.24,.9,.04,mat(0x286044),0,1.14,.085);b(1.4,.09,.2,wood,0,.57,.03);
+   b(.22,.025,.07,white,-.38,.64,.15);b(.22,.025,.07,m(2),.38,.64,.15);break;
+ case 'chair':
+   // Kerusi sekolah: tempat duduk, sandaran berpanel, kaki dan palang sokongan.
+   b(.82,.14,.72,wood,0,.82,0);b(.76,.045,.66,mat(0xc58a52),0,.915,.015);
+   b(.82,.82,.14,wood,0,1.28,-.29);
+   b(.68,.62,.035,mat(0xb77b45),0,1.30,-.205);
+   for(const x of [-.31,.31]){b(.085,.76,.085,wood,x,.40,.27);b(.085,.76,.085,wood,x,.40,-.27);}
+   for(const z of [-.27,.27])b(.07,.07,.58,wood,0,.38,z);
+   b(.88,.075,.11,wood,0,1.72,-.29);break;
+ case 'desk':
+   // Meja murid: permukaan, bibir meja, empat kaki, apron dan laci hadapan.
+   b(1.38,.15,.92,wood,0,1.12,0);b(1.30,.025,.84,mat(0xc99a64),0,1.205,.015);
+   b(1.42,.07,.07,mat(0x754526),0,1.12,.48);
+   for(const x of [-.56,.56])for(const z of [-.34,.34])b(.095,.98,.095,metal,x,.52,z);
+   b(.82,.32,.07,wood,0,.91,-.39);b(.66,.19,.035,mat(0xb77b45),0,.94,-.435);
+   sph(.035,metal,0,.95,-.47);break;
+ case 'scissors':
+   for(const x of [-.2,.2]){tor(.15,.052,m(1),x,.76,.13);}
+   const blade1=b(.07,.76,.035,metal,-.09,1.18,-.02);blade1.rotation.z=-.20;
+   const blade2=b(.07,.76,.035,metal,.09,1.18,-.02);blade2.rotation.z=.20;
+   sph(.08,mat(0xd5dce0),0,1.51,0);break;
+ case 'glue':
+   cyl(.23,.26,.68,m(0),0,.9,0);cyl(.18,.22,.12,white,0,1.3,0);cyl(.13,.13,.2,m(2),0,1.45,0);cyl(.15,.15,.08,dark,0,1.59,0);b(.035,.22,.02,white,.12,1.45,.13);break;
+ case 'pencilcase':
+   {const pc=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.65,8,20),m(3));pc.rotation.z=Math.PI/2;pc.position.set(0,.88,0);g.add(pc);b(.72,.025,.035,metal,0,1.05,.22);sph(.045,m(2),.36,1.05,.22)}break;
+ case 'compass':
+   sph(.13,metal,0,1.52,0);b(.11,.18,.12,m(2),0,1.56,0);
+   const legA=b(.075,.9,.07,metal,-.19,1.05,0);legA.rotation.z=-.2;
+   const legB=b(.075,.9,.07,metal,.19,1.05,0);legB.rotation.z=.2;
+   cyl(.025,.008,.16,dark,-.28,.58,0);cyl(.025,.008,.16,dark,.28,.58,0);break;
+ case 'duster':
+   b(.9,.26,.42,wood,0,.83,0);b(.86,.10,.39,mat(0xe8d7b7),0,1.0,0);
+   for(let k=0;k<8;k++)b(.025,.10,.34,mat(0xc6a477),-.35+k*.1,1.08,0);break;
+ case 'cupboard':
+   // Khizānah: almari pakaian dua pintu, panel timbul, engsel dan kaki.
+   b(1.08,1.66,.64,wood,0,1.12,0);
+   b(1.00,.055,.58,mat(0x6e432a),0,1.96,0);
+   for(const x of [-.27,.27]){
+     b(.47,1.43,.055,mat(x<0?0x9f6038:0xa96b40),x,1.12,.345);
+     b(.37,1.30,.018,mat(0xb77b4e),x,1.12,.38);
+     for(const y of [.48,1.72])b(.035,.12,.025,metal,x<0?-.515:.515,y,.36);
+   }
+   b(.035,1.42,.07,mat(0x5b3825),0,1.12,.36);
+   for(const x of [-.09,.09]){const h=cyl(.025,.025,.11,mat(0xe6c36b),x,1.12,.43,Math.PI/2);}
+   for(const x of [-.39,.39])for(const z of [-.22,.22])b(.12,.12,.12,mat(0x68452f),x,.27,z);
+   break;
+ case 'cupboard2':
+   // Dūlāb: almari rak terbuka dengan dua tingkat simpanan dan dua laci bawah.
+   b(1.12,1.72,.62,mat(0x8a5935),0,1.12,0);
+   b(1.02,.06,.58,mat(0x6e432a),0,2.01,0);
+   b(.94,.07,.50,mat(0xb98450),0,.34,0);
+   for(const x of [-.49,.49])b(.075,1.62,.58,mat(0x9a6338),x,1.14,0);
+   b(.94,.075,.54,mat(0x9a6338),0,1.34,0);
+   b(.94,.075,.54,mat(0x9a6338),0,1.82,0);
+   // Ruang rak belakang supaya kelihatan seperti kabinet penyimpanan.
+   b(.92,1.42,.045,mat(0xc89a69),0,1.18,-.27);
+   for(const y of [.70,.98]){
+     b(.90,.25,.045,mat(0xb77b45),0,y,.325);
+     for(const x of [-.28,.28])b(.025,.19,.025,metal,x,y,.36);
+   }
+   // Dua laci berasingan di bahagian bawah.
+   for(const x of [-.235,.235]){b(.43,.27,.06,mat(0xd7b078),x,.53,.33);b(.08,.035,.035,metal,x,.54,.38);}
+   break;
+ case 'basket':
+   cyl(.46,.32,.72,m(2),0,.82,0);cyl(.49,.49,.08,wood,0,1.2,0);
+   for(let k=0;k<12;k++){const a=k*Math.PI/6;const bar=b(.035,.65,.035,wood,Math.cos(a)*.37,.82,Math.sin(a)*.37);bar.rotation.y=a}
+   for(let y=.62;y<1.12;y+=.13)tor(.39,.025,wood,0,y,0,Math.PI/2);break;
+ case 'clock':
+   // Jam dinding bulat: muka tegak, angka 1–12 dan jarum berpangsi di tengah.
+   {const disk=(radius,depth,material,z)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,64),material);o.rotation.x=Math.PI/2;o.position.set(0,1.22,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+    disk(.66,.16,mat(0x343b43,.38,.45),0);
+    disk(.605,.045,mat(0xc69a48,.28,.72),.095);
+    disk(.565,.025,mat(0xfffdf5),.13);
+    tor(.59,.022,mat(0xe0bd70,.25,.75),0,1.22,.15);
+    for(let k=0;k<60;k++){const a=k*Math.PI/30,major=k%5===0,r=major?.475:.492;const mark=b(major?.018:.009,major?.055:.027,.012,mat(0x303943),Math.sin(a)*r,1.22+Math.cos(a)*r,.17);mark.rotation.z=-a;}
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,512,512);ctx.fillStyle='#202a32';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 37px Arial';
+    for(let n=1;n<=12;n++){const a=n*Math.PI/6;ctx.fillText(String(n),256+Math.sin(a)*194,256-Math.cos(a)*194);}
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;const numbers=new THREE.Mesh(new THREE.CircleGeometry(.515,64),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));numbers.position.set(0,1.22,.184);g.add(numbers);
+    const hands=new THREE.Group();hands.position.set(0,1.22,.215);g.add(hands);
+    const hand=(width,length,material,angle)=>{const h=box(hands,width,length,.018,material,0,length/2,0);h.rotation.z=angle;return h;};
+    hand(.052,.255,mat(0x263440,.35,.35),Math.PI/6);
+    hand(.031,.405,mat(0x263440,.35,.35),-Math.PI/18);
+    hand(.012,.455,mat(0xc7473c),Math.PI/2);
+    sph(.047,mat(0xc69a48),0,1.22,.245);
+    tor(.085,.018,metal,0,1.90,-.02,Math.PI/2);
+   }
+   break;
+ }
+}
+// Paparan gambar kuiz menggunakan model 3D yang sama seperti objek dalam kelas.
+let quizThumbRenderer=null,quizThumbScene=null,quizThumbCamera=null,quizThumbGroup=null;
+function renderQuizObject(item){
+ const host=document.getElementById('quizObjectMount');if(!host)return;
+ const source=displayItems.find(x=>x[0]===item.ar);if(!source)return;
+ const kind=source[2];
+ if(!quizThumbRenderer){
+  quizThumbRenderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  quizThumbRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  quizThumbRenderer.setSize(320,210,false);
+  quizThumbRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  quizThumbScene=new THREE.Scene();
+  quizThumbCamera=new THREE.PerspectiveCamera(34,320/210,.1,50);
+  quizThumbCamera.position.set(3.1,2.45,4.2);quizThumbCamera.lookAt(0,.92,0);
+  quizThumbScene.add(new THREE.HemisphereLight(0xffffff,0x69734b,2.0));
+  const keyLight=new THREE.DirectionalLight(0xffffff,2.1);keyLight.position.set(3,5,4);quizThumbScene.add(keyLight);
+ }
+ if(quizThumbGroup){quizThumbScene.remove(quizThumbGroup);quizThumbGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ quizThumbGroup=new THREE.Group();makeProp(kind,quizThumbGroup);quizThumbScene.add(quizThumbGroup);
+ host.replaceChildren(quizThumbRenderer.domElement);
+ quizThumbRenderer.render(quizThumbScene,quizThumbCamera);
+}
+
+const displayObjects=[];
+displayItems.forEach((it,i)=>{
+ const col=i%5,row=Math.floor(i/5),x=(col-2)*2.75,z=-3.5+row*1.75;
+ const stand=new THREE.Group();stand.position.set(x,0,z);room.add(stand);
+ box(stand,1.8,.28,1.25,mat(0x829b4c),0,.16,0);
+ box(stand,1.68,.08,1.13,mat(0xf1d89a),0,.34,0);
+ const prop=new THREE.Group();prop.position.y=.38;prop.userData.word=it;stand.add(prop);displayObjects.push(prop);makeProp(it[2],prop);loadRealProp(it[2],prop);
+ const label=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.56),new THREE.MeshBasicMaterial({map:labelTexture(it[0],it[1]),transparent:false}));
+ label.position.set(0,1.83,.18);stand.add(label);
+});
+// Papan tanda utama kini berada di atas bumbung.
+// raycasting
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let downX=0,downY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(Math.hypot(e.clientX-downX,e.clientY-downY)>9)return;
+  pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pointer,camera);
+  const hits=ray.intersectObjects(displayObjects,true);
+  if(hits.length){
+    let obj=hits[0].object;
+    while(obj && !obj.userData.word)obj=obj.parent;
+    if(obj && obj.userData.word){
+      const [ar,ms]=obj.userData.word;
+      if(currentMode==='sentence'){showSentenceForItem(obj.userData.word);return;}
+      if(currentMode==='question'){showWhatForItem(obj.userData.word);return;}
+      speak(ar,ms);
+    }
+  }
+});
+let speechRunId=0;
+function speak(ar,ms,onDone){
+  const el=document.getElementById('toast');
+  el.innerHTML='<span class="toastAr"></span><span class="toastMs"></span>';
+  el.querySelector('.toastAr').textContent=ar;
+  el.querySelector('.toastMs').textContent=ms;
+  el.style.display='block';
+  if(!('speechSynthesis' in window)){
+    setTimeout(()=>{el.style.display='none';if(typeof onDone==='function')onDone()},3500);
+    return;
+  }
+  const synth=window.speechSynthesis;
+  const runId=++speechRunId;
+  let finished=false;
+  const done=()=>{
+    if(finished || runId!==speechRunId)return;
+    finished=true;el.style.display='none';
+    if(typeof onDone==='function')onDone();
+  };
+  const b=new SpeechSynthesisUtterance(ms);b.lang='ms-MY';b.rate=.88;
+  const a=new SpeechSynthesisUtterance(ar);a.lang='ar-SA';a.rate=.78;
+  b.onend=done;b.onerror=done;
+  a.onend=()=>{
+    if(runId!==speechRunId)return;
+    try{synth.speak(b)}catch(e){done()}
+  };
+  a.onerror=()=>{
+    if(runId!==speechRunId)return;
+    try{synth.speak(b)}catch(e){done()}
+  };
+  try{
+    synth.cancel();
+    setTimeout(()=>{
+      if(runId!==speechRunId)return;
+      try{synth.speak(a)}catch(e){done()}
+    },120);
+  }catch(e){done()}
+  // Fallback panjang sahaja jika pelayar gagal menghantar event onend.
+  // Jangan potong bacaan biasa; paparan ditutup melalui event selesai sebenar.
+  setTimeout(()=>{
+    if(runId===speechRunId && !finished){
+      done();
+    }
+  },60000);
+}
+
+let score=Number(localStorage.getItem('ma_score')||0),best=Number(localStorage.getItem('ma_best')||0);
+function paintScore(){document.getElementById('score').textContent=score;document.getElementById('best').textContent=best}
+paintScore();
+function addScore(n){score+=n;best=Math.max(best,score);localStorage.setItem('ma_score',score);localStorage.setItem('ma_best',best);paintScore()}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.style.display='none',1800)}
+document.getElementById('reset').onclick=()=>{if(confirm('Reset semua markah dan rekod?')){score=0;best=0;localStorage.removeItem('ma_score');localStorage.removeItem('ma_best');paintScore();showToast('Markah telah direset')}};
+function showReturnMainButton(){const b=document.getElementById('returnMain');b.style.display='block';b.textContent='⌂  MENU UTAMA';}
+document.getElementById('enter').addEventListener('click',()=>{document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true;showToast('Selamat datang ke kelas Bahasa Arab!')});
+function returnToMainMenu(){
+  try{speechSynthesis?.cancel()}catch(e){}
+  document.getElementById('panel').style.display='none';
+  document.getElementById('schoolPanel').style.display='none';
+  document.getElementById('toast').style.display='none';
+  document.getElementById('modeBadge').style.display='none';
+  document.getElementById('menu').style.display='flex';
+  document.getElementById('returnMain').style.display='none';
+  controls.enabled=false;
+  activeActivity=0;currentMode='';
+  window.activeTaskContext=null;
+}
+document.getElementById('returnMain').onclick=returnToMainMenu;
+// The button is shown whenever any teacher/student route enters the classroom.
+document.getElementById('panelMain').onclick=returnToMainMenu;
+const panel=document.getElementById('panel'),content=document.getElementById('panelContent');
+document.getElementById('exit').onclick=()=>{
+  speechSynthesis?.cancel();document.getElementById('toast').style.display='none';
+  if(activeActivity===5){
+    // Jika sedang menjawab soalan/lihat keputusan, kembali ke menu utama kuiz.
+    // Jika sudah berada di menu utama kuiz, keluar ke paparan utama permainan.
+    const sedangDiMenuKuiz=!!content.querySelector('[data-sec]');
+    if(sedangDiMenuKuiz){
+      panel.style.display='none';
+      activeActivity=0;
+    }else{
+      quizMenu();
+      document.getElementById('panelTitle').textContent='5. KUIZ · PILIH BAHAGIAN';
+      panel.style.display='block';
+    }
+  }else{
+    panel.style.display='none';activeActivity=0;currentMode='';document.getElementById('modeBadge').style.display='none';
+  }
+};
+let activeActivity=0;
+let currentMode="";
+const words=[
+ ['قَلَمٌ','Pen','🖊️'],['قَلَمُ رَصَاصٍ','Pensel','✏️'],['قَلَمُ حِبْرٍ','Pen dakwat','🖋️'],
+ ['قَلَمُ تَلْوِينٍ','Pensel warna','🖍️'],['مِمْحَاةٌ','Pemadam','🧽'],['مِبْرَاةٌ','Pengasah pensel','🔪'],
+ ['مِسْطَرَةٌ','Pembaris','📏'],['مِقْلَمَةٌ','Bekas pensel','🧰'],['حَقِيبَةٌ','Beg sekolah','🎒'],
+ ['مِقَصٌّ','Gunting','✂️'],['صَمْغٌ','Gam','🧴'],['فِرْجَارٌ','Jangka lukis','📐'],
+ ['كِتَابٌ','Buku teks','📕'],['كُرَّاسَةٌ','Buku tulis','📒'],['دَفْتَرٌ','Buku catatan','📓'],
+ ['مَجَلَّةٌ','Majalah','📔'],['صَحِيفَةٌ','Lembaran / akhbar','📰'],['وَرَقَةٌ','Helai kertas','📄'],
+ ['سَبُّورَةٌ','Papan tulis','🟩'],['طَبْشُورٌ','Kapur tulis','🖍️'],['مِمْسَحَةٌ','Pemadam papan tulis','🧽'],
+ ['مَكْتَبٌ','Meja','🪵'],['كُرْسِيٌّ','Kerusi','🪑'],['خِزَانَةٌ','Almari','🗄️'],['دُولَابٌ','Almari','🗄️'],
+ ['سَلَّةُ الْمُهْمَلَاتِ','Bakul sampah','🗑️'],['سَاعَةٌ','Jam dinding','🕒']
+];
+function openPanel(n){
+ activeActivity=n;
+ currentMode=n===2?'sentence':n===3?'question':n===1?'pronounce':n===4?'numbers':'quiz';
+ const badge=document.getElementById('modeBadge');
+ if(n===2 || n===3){
+  panel.style.display='none';
+  badge.style.display='block';
+  const modeLabel=n===2?'MOD BINA AYAT':'MOD SOAL JAWAB';
+  badge.innerHTML=`🗣️ ${modeLabel} AKTIF — SENTUH OBJEK DALAM KELAS <button id="endMode">TAMAT</button>`;
+  document.getElementById('endMode').onclick=()=>{currentMode='';activeActivity=0;badge.style.display='none';speechSynthesis?.cancel();document.getElementById('toast').style.display='none';};
+  showToast(`${modeLabel} aktif. Sentuh satu objek 3D di dalam kelas.`);
+  return;
+ }
+ badge.style.display='none';
+ panel.style.display='block';
+ const titles={1:'1. SEBUTAN',2:'2. SEBUT DAN BINA AYAT',3:'3. SOAL JAWAB: APA INI?',4:'4. NOMBOR 1–20',5:'5. KUIZ · 5 BAHAGIAN'};
+ document.getElementById('panelTitle').textContent=titles[n];
+ if(n===1)activityPronounce();if(n===3)activityWhat();if(n===4)activityNumbers();if(n===5)activityQuiz();
+}
+function activityPronounce(){let i=0;const show=()=>{const w=words[i];content.innerHTML=`<p class="small">Sebutan ${i+1}/${words.length} · Tekan Dengar atau Seterusnya.</p><div style="font-size:72px;text-align:center">${w[2]}</div><div class="bigArabic">${w[0]}</div><div class="translation">${w[1]}</div><div class="rowBtns"><button class="choice" id="hearWord">🔊 Dengar</button><button class="choice" id="nextWord">Seterusnya ➜</button></div>`;document.getElementById('hearWord').onclick=()=>speak(w[0],w[1]);document.getElementById('nextWord').onclick=()=>{i=(i+1)%words.length;addScore(1);show()}};show()}
+function activitySentence(){content.innerHTML='<p class="small">Mod Bina Ayat aktif. Tutup panel dan sentuh objek 3D di dalam kelas.</p>';}
+const feminineWords=new Set(['مِمْحَاةٌ','مِبْرَاةٌ','مِسْطَرَةٌ','مِقْلَمَةٌ','حَقِيبَةٌ','كُرَّاسَةٌ','مَجَلَّةٌ','صَحِيفَةٌ','وَرَقَةٌ','سَبُّورَةٌ','مِمْسَحَةٌ','خِزَانَةٌ','سَلَّةُ الْمُهْمَلَاتِ','سَاعَةٌ']);
+const malayIndefinite={
+ 'قَلَمٌ':'sebatang pen','قَلَمُ رَصَاصٍ':'sebatang pensel','قَلَمُ حِبْرٍ':'sebatang pen dakwat','قَلَمُ تَلْوِينٍ':'sebatang pensel warna',
+ 'مِمْحَاةٌ':'sebiji pemadam','مِبْرَاةٌ':'sebuah pengasah pensel','مِسْطَرَةٌ':'sebatang pembaris','مِقْلَمَةٌ':'sebuah bekas pensel',
+ 'حَقِيبَةٌ':'sebuah beg sekolah','مِقَصٌّ':'sebilah gunting','صَمْغٌ':'gam','فِرْجَارٌ':'sebuah jangka lukis',
+ 'كِتَابٌ':'sebuah buku teks','كُرَّاسَةٌ':'sebuah buku tulis','دَفْتَرٌ':'sebuah buku catatan','مَجَلَّةٌ':'sebuah majalah',
+ 'صَحِيفَةٌ':'sehelai lembaran','وَرَقَةٌ':'sehelai kertas','سَبُّورَةٌ':'sebuah papan tulis','طَبْشُورٌ':'sebatang kapur tulis',
+ 'مِمْسَحَةٌ':'sebuah pemadam papan tulis','مَكْتَبٌ':'sebuah meja','كُرْسِيٌّ':'sebuah kerusi','خِزَانَةٌ':'sebuah almari','دُولَابٌ':'sebuah almari',
+ 'سَلَّةُ الْمُهْمَلَاتِ':'sebuah bakul sampah','سَاعَةٌ':'sebuah jam dinding'
+};
+
+function speakSentenceThenHide(ar,ms){
+ // Paparan ayat kekal sehingga bacaan Arab dan Melayu benar-benar tamat.
+ // Fungsi speak mengurus giliran suara dan event onend/onerror.
+ speak(ar,ms,()=>{});
+}
+
+function showSentenceForItem(w){
+ const isFem=feminineWords.has(w[0]);
+ const noun=malayIndefinite[w[0]]||w[1].toLowerCase();
+ const patterns=isFem?[
+  [`هَذِهِ ${w[0]}`,`Ini ${noun}.`],
+  [`عِنْدِي ${w[0]}`,`Saya ada ${noun}.`],
+  [`مَا عِنْدِي ${w[0]}`,`Saya tidak ada ${noun}.`]
+ ]:[
+  [`هَذَا ${w[0]}`,`Ini ${noun}.`],
+  [`عِنْدِي ${w[0]}`,`Saya ada ${noun}.`],
+  [`مَا عِنْدِي ${w[0]}`,`Saya tidak ada ${noun}.`]
+ ];
+ const sentence=patterns[Math.floor(Math.random()*patterns.length)];
+ speakSentenceThenHide(sentence[0],sentence[1]);
+ addScore(2);
+}
+let qIndex=0;
+function activityWhat(){content.innerHTML='<p class="small">Mod Soal Jawab aktif. Sentuh satu objek 3D di dalam kelas untuk melihat satu soalan dan jawapan.</p>';}
+function showWhatForItem(w){
+ const isFem=feminineWords.has(w[0]);
+ const question=isFem?'مَا هَذِهِ؟':'مَا هَذَا؟';
+ const demonstrative=isFem?'هَذِهِ':'هَذَا';
+ const answer=`${demonstrative} ${w[0]}`;
+ const malayQuestion='Apakah ini?';
+ const malayAnswer=`Ini ${malayIndefinite[w[0]]||w[1].toLowerCase()}.`;
+ speakSentenceThenHide(`${question} ${answer}`,`${malayQuestion} ${malayAnswer}`);
+ addScore(2);
+}
+const nums=[['١','وَاحِدٌ','Satu'],['٢','اِثْنَانِ','Dua'],['٣','ثَلَاثَةٌ','Tiga'],['٤','أَرْبَعَةٌ','Empat'],['٥','خَمْسَةٌ','Lima'],['٦','سِتَّةٌ','Enam'],['٧','سَبْعَةٌ','Tujuh'],['٨','ثَمَانِيَةٌ','Lapan'],['٩','تِسْعَةٌ','Sembilan'],['١٠','عَشَرَةٌ','Sepuluh'],['١١','أَحَدَ عَشَرَ','Sebelas'],['١٢','اِثْنَا عَشَرَ','Dua belas'],['١٣','ثَلَاثَةَ عَشَرَ','Tiga belas'],['١٤','أَرْبَعَةَ عَشَرَ','Empat belas'],['١٥','خَمْسَةَ عَشَرَ','Lima belas'],['١٦','سِتَّةَ عَشَرَ','Enam belas'],['١٧','سَبْعَةَ عَشَرَ','Tujuh belas'],['١٨','ثَمَانِيَةَ عَشَرَ','Lapan belas'],['١٩','تِسْعَةَ عَشَرَ','Sembilan belas'],['٢٠','عِشْرُونَ','Dua puluh']];
+function activityNumbers(){let i=0;content.innerHTML='<p class="small">Belajar nombor 1 hingga 20 dalam Bahasa Arab.</p><div class="bigArabic" id="digit"></div><div class="bigArabic" id="ar"></div><div class="translation" id="ms"></div><div class="rowBtns"><button class="choice" id="hear">🔊 Dengar</button><button class="choice" id="next">Seterusnya ➜</button></div>';const show=()=>{digit.textContent=nums[i][0];ar.textContent=nums[i][1];ms.textContent=nums[i][2];speak(nums[i][1],nums[i][2])};show();hear.onclick=()=>speak(nums[i][1],nums[i][2]);next.onclick=()=>{i=(i+1)%nums.length;show();addScore(1)}}
+
+const quizSections=[
+ {name:'1. TEKA PERKATAAN',desc:'Pilih perkataan Arab yang betul berdasarkan maksud Melayu.',type:'choice'},
+ {name:'2. مَا هَذَا؟ / مَا هَذِهِ؟',desc:'Pilih kata tunjuk yang betul untuk perkataan Arab.',type:'question'},
+ {name:'3. TULIS 26 PERKATAAN',desc:'Taip perkataan Arab berdasarkan maksud Melayu. Baris/harakat tidak diwajibkan.',type:'write'},
+ {name:'4. TEKA 26 GAMBAR',desc:'Lihat gambar dan pilih perkataan Arab yang betul.',type:'picture'},
+ {name:'5. PADANKAN IKUT WARNA',desc:'Pilih satu perkataan Arab, kemudian pilih maksud Melayunya yang sepadan.',type:'match'}
+];
+const quizItems=words.map(([ar,ms,emoji])=>({
+ ar,ms,emoji,
+ q:`Apakah bahasa Arab bagi ${ms.toUpperCase()}?`,
+ f:feminineWords.has(ar)?'مَا هَذِهِ؟':'مَا هَذَا؟'
+}));
+let quizSection=0,qi=0,correct=0,answered=false,selectedArabic=null,matched=new Set();
+const pairColors=['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff','#ffc6ff','#fdffb6','#a0c4ff','#ffadad','#d0f4de','#f1c0e8'];
+function activityQuiz(){quizMenu()}
+function quizMenu(){
+ const code=window.activeTaskContext?.studentCode||'';
+ const weak=code?getInterventionItems(code):[];
+ content.innerHTML=`<h2>🏆 KUIZ أَدَوَاتُ الدِّرَاسَةِ</h2><p class="small">5 bahagian · ${quizItems.length} soalan setiap bahagian · Jumlah ${quizItems.length*5} soalan</p><div class="quizTabs">${quizSections.map((x,i)=>`<button class="quizTab" data-sec="${i}">${x.name}<br><small>${quizItems.length} soalan</small></button>`).join('')}</div>${code?`<div class="schoolList"><h3>🎯 Latihan pemulihan saya</h3><p class="small">${weak.length?`${weak.length} perkataan dikenal pasti daripada rekod kesalahan kamu.`:'Belum ada perkataan yang dikenal pasti perlu latihan berdasarkan rekod.'}</p><button class="schoolBtn" id="startIntervention" ${weak.length?'':'disabled'}>Mula latihan khas saya</button></div>`:''}<div class="feedback">Pilih bahagian kuiz untuk bermula.</div>`;
+ content.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>startQuiz(Number(b.dataset.sec)));
+ const ib=document.getElementById('startIntervention');if(ib)ib.onclick=startIntervention;
+}
+function getInterventionItems(code){
+ const m=(schoolData.mastery||{})[code]||{};
+ return quizItems.map(item=>({item,rec:m[item.ms]})).filter(x=>x.rec&&(x.rec.wrong||0)>0&&masteryStatus(x.rec).label!=='Menguasai').sort((a,b)=>(b.rec.wrong||0)-(a.rec.wrong||0)).slice(0,8).map(x=>x.item);
+}
+let interventionItems=[],interventionIndex=0,interventionCorrect=0,interventionAnswered=false;
+function startIntervention(){
+ interventionItems=getInterventionItems(window.activeTaskContext?.studentCode||'');interventionIndex=0;interventionCorrect=0;interventionAnswered=false;
+ if(!interventionItems.length){quizMenu();return}
+ logLearningEvent({eventType:'intervensi_dimulakan',section:'Latihan pemulihan individu',detail:`${interventionItems.length} perkataan sasaran`});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));
+ showInterventionQuestion();
+}
+function showInterventionQuestion(){
+ if(interventionIndex>=interventionItems.length){
+  const total=interventionItems.length;content.innerHTML=`<h2>Latihan pemulihan selesai</h2><div class="bigArabic">أَحْسَنْتَ!</div><div class="translation">${interventionCorrect} / ${total} jawapan betul</div><p class="small">Rekod latihan ini telah ditambah pada profil pembelajaran. Guru boleh menyemak perubahan selepas latihan.</p><div class="rowBtns"><button class="choice" id="againIntervention">Ulang latihan</button><button class="choice" id="backIntervention">Menu kuiz</button></div>`;
+  logLearningEvent({eventType:'intervensi_selesai',section:'Latihan pemulihan individu',detail:`${interventionCorrect}/${total} betul`});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));
+  document.getElementById('againIntervention').onclick=startIntervention;document.getElementById('backIntervention').onclick=quizMenu;return;
+ }
+ interventionAnswered=false;const item=interventionItems[interventionIndex];const choices=[item,...quizItems.filter(x=>x.ms!==item.ms).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ content.innerHTML=`<p class="small">INTERVENSI INDIVIDU · ${interventionIndex+1}/${interventionItems.length}</p><h2>Kenali semula perkataan ini</h2><div style="font-size:64px;text-align:center">${item.emoji}</div><div class="bigArabic">${item.ar}</div><p class="translation">Apakah maksud perkataan ini?</p><div class="quizGrid">${choices.map(x=>`<button class="choice" data-intervention="${escSchool(x.ms)}">${escSchool(x.ms)}</button>`).join('')}</div><div class="feedback" id="interventionFeedback">Dengar sebutan, kemudian pilih maksud yang betul.</div><div class="rowBtns"><button class="choice" id="hearIntervention">🔊 Dengar sebutan</button></div>`;
+ document.getElementById('hearIntervention').onclick=()=>speak(item.ar,item.ms);
+ content.querySelectorAll('[data-intervention]').forEach(b=>b.onclick=()=>{if(interventionAnswered)return;const ok=b.dataset.intervention===item.ms;interventionAnswered=true;recordWordAttempt(item,'Intervensi individu',ok);if(ok){interventionCorrect++;b.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent='Betul! Bagus. Cuba ingat perkataan ini.'}else{b.style.background='#ffb9b9';const right=content.querySelector(`[data-intervention="${CSS.escape(item.ms)}"]`);if(right)right.style.background='#9bf0bd';document.getElementById('interventionFeedback').textContent=`Belum tepat. Jawapan: ${item.ms}. Dengar dan cuba ingat.`}const next=document.createElement('button');next.className='choice';next.textContent=interventionIndex===interventionItems.length-1?'Lihat keputusan':'Perkataan seterusnya';next.onclick=()=>{interventionIndex++;showInterventionQuestion()};content.appendChild(next);});
+ speak(item.ar,`Lihat gambar dan dengar. Apakah maksud perkataan ini: ${item.ms}?`);
+}
+
+function startQuiz(sec){
+ quizSection=sec;qi=0;correct=0;answered=false;selectedArabic=null;matched=new Set();
+ // Jangan paparkan soalan sehingga arahan pembukaan selesai dibaca.
+ speak('هَيَّا نَبْدَأُ','Mari kita mulakan kuiz.',()=>showQuizQuestion());
+}
+function normArabic(v){return (v||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'').trim()}
+function optionsFor(item){return [item,...quizItems.filter(x=>x.ms!==item.ms).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}
+function feedback(ok,answer,onDone){
+ const fb=document.getElementById('fb'); if(!fb)return;
+ fb.innerHTML=ok?'<span style="color:#78ffad">صَحِيحٌ — SOHEH! ⭐</span><br><span>Hebat! Jawapan kamu betul. أَحْسَنْتَ!</span>':'<span style="color:#ff9b9b">خَطَأٌ — KHOTO’</span><br><span>Tak mengapa, cuba lagi.</span>';
+ // Tunggu sehingga bacaan Arab dan Melayu selesai sebelum menukar soalan.
+ speak(ok?'صَحِيحٌ، أَحْسَنْتَ!':'خَطَأٌ',ok?'Betul! Hebat! Jawapan kamu betul.':'Salah. Tak mengapa, cuba lagi.',onDone);
+}
+function finishQuizSection(){
+ if(window.activeTaskContext){saveTaskResult(window.activeTaskContext.taskId,window.activeTaskContext.studentCode,correct,quizItems.length,'Kuiz');window.activeTaskContext=null;}
+ content.innerHTML=`<h2 style="text-align:center">TAHNIAH! 🏆</h2><div class="bigArabic">أَحْسَنْتَ!</div><div class="translation">Markah bahagian ini: ${correct}/${quizItems.length}</div><div class="feedback">${correct===quizItems.length?'Sempurna! Hebat sekali! 🌟':correct>=Math.ceil(quizItems.length*.7)?'Bagus! Teruskan usaha! ⭐':'Terus berlatih. Kamu pasti boleh! 💪'}</div><div class="rowBtns"><button class="choice" id="backQuiz">Menu Kuiz</button><button class="choice" id="retryQuiz">Ulang Bahagian</button></div>`;
+ document.getElementById('backQuiz').onclick=quizMenu;
+ document.getElementById('retryQuiz').onclick=()=>startQuiz(quizSection);
+}
+function nextQuiz(){qi++;if(qi>=quizItems.length){answered=false;finishQuizSection();return}answered=false;selectedArabic=null;showQuizQuestion()}
+function award(ok,item){
+ recordWordAttempt(item,quizSections[quizSection].name,ok);
+ if(ok){correct++;addScore(5);answered=true;feedback(true,item.ar+' — '+item.ms,nextQuiz)}
+ else{answered=false;feedback(false,item.ar+' — '+item.ms)}
+}
+function showQuizQuestion(instructionDone=false){
+ const item=quizItems[(qi*7+quizSection)%quizItems.length],sec=quizSections[quizSection];
+ if(sec.type==='match'){showMatchQuestion();return}
+ // Bahagian مَا هَذَا / مَا هَذِهِ: baca arahan untuk item ini dahulu,
+ // kemudian barulah pilihan jawapan dipaparkan.
+ if(sec.type==='question' && !instructionDone){
+  const instruction='Perkataan '+item.ms+'. Dengar arahan dahulu, kemudian pilih soalan yang betul: ma haza atau ma hazihi.';
+  speak('مَا هَذَا أَمْ مَا هَذِهِ؟',instruction,()=>showQuizQuestion(true));
+  return;
+ }
+ let body='';
+ if(sec.type==='choice'){
+  body=`<div class="bigArabic">اِخْتَرِ الْكَلِمَةَ</div><p class="translation">${item.ms}</p><div class="rowBtns">${optionsFor(item).map(x=>`<button class="choice" data-v="${x.ms}">${x.ar}</button>`).join('')}</div>`;
+ }else if(sec.type==='question'){
+  const forms=['مَا هَذَا؟','مَا هَذِهِ؟'];
+  body=`<p class="translation">Perkataan: ${item.ar} (${item.ms})</p><div class="bigArabic">Pilih soalan yang betul:</div><div class="rowBtns">${forms.map((f,i)=>`<button class="choice" data-form="${i}">${f}</button>`).join('')}</div>`;
+ }else if(sec.type==='write'){
+  body=`<div class="bigArabic">${item.ms}</div><p class="small">Tulis dalam Bahasa Arab:</p><input class="quizInput" id="writeAnswer" lang="ar" inputmode="text" autocomplete="off" placeholder="اكتب هنا"><div class="rowBtns"><button class="choice" id="checkWrite">Semak Jawapan</button></div>`;
+ }else{
+  body=`<div class="quizObjectFrame" id="quizObjectMount" role="img" aria-label="Model 3D ${item.ms}"></div><div class="quizObjectCaption">Model 3D objek pembelajaran</div><p class="translation">Apakah alat pembelajaran ini?</p><div class="rowBtns">${optionsFor(item).map(x=>`<button class="choice" data-v="${x.ms}">${x.ar}</button>`).join('')}</div>`;
+ }
+ content.innerHTML=`<p class="small">${sec.name} · Soalan ${qi+1}/${quizItems.length}</p><p class="small">${sec.desc}</p>${body}<div class="rowBtns"><button class="choice" id="repeatQ">🔊 Dengar soalan</button></div><div class="feedback" id="fb"></div><div class="small">Markah: ${correct}/${quizItems.length}</div>`;
+ if(sec.type==='picture') renderQuizObject(item);
+ document.getElementById('repeatQ').onclick=()=>speak(item.ar||item.f||'اِخْتَرِ الْكَلِمَةَ',item.q||('Pilih jawapan yang betul bagi '+item.ms+'.'));
+ // Bacakan arahan/soalan setiap kali soalan baharu dipaparkan.
+ if(sec.type==='choice') speak('اِخْتَرِ الْكَلِمَةَ','Pilih perkataan Arab bagi '+item.ms+'.');
+ else if(sec.type==='question') { /* Arahan sudah selesai sebelum pilihan dipaparkan. */ }
+ else if(sec.type==='write') speak('اُكْتُبِ الْكَلِمَةَ','Tulis perkataan Arab bagi '+item.ms+'.');
+ else if(sec.type==='picture') speak('مَا هَذَا؟','Apakah alat pembelajaran ini?');
+ content.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{if(answered)return;const ok=btn.dataset.v===item.ms;award(ok,item)});
+ content.querySelectorAll('[data-form]').forEach(btn=>btn.onclick=()=>{if(answered)return;const correctForm=item.f==='مَا هَذَا؟'?0:1;award(Number(btn.dataset.form)===correctForm,item)});
+ const check=document.getElementById('checkWrite');
+ if(check)check.onclick=()=>{if(answered)return;const ok=normArabic(document.getElementById('writeAnswer').value)===normArabic(item.ar);award(ok,item)};
+}
+function showMatchQuestion(){
+ const item=quizItems[qi],choices=optionsFor(item);
+ const colors=['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff'];
+ selectedArabic=null;
+ content.innerHTML=`<p class="small">${quizSections[4].name} · Soalan ${qi+1}/${quizItems.length}</p><p class="small">Sentuh kad Arab yang berwarna. Kemudian sentuh maksud Melayu yang sepadan.</p><div class="quizGrid">${choices.map((x,i)=>`<button class="quizTile" style="background:${colors[i]}" data-ar="${x.ms}">${x.ar}</button>`).join('')}</div><div class="quizGrid">${choices.slice().sort(()=>Math.random()-.5).map(x=>`<button class="quizTile" data-ms="${x.ms}">${x.ms}</button>`).join('')}</div><div class="feedback" id="fb">Pilih satu perkataan Arab dahulu.</div><div class="small">Markah: ${correct}/${quizItems.length}</div>`;
+ speak('صِلِ الْكَلِمَةَ','Padankan perkataan Arab dengan maksud Bahasa Melayu.');
+ content.querySelectorAll('[data-ar]').forEach(btn=>btn.onclick=()=>{if(answered)return;selectedArabic=btn.dataset.ar;content.querySelectorAll('[data-ar]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');document.getElementById('fb').textContent='Sekarang pilih maksud Melayu.'});
+ content.querySelectorAll('[data-ms]').forEach(btn=>btn.onclick=()=>{if(answered||!selectedArabic)return;const ok=btn.dataset.ms===selectedArabic;const matchedItem=quizItems.find(x=>x.ms===selectedArabic);recordWordAttempt(matchedItem,quizSections[quizSection].name,ok);if(ok){correct++;addScore(5);answered=true;feedback(true,matchedItem.ar+' — '+matchedItem.ms,()=>{answered=false;nextQuiz()})}else{feedback(false,matchedItem.ar+' — '+matchedItem.ms);selectedArabic=null;content.querySelectorAll('[data-ar]').forEach(x=>x.classList.remove('selected'))}});
+}
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>openPanel(Number(b.dataset.act)));
+controls.enabled=false;
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)});
+addEventListener('orientationchange',()=>{setTimeout(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)},180)});
+
+// V1.8.0: rekod penguasaan kosa kata dan laporan individu; fungsi stabil V1.7.4 dikekalkan.
+const schoolPanel=document.getElementById('schoolPanel'), roleArea=document.getElementById('schoolRoleArea');
+let schoolRole='admin';
+const loadSchool=()=>{try{const d=JSON.parse(localStorage.getItem('ma_school_demo')||'{"school":"","users":[],"classes":[],"tasks":[]}');d.users=Array.isArray(d.users)?d.users:[];d.classes=Array.isArray(d.classes)?d.classes.map(c=>typeof c==='string'?{name:c,teacherCode:'',studentCodes:[]}:{name:c.name||'',teacherCode:c.teacherCode||'',studentCodes:Array.isArray(c.studentCodes)?c.studentCodes:[]}):[];d.tasks=Array.isArray(d.tasks)?d.tasks:[];d.results=Array.isArray(d.results)?d.results:[];d.events=Array.isArray(d.events)?d.events:[];return d}catch{return {school:'',users:[],classes:[],tasks:[],results:[],events:[]}}};
+let schoolData=loadSchool();
+window.activeTaskContext=null;
+// V1.8.18: log peristiwa append-only supaya sejarah percubaan tidak hilang apabila ringkasan tugasan dikemas kini.
+function logLearningEvent(event){schoolData.events=Array.isArray(schoolData.events)?schoolData.events:[];const ctx=window.activeTaskContext||{};const task=schoolData.tasks.find(t=>t.id===(event.taskId||ctx.taskId));schoolData.events.push({eventId:'evt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentCode:event.studentCode||ctx.studentCode||'',taskId:event.taskId||ctx.taskId||'',teacherCode:task?.teacherCode||'',className:task?.className||'',taskTitle:task?.title||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',occurredAt:new Date().toISOString()});if(schoolData.events.length>10000)schoolData.events=schoolData.events.slice(-10000);}
+function saveTaskResult(taskId,studentCode,mark,total,kind){const task=schoolData.tasks.find(t=>t.id===taskId);if(!task)return;const old=schoolData.results.findIndex(r=>r.taskId===taskId&&r.studentCode===studentCode);const submittedAt=new Date().toISOString();const result={taskId,studentCode,teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,mark:mark===null?null:Number(mark),total:total===null?null:Number(total),kind,status:'Selesai',submittedAt};if(old>=0)schoolData.results[old]=result;else schoolData.results.push(result);logLearningEvent({studentCode,taskId,eventType:'tugasan_dihantar',section:kind,detail:mark===null?'Tugasan dihantar tanpa markah automatik':`Markah ${mark}/${total}`});saveSchool();}
+function saveSchool(){localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));renderSchoolUsers()}
+// Rekod kosa kata agregat dikekalkan; setiap cubaan turut disimpan sebagai peristiwa berasingan.
+function recordWordAttempt(item,section,ok){const code=window.activeTaskContext?.studentCode;if(!code||!item)return;schoolData.mastery=schoolData.mastery||{};schoolData.mastery[code]=schoolData.mastery[code]||{};const key=item.ms;const rec=schoolData.mastery[code][key]||{ar:item.ar,ms:item.ms,attempts:0,correct:0,wrong:0,sections:[]};rec.ar=item.ar;rec.ms=item.ms;rec.attempts=(rec.attempts||0)+1;if(ok)rec.correct=(rec.correct||0)+1;else rec.wrong=(rec.wrong||0)+1;if(!rec.sections.includes(section))rec.sections.push(section);rec.lastAttempt=new Date().toISOString();schoolData.mastery[code][key]=rec;logLearningEvent({studentCode:code,eventType:'percubaan_kosa_kata',section,wordAr:item.ar,wordMs:item.ms,correct:!!ok,detail:ok?'Jawapan betul':'Jawapan salah'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));}
+function getStudentLearningProfile(studentCode){const events=(schoolData.events||[]).filter(e=>e.studentCode===studentCode).sort((a,b)=>new Date(a.occurredAt)-new Date(b.occurredAt));const attempts=events.filter(e=>e.eventType==='percubaan_kosa_kata');const completed=events.filter(e=>e.eventType==='tugasan_dihantar');const correct=attempts.filter(e=>e.correct===true).length;const wrong=attempts.filter(e=>e.correct===false).length;const latest=events.length?events[events.length-1]:null;const errors={};attempts.filter(e=>e.correct===false).forEach(e=>{const k=e.wordMs||'Tidak dikenal pasti';errors[k]=(errors[k]||0)+1});return {events,attempts:attempts.length,correct,wrong,completed:completed.length,latest,errors};}
+function masteryAttempts(m){return Number(m?.attempts??m?.correct??0)}
+function masteryStatus(m){const attempts=masteryAttempts(m);if(!m||!attempts)return {label:'Belum dicuba',pct:0};const pct=Math.round((m.correct||0)/attempts*100);if(attempts>=3&&pct>=80)return {label:'Menguasai',pct};return {label:'Perlu latihan',pct};}
+function renderSchoolUsers(){document.getElementById('schoolName').value=schoolData.school||'';const box=document.getElementById('schoolUsers');box.innerHTML=schoolData.users.length?schoolData.users.map((u,i)=>`<div class="schoolItem"><span><b>${u.name}</b><br>${u.role==='teacher'?'Guru':u.role==='student'?'Murid':'Pentadbir'} · ${u.code}</span><button class="schoolBtn" data-deluser="${i}" style="padding:5px 9px;background:#ffc3b8">Padam</button></div>`).join(''):'<p class="small">Belum ada akaun demo.</p>';box.querySelectorAll('[data-deluser]').forEach(b=>b.onclick=()=>{schoolData.users.splice(Number(b.dataset.deluser),1);saveSchool()})}
+function escSchool(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderRole(){
+ document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
+ if(schoolRole==='admin'){
+  roleArea.innerHTML=`<h3>Pentadbir sekolah</h3><label>Tambah akaun guru atau murid</label><input id="newName" class="schoolField" placeholder="Nama guru atau murid"><select id="newRole" class="schoolField"><option value="teacher">Guru</option><option value="student">Murid</option></select><input id="newCode" class="schoolField" placeholder="ID / kod ringkas"><button class="schoolBtn" id="addUser">+ Tambah akaun demo</button><div class="schoolList"><b>Ringkasan kelas</b><div>${schoolData.classes.length?schoolData.classes.map(c=>`<div class="schoolItem"><span>${escSchool(c.name)}<br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')} · Murid: ${c.studentCodes.length}</small></span></div>`).join(''):'<p class="small">Belum ada kelas.</p>'}</div></div><p class="schoolNote">Pentadbir mendaftarkan akaun. Guru mengurus kelas dan memasukkan murid ke kelas.</p>`;
+  document.getElementById('addUser').onclick=()=>{const name=document.getElementById('newName').value.trim(),code=document.getElementById('newCode').value.trim(),role=document.getElementById('newRole').value;if(!name||!code){alert('Isi nama dan ID/kod.');return}if(schoolData.users.some(u=>u.code===code)){alert('ID/kod ini sudah digunakan.');return}schoolData.users.push({name,code,role});saveSchool();renderRole()};
+ }else if(schoolRole==='teacher'){
+  const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
+  roleArea.innerHTML=`<h3>Ruang guru</h3>${teachers.length?`<label>Pilih akaun guru (simulasi)</label><select id="activeTeacher" class="schoolField">${teachers.map(t=>`<option value="${escSchool(t.code)}">${escSchool(t.name)} · ${escSchool(t.code)}</option>`).join('')}</select><label>Nama kelas</label><input id="className" class="schoolField" placeholder="Contoh: Tahun 2 Bestari"><button class="schoolBtn" id="addClass">+ Cipta kelas</button><div class="schoolList"><b>Kelas dan ahli</b><div id="classList"></div></div><div class="schoolList"><b>Berikan tugasan</b><label>Tajuk tugasan</label><input id="taskTitle" class="schoolField" placeholder="Contoh: Hafal 5 perkataan alat sekolah"><label>Pilih kelas</label><select id="taskClass" class="schoolField"></select><label>Aktiviti</label><select id="taskActivity" class="schoolField"><option value="1">Sebutan perkataan</option><option value="2">Sebut dan bina ayat</option><option value="3">Soal jawab: Apa ini?</option><option value="4">Nombor 1–20</option><option value="5">Kuiz</option></select><label>Arahan ringkas (pilihan)</label><input id="taskNote" class="schoolField" placeholder="Contoh: Siapkan sebelum Jumaat"><button class="schoolBtn" id="assignTask">+ Berikan tugasan</button><div id="teacherTasks"></div></div><div class="schoolList"><b>Laporan prestasi kelas</b><label>Pilih kelas</label><select id="reportClass" class="schoolField"></select><button class="schoolBtn" id="refreshReport">Kemas kini laporan</button><div id="classReport"></div><button class="schoolBtn" id="exportClassReport">Eksport CSV</button></div><div class="schoolList"><b>Rekod & analisis individu murid · V1.8.0</b><label>Pilih murid</label><select id="individualStudent" class="schoolField"></select><div id="individualReport"></div><div class="schoolList"><b>Catatan pentaksiran guru · 4 kemahiran</b><p class="small">Guru pilih tahap pemerhatian berdasarkan bukti PdP. Ini bukan penetapan TP PBD automatik.</p><label>Mendengar (الاستماع)</label><select id="skillListen" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bertutur (التحدث)</label><select id="skillSpeak" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Membaca (القراءة)</label><select id="skillRead" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Menulis (الكتابة)</label><select id="skillWrite" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bukti / catatan guru</label><textarea id="skillEvidence" class="schoolField" rows="3" placeholder="Contoh: Boleh menyebut 8 daripada 10 perkataan dengan sebutan yang jelas."></textarea><button class="schoolBtn" id="saveSkillAssessment">Simpan pentaksiran guru</button><div id="skillAssessmentView"></div></div><button class="schoolBtn" id="exportIndividualReport">Eksport rekod murid (CSV)</button></div>`:'<p class="schoolNote">Pentadbir perlu daftarkan sekurang-kurangnya seorang guru dahulu.</p>'}<p class="schoolNote">Pilih akaun guru untuk simulasi. Tugasan disimpan pada peranti ini sahaja; belum disegerakkan ke peranti lain.</p>`;
+  if(teachers.length){const draw=()=>{const code=document.getElementById('activeTeacher').value,owned=schoolData.classes.filter(c=>c.teacherCode===code);document.getElementById('classList').innerHTML=owned.map(c=>`<div class="schoolItem"><div style="flex:1"><b>${escSchool(c.name)}</b><br><small>${c.studentCodes.length} murid</small><div style="margin-top:7px">${students.map(st=>`<label style="display:block;font-size:13px;padding:3px"><input type="checkbox" data-class="${escSchool(c.name)}" data-student="${escSchool(st.code)}" ${c.studentCodes.includes(st.code)?'checked':''}> ${escSchool(st.name)}</label>`).join('')||'<small>Belum ada akaun murid.</small>'}</div></div><button class="schoolBtn" data-delclass="${escSchool(c.name)}" style="padding:5px 9px;background:#ffc3b8;align-self:flex-start">Padam</button></div>`).join('')||'<p class="small">Guru ini belum mempunyai kelas.</p>';
+   document.querySelectorAll('[data-student]').forEach(ch=>ch.onchange=()=>{const cl=schoolData.classes.find(x=>x.name===ch.dataset.class&&x.teacherCode===code);if(!cl)return;if(ch.checked){if(!cl.studentCodes.includes(ch.dataset.student))cl.studentCodes.push(ch.dataset.student)}else cl.studentCodes=cl.studentCodes.filter(x=>x!==ch.dataset.student);saveSchool();draw()});
+   document.querySelectorAll('[data-delclass]').forEach(b=>b.onclick=()=>{if(confirm('Padam kelas ini?')){schoolData.classes=schoolData.classes.filter(x=>!(x.name===b.dataset.delclass&&x.teacherCode===code));saveSchool();draw()}});
+  };
+  const drawTasks=()=>{const code=document.getElementById('activeTeacher').value,owned=schoolData.classes.filter(c=>c.teacherCode===code);const sel=document.getElementById('taskClass');sel.innerHTML=owned.map(c=>`<option value="${escSchool(c.name)}">${escSchool(c.name)}</option>`).join('');const tasks=schoolData.tasks.filter(t=>t.teacherCode===code);document.getElementById('teacherTasks').innerHTML='<p class="small"><b>Tugasan yang telah diberikan</b></p>'+(tasks.map(t=>{const rs=schoolData.results.filter(r=>r.taskId===t.id);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)}</small><br><small>Hantar: ${rs.length} rekod</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}${rs.length?`<div style="margin-top:6px">${rs.map(r=>`<div><small>${escSchool(schoolData.users.find(u=>u.code===r.studentCode)?.name||r.studentCode)}: ${r.mark===null?'Selesai':r.mark+'/'+r.total}</small></div>`).join('')}</div>`:''}</span><button class="schoolBtn" data-deltask="${escSchool(t.id)}" style="padding:5px 9px;background:#ffc3b8">Padam</button></div>`}).join('')||'<p class="small">Belum ada tugasan.</p>');document.querySelectorAll('[data-deltask]').forEach(b=>b.onclick=()=>{schoolData.tasks=schoolData.tasks.filter(t=>t.id!==b.dataset.deltask);saveSchool();drawTasks()});};
+  draw();drawTasks();document.getElementById('activeTeacher').onchange=()=>{draw();drawTasks()};document.getElementById('addClass').onclick=()=>{const name=document.getElementById('className').value.trim(),code=document.getElementById('activeTeacher').value;if(!name)return;if(schoolData.classes.some(c=>c.name.toLowerCase()===name.toLowerCase()&&c.teacherCode===code)){alert('Kelas ini sudah wujud untuk guru tersebut.');return}schoolData.classes.push({name,teacherCode:code,studentCodes:[]});saveSchool();draw();drawTasks();refreshReport();document.getElementById('className').value=''};
+  document.getElementById('assignTask').onclick=()=>{const code=document.getElementById('activeTeacher').value,title=document.getElementById('taskTitle').value.trim(),className=document.getElementById('taskClass').value,activity=Number(document.getElementById('taskActivity').value),note=document.getElementById('taskNote').value.trim();if(!title){alert('Masukkan tajuk tugasan.');return}if(!className){alert('Cipta kelas dan pilih kelas dahulu.');return}const labels={1:'Sebutan perkataan',2:'Sebut dan bina ayat',3:'Soal jawab: Apa ini?',4:'Nombor 1–20',5:'Kuiz'};schoolData.tasks.push({id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),teacherCode:code,className,title,activity,activityLabel:labels[activity],note,createdAt:new Date().toISOString()});saveSchool();document.getElementById('taskTitle').value='';document.getElementById('taskNote').value='';drawTasks();refreshReport();alert('Tugasan telah diberikan kepada kelas '+className+'.')};
+  // Laporan dibina sebagai modul berasingan; tidak mengambil alih handler butang kelas/tugasan.
+  const reportSelect=document.getElementById('reportClass');
+  const reportBox=document.getElementById('classReport');
+  const refreshReport=()=>{
+   const teacherCode=document.getElementById('activeTeacher').value;
+   const classes=schoolData.classes.filter(c=>c.teacherCode===teacherCode);
+   const oldValue=reportSelect.value;
+   reportSelect.innerHTML=classes.map(c=>`<option value="${escSchool(c.name)}">${escSchool(c.name)}</option>`).join('');
+   if(classes.some(c=>c.name===oldValue))reportSelect.value=oldValue;
+   const selected=classes.find(c=>c.name===reportSelect.value);
+   if(!selected){reportBox.innerHTML='<p class="small">Belum ada kelas. Cipta kelas dahulu di bahagian atas.</p>';return}
+   const tasks=schoolData.tasks.filter(t=>t.teacherCode===teacherCode&&t.className===selected.name);
+   const students=selected.studentCodes.map(code=>schoolData.users.find(u=>u.code===code)).filter(Boolean);
+   const total=tasks.length*students.length;
+   const records=schoolData.results.filter(r=>tasks.some(t=>t.id===r.taskId)&&students.some(st=>st.code===r.studentCode));
+   const rate=total?Math.round(records.length/total*100):0;
+   const quizzes=records.filter(r=>r.mark!==null&&Number(r.total)>0&&Number.isFinite(Number(r.mark))&&Number.isFinite(Number(r.total)));
+   const avg=quizzes.length?Math.round(quizzes.reduce((a,r)=>a+Number(r.mark)/Number(r.total)*100,0)/quizzes.length):null;
+   const studentRows=students.map(st=>{
+    const done=records.filter(r=>r.studentCode===st.code);
+    const qs=done.filter(r=>r.mark!==null&&Number(r.total)>0&&Number.isFinite(Number(r.mark))&&Number.isFinite(Number(r.total)));
+    const av=qs.length?Math.round(qs.reduce((a,r)=>a+Number(r.mark)/Number(r.total)*100,0)/qs.length):null;
+    const sm=((schoolData.mastery||{})[st.code]||{});
+    const counts=displayItems.reduce((acc,[ar,ms])=>{const status=masteryStatus(sm[ms]).label;acc[status]=(acc[status]||0)+1;return acc;},{'Menguasai':0,'Perlu latihan':0,'Belum dicuba':0});
+    return `<div class="schoolItem"><span><b>${escSchool(st.name)}</b><br><small>${done.length}/${tasks.length} tugasan · Purata kuiz ${av===null?'—':av+'%'}</small><br><small>Penguasaan kosa kata: ${counts['Menguasai']} menguasai · ${counts['Perlu latihan']} perlu latihan · ${counts['Belum dicuba']} belum dicuba</small></span></div>`;
+   }).join('');
+   const wordStats=displayItems.map(([ar,ms])=>{let attempts=0,correct=0,studentsTried=0;students.forEach(st=>{const x=((schoolData.mastery||{})[st.code]||{})[ms],n=masteryAttempts(x);if(x&&n){attempts+=n;correct+=x.correct||0;studentsTried++}});return {ar,ms,attempts,correct,studentsTried,pct:attempts?Math.round(correct/attempts*100):null}}).sort((a,b)=>(a.pct??101)-(b.pct??101));
+   const weakWords=wordStats.filter(x=>x.attempts).slice(0,5).map(x=>`<div class="schoolItem"><span><b>${x.ar} · ${escSchool(x.ms)}</b><br><small>${x.correct}/${x.attempts} betul · ${x.pct}% tepat · ${x.studentsTried} murid mencuba</small></span></div>`).join('');
+   // V1.8.16: cadangan pemulihan individu berdasarkan rekod sebenar; belum dicuba diasingkan daripada jawapan salah.
+   const followupRows=students.map(st=>{
+    const sm=((schoolData.mastery||{})[st.code]||{});
+    const items=displayItems.map(([ar,ms])=>({ar,ms,...masteryStatus(sm[ms]),attempts:masteryAttempts(sm[ms])}));
+    const needs=items.filter(x=>x.label==='Perlu latihan').sort((a,b)=>a.pct-b.pct);
+    const untouched=items.filter(x=>x.label==='Belum dicuba').length;
+    const focus=needs.slice(0,5).map(x=>`${x.ar} (${escSchool(x.ms)}, ${x.pct}%)`).join(' · ');
+    const advice=needs.length?`Latih semula: ${focus}${needs.length>5?` · dan ${needs.length-5} perkataan lagi`:''}`: 'Tiada kosa kata berstatus perlu latihan berdasarkan rekod semasa.';
+    return `<div class="schoolItem"><span><b>${escSchool(st.name)}</b><br><small>${advice}</small><br><small>${untouched} kosa kata belum dicuba — jalankan aktiviti pengenalan/sebutan dahulu.</small></span></div>`;
+   }).join('');
+   reportBox.innerHTML=`<div class="schoolItem"><span><b>${students.length}</b><br><small>Murid</small></span><span><b>${tasks.length}</b><br><small>Tugasan</small></span></div><div class="schoolItem"><span><b>${records.length}/${total}</b><br><small>Penghantaran</small></span><span><b>${rate}%</b><br><small>Kadar siap</small></span></div><div class="schoolItem"><span><b>${avg===null?'—':avg+'%'}</b><br><small>Purata kuiz</small></span></div><h4>Prestasi murid</h4>${studentRows||'<p class="small">Belum ada murid dalam kelas ini.</p>'}<h4>5 kosa kata paling mencabar</h4>${weakWords||'<p class="small">Belum ada rekod percubaan kosa kata bagi kelas ini.</p>'}<h4>Cadangan latihan susulan mengikut murid</h4>${followupRows||'<p class="small">Belum ada murid dalam kelas ini.</p>'}<p class="schoolNote">Cadangan ini berpandukan rekod percubaan kuiz. “Belum dicuba” bermaksud murid belum mempunyai rekod bagi kosa kata tersebut, bukan gagal. Guru menentukan tindakan PdP dan TP PBD.</p>`;
+  };
+  reportSelect.onchange=refreshReport;
+  document.getElementById('refreshReport').onclick=refreshReport;
+  document.getElementById('exportClassReport').onclick=()=>{
+   const teacherCode=document.getElementById('activeTeacher').value,cl=schoolData.classes.find(c=>c.teacherCode===teacherCode&&c.name===reportSelect.value);
+   if(!cl){alert('Tiada kelas untuk dieksport.');return}
+   const tasks=schoolData.tasks.filter(t=>t.teacherCode===teacherCode&&t.className===cl.name);
+   const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+   const rows=[['Sekolah',schoolData.school],['Kelas',cl.name],[],['Nama murid','Tugasan selesai','Jumlah tugasan','Kadar selesai (%)','Purata kuiz (%)']];
+   cl.studentCodes.map(code=>schoolData.users.find(u=>u.code===code)).filter(Boolean).forEach(st=>{
+    const done=schoolData.results.filter(r=>tasks.some(t=>t.id===r.taskId)&&r.studentCode===st.code);
+    const qs=done.filter(r=>r.mark!==null&&Number(r.total)>0&&Number.isFinite(Number(r.mark))&&Number.isFinite(Number(r.total)));
+    const av=qs.length?Math.round(qs.reduce((a,r)=>a+Number(r.mark)/Number(r.total)*100,0)/qs.length):'';
+    rows.push([st.name,done.length,tasks.length,tasks.length?Math.round(done.length/tasks.length*100):0,av]);
+   });
+   const blob=new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Laporan_'+cl.name.replace(/[^a-z0-9_-]/gi,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  };
+  const individualSelect=document.getElementById('individualStudent');
+  const individualBox=document.getElementById('individualReport');
+  const refreshIndividual=()=>{
+   const teacherCode=document.getElementById('activeTeacher').value;
+   const cl=schoolData.classes.find(c=>c.teacherCode===teacherCode&&c.name===reportSelect.value);
+   const members=cl?cl.studentCodes.map(code=>schoolData.users.find(u=>u.code===code)).filter(Boolean):[];
+   const previous=individualSelect.value;
+   individualSelect.innerHTML=members.map(st=>`<option value="${escSchool(st.code)}">${escSchool(st.name)}</option>`).join('');
+   if(members.some(st=>st.code===previous))individualSelect.value=previous;
+   const st=members.find(x=>x.code===individualSelect.value);
+   if(!st){individualBox.innerHTML='<p class="small">Pilih kelas yang mempunyai murid untuk melihat laporan individu.</p>';return}
+   const tasks=schoolData.tasks.filter(t=>t.teacherCode===teacherCode&&t.className===cl.name);
+   const results=schoolData.results.filter(r=>r.studentCode===st.code&&tasks.some(t=>t.id===r.taskId));
+   const scored=results.filter(r=>r.mark!==null&&Number(r.total)>0);
+   const avg=scored.length?Math.round(scored.reduce((a,r)=>a+Number(r.mark)/Number(r.total)*100,0)/scored.length):null;
+   const mastery=(schoolData.mastery||{})[st.code]||{};
+   const profile=getStudentLearningProfile(st.code);
+   const statuses=displayItems.map(([ar,ms])=>({ar,ms,m:mastery[ms],st:masteryStatus(mastery[ms])}));
+   const mastered=statuses.filter(x=>x.st.label==='Menguasai').length,practice=statuses.filter(x=>x.st.label==='Perlu latihan').length,untouched=statuses.filter(x=>x.st.label==='Belum dicuba').length;
+   const assessment=((schoolData.assessments||{})[st.code]||{})[teacherCode]||{};
+   ['Listen','Speak','Read','Write'].forEach(k=>{const el=document.getElementById('skill'+k);if(el)el.value=assessment[k.toLowerCase()]??'';});
+   const evidenceEl=document.getElementById('skillEvidence');if(evidenceEl)evidenceEl.value=assessment.evidence||'';
+   const skillNames={listen:'Mendengar',speak:'Bertutur',read:'Membaca',write:'Menulis'};
+   const skillView=document.getElementById('skillAssessmentView');
+   if(skillView)skillView.innerHTML='<p class="small"><b>Rekod pentaksiran tersimpan</b></p>'+Object.entries(skillNames).map(([k,n])=>`<div class="schoolItem"><span>${n}</span><b>${assessment[k]?assessment[k]+'/4':'Belum dinilai'}</b></div>`).join('')+`<p class="small">${escSchool(assessment.evidence||'Belum ada catatan bukti.')}</p>`;
+   const wordsHtml=statuses.map(({ar,ms,m,st})=>`<div class="schoolItem"><span><b>${ar}</b><br><small>${escSchool(ms)} · ${st.label}</small><br><small>${m?(m.correct||0)+' betul / '+masteryAttempts(m)+' percubaan · '+st.pct+'% tepat':'Tiada percubaan direkod'}</small></span><span><small>${m?`Salah: ${m.wrong||0}`:'—'}</small></span></div>`).join('');
+   const recentEvents=profile.events.slice(-8).reverse();
+   const recentHtml=recentEvents.map(e=>`<div class="schoolItem"><span><b>${escSchool(e.eventType==='percubaan_kosa_kata'?'Percubaan kosa kata':e.eventType==='tugasan_dihantar'?'Tugasan dihantar':e.eventType==='tugasan_dimulakan'?'Tugasan dimulakan':e.eventType==='intervensi_dimulakan'?'Intervensi dimulakan':e.eventType==='intervensi_selesai'?'Intervensi selesai':'Aktiviti')}</b><br><small>${escSchool(e.wordAr?e.wordAr+' · '+e.wordMs:e.section||e.detail||'—')}</small><br><small>${new Date(e.occurredAt).toLocaleString('ms-MY')}</small></span><b>${e.correct===true?'Betul':e.correct===false?'Salah':e.eventType==='tugasan_dihantar'?'Dihantar':'—'}</b></div>`).join('')||'<p class="small">Belum ada peristiwa pembelajaran direkodkan.</p>';
+   const errorHtml=Object.entries(profile.errors).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([word,count])=>`<div class="schoolItem"><span>${escSchool(word)}</span><b>${count} salah</b></div>`).join('')||'<p class="small">Belum ada kesalahan kosa kata direkodkan.</p>';
+   individualBox.innerHTML=`<div class="schoolItem"><span><b>${escSchool(st.name)}</b><br><small>ID: ${escSchool(st.code)}</small></span></div><div class="schoolItem"><span><b>${results.length}/${tasks.length}</b><br><small>Tugasan selesai (ringkasan)</small></span><span><b>${avg===null?'—':avg+'%'}</b><br><small>Purata kuiz direkod</small></span></div><div class="schoolItem"><span><b>${mastered}/27</b><br><small>Menguasai</small></span><span><b>${practice}/27</b><br><small>Perlu latihan</small></span><span><b>${untouched}/27</b><br><small>Belum dicuba</small></span></div><h4>Profil bukti pembelajaran</h4><div class="schoolItem"><span><b>${profile.attempts}</b><br><small>Jumlah percubaan direkod</small></span><span><b>${profile.correct}</b><br><small>Jawapan betul</small></span><span><b>${profile.wrong}</b><br><small>Jawapan salah</small></span><span><b>${profile.completed}</b><br><small>Penghantaran tugasan</small></span></div><p class="schoolNote">Sejarah peristiwa disimpan berasingan daripada ringkasan markah. Percubaan salah tidak dipadam apabila murid mencuba semula. Rekod ini ialah bukti aktiviti, bukan penetapan TP PBD secara automatik. ${profile.latest?'Aktiviti terakhir: '+new Date(profile.latest.occurredAt).toLocaleString('ms-MY'): 'Belum ada aktiviti direkodkan.'}</p><h4>Sejarah aktiviti terkini</h4>${recentHtml}<h4>Perkataan yang paling kerap salah</h4>${errorHtml}<h4>Analisis 27 kosa kata</h4>${wordsHtml}`;
+  };
+  individualSelect.onchange=refreshIndividual;
+  document.getElementById('saveSkillAssessment').onclick=()=>{
+   const st=schoolData.users.find(u=>u.code===individualSelect.value);if(!st){alert('Pilih murid dahulu.');return}
+   schoolData.assessments=schoolData.assessments||{};schoolData.assessments[st.code]=schoolData.assessments[st.code]||{};
+   const teacherCode=document.getElementById('activeTeacher').value;
+   schoolData.assessments[st.code][teacherCode]={listen:document.getElementById('skillListen').value,speak:document.getElementById('skillSpeak').value,read:document.getElementById('skillRead').value,write:document.getElementById('skillWrite').value,evidence:document.getElementById('skillEvidence').value.trim(),updatedAt:new Date().toISOString()};
+   localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));refreshIndividual();alert('Catatan pentaksiran guru berjaya disimpan pada peranti ini.');
+  };
+  reportSelect.addEventListener('change',refreshIndividual);
+  document.getElementById('exportIndividualReport').onclick=()=>{
+   const st=schoolData.users.find(u=>u.code===individualSelect.value);if(!st){alert('Pilih murid dahulu.');return}
+   const m=(schoolData.mastery||{})[st.code]||{};const rows=[['Nama murid',st.name],['ID',st.code],[],['Bahasa Arab','Maksud Melayu','Percubaan','Betul','Salah','Ketepatan (%)','Status','Bahagian kuiz']];
+   displayItems.forEach(([ar,ms])=>{const x=m[ms]||{},stt=masteryStatus(x);rows.push([ar,ms,masteryAttempts(x),x.correct||0,x.wrong||0,stt.pct,stt.label,(x.sections||[]).join('; ')]);});
+   const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Rekod_Individu_'+st.code+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  };
+  refreshReport();refreshIndividual();
+
+ }
+ }else{
+  const students=schoolData.users.filter(u=>u.role==='student');roleArea.innerHTML=`<h3>Ruang murid</h3>${students.length?`<label>Pilih akaun murid (simulasi)</label><select id="activeStudent" class="schoolField">${students.map(st=>`<option value="${escSchool(st.code)}">${escSchool(st.name)} · ${escSchool(st.code)}</option>`).join('')}</select><div class="schoolList"><b>Kelas saya</b><div id="studentClasses"></div></div><div class="schoolList"><b>Tugasan saya</b><div id="studentTasks"></div></div><button class="schoolBtn" id="goPlay">Mula permainan</button>`:'<p>Belum ada akaun murid. Minta pentadbir mendaftarkan akaun demo.</p>'}<p class="schoolNote">Tugasan dan rekod ini disimpan pada peranti yang sama. Belum ada log masuk sebenar atau penyegerakan berpusat.</p>`;
+  if(students.length){const draw=()=>{const code=document.getElementById('activeStudent').value,classes=schoolData.classes.filter(c=>c.studentCodes.includes(code));document.getElementById('studentClasses').innerHTML=classes.map(c=>`<div class="schoolItem"><span><b>${escSchool(c.name)}</b><br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')}</small></span></div>`).join('')||'<p class="small">Belum dimasukkan ke mana-mana kelas.</p>';const tasks=schoolData.tasks.filter(t=>classes.some(c=>c.name===t.className&&c.teacherCode===t.teacherCode));document.getElementById('studentTasks').innerHTML=tasks.map(t=>{const r=schoolData.results.find(x=>x.taskId===t.id&&x.studentCode===code);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)}</small><br><small>Status: ${r?'Selesai'+(r.mark!==null?' · Markah '+r.mark+'/'+r.total:''):'Belum dihantar'}</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}</span><button class="schoolBtn" data-starttask="${escSchool(t.id)}" style="padding:6px 9px">${r?'Ulang':'Mula'}</button></div>`}).join('')||'<p class="small">Tiada tugasan diberikan.</p>';document.querySelectorAll('[data-starttask]').forEach(b=>b.onclick=()=>{const task=schoolData.tasks.find(t=>t.id===b.dataset.starttask);if(!task)return;schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true;window.activeTaskContext={taskId:task.id,studentCode:code};logLearningEvent({studentCode:code,taskId:task.id,eventType:'tugasan_dimulakan',section:task.activityLabel,detail:'Murid memulakan tugasan'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));openPanel(task.activity);if(task.activity!==5){setTimeout(()=>{const area=document.getElementById('panelContent');if(!area||document.getElementById('submitTaskResult'))return;const b=document.createElement('button');b.id='submitTaskResult';b.className='choice';b.textContent='✓ Hantar tugasan selesai';b.style.cssText='display:block;margin:14px auto;background:#b9f6ca;color:#123';b.onclick=()=>{saveTaskResult(task.id,code,null,null,task.activityLabel);window.activeTaskContext=null;b.disabled=true;b.textContent='✓ Tugasan telah dihantar';alert('Tugasan berjaya dihantar.');};area.appendChild(b);},250)}});};draw();document.getElementById('activeStudent').onchange=draw;document.getElementById('goPlay').onclick=()=>{schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true};}
+ }
+}
+document.getElementById('openSchool').onclick=()=>{schoolPanel.style.display='block';renderSchoolUsers();renderRole()};document.getElementById('closeSchool').onclick=()=>schoolPanel.style.display='none';document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;renderRole()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[]};saveSchool();renderRole()}};
+</script>
+</body></html>
