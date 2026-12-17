@@ -845,8 +845,7 @@ function rphArabicDoc(){
  const arabSteps=sp.startsWith('1.')?['يستمع التلميذ إلى نطق الكلمات باللغة العربية.','يكرر التلميذ الكلمات بعد سماع النموذج.','ينطق التلميذ خمس كلمات على الأقل.','يسجل التلميذ صوته ويرسل الدليل إلى المعلم.']:sp.startsWith('2.')?['ينظر التلميذ إلى الكلمات العربية المعروضة.','يقرأ التلميذ الكلمات بصوت واضح.','يطابق التلميذ الكلمات بالصور أو المعاني.','يكمل التلميذ التدريبات ويرسل الإجابة.']:['يلاحظ التلميذ نموذج الكتابة.','ينسخ الحروف أو الكلمات أو العبارات وفق المثال.','يراجع التلميذ شكل الحروف وترتيبها.','يرسل التلميذ عمله إلى المعلم.'];
  const reflection=document.getElementById('rphReflection')?.value||'يُستكمل بعد تنفيذ الدرس بناءً على الأدلة الفعلية.';
  // RTF is a genuine Word-readable editable document format; unlike the previous HTML renamed .doc.
- const rtfEsc=v=>{let out='';for(const ch of String(v??'')){const cp=ch.codePointAt(0);if(ch==='\')out+='\\';else if(ch==='{')out+='\{';else if(ch==='}')out+='\}';else if(ch==='
-')out+='\line ';else if(cp>=32&&cp<=126)out+=ch;else{const units=ch.length===2?[ch.charCodeAt(0),ch.charCodeAt(1)]:[ch.charCodeAt(0)];for(const u of units)out+='\u'+(u>32767?u-65536:u)+'?';}}return out;};
+ const rtfEsc=v=>{let out='';for(const ch of String(v??'')){const cp=ch.codePointAt(0);if(cp===92)out+='\\\\';else if(cp===123)out+='\\{';else if(cp===125)out+='\\}';else if(cp===10)out+='\\line ';else if(cp>=32&&cp<=126)out+=ch;else{const units=ch.length===2?[ch.charCodeAt(0),ch.charCodeAt(1)]:[ch.charCodeAt(0)];for(const u of units)out+='\\u'+(u>32767?u-65536:u)+'?';}}return out;};
  const para=(text,opts='')=>`\pard${opts} ${rtfEsc(text)}\par
 `;
  let body='';
@@ -877,10 +876,18 @@ function rphArabicDoc(){
  body+=para('التأمل بعد الدرس','\qc\b\fs28');
  body+=para(reflection,'\rtlpar\qr');
  body+=para('Catatan refleksi hendaklah disemak dan dilengkapkan selepas PdP berdasarkan bukti sebenar.');
- const rtf='{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 Arial;}{\f1 Arial;}}\viewkind4\uc1\f0\fs22
-'+body+'}';
+ const rtf=String.raw`{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 Arial;}{\f1 Arial;}}\viewkind4\uc1\f0\fs22
+${body}}`;
+ const fileName=`RPH_Bahasa_Arab_Tahun2_${date}.rtf`;
  const blob=new Blob([rtf],{type:'application/rtf;charset=utf-8'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`RPH_Bahasa_Arab_Tahun2_${date}.rtf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ const file=new File([blob],fileName,{type:'application/rtf'});
+ /* Android: buka helaian kongsi sistem supaya pengguna boleh terus memilih Microsoft Word. */
+ if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:'RPH Bahasa Arab Tahun 2',text:'Buka dokumen ini dengan Microsoft Word.'}).catch(err=>{if(err&&err.name!=='AbortError')alert('Tidak dapat membuka menu aplikasi. Sila cuba jana semula.');});
+ }else{
+   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+   alert('Menu Buka dengan aplikasi tidak disokong oleh pelayar ini. Fail RPH telah dimuat turun; buka fail itu dan pilih Word.');
+ }
 }
 function renderRole(){
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
