@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Melayu Arab Darjah 2 V1.8.28 — Auto Jana RPH Word</title>
+<title>Melayu Arab Darjah 2 V1.8.33 — RPH Word Download Fix</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -934,9 +934,18 @@ async function rphArabicDoc(){
  add('مُلَاحَظَةٌ: يُحَدِّدُ الْمُعَلِّمُ مُسْتَوَى الإِتْقَانِ وَالإِجْرَاءَاتِ اللَّاحِقَةَ بَعْدَ مُرَاجَعَةِ أَدِلَّةِ التَّعَلُّمِ.');
  const doc=new Document({sections:[{properties:{bidi:true},children:paras}]});
  const blob=await Packer.toBlob(doc);
- const fileName=`خطة_درس_اللغة_العربية_${date}.docx`;
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- alert('تم إنشاء ملف Word باللغة العربية وتحميله.');
+ if(!blob||blob.size<1500){alert('تعذر إنشاء ملف Word كامل. حاول مرة أخرى.');return;}
+ // Use a plain ASCII filename for reliable Android/Chrome download handling.
+ const fileName=`RPH_Bahasa_Arab_Tahun_2_${date}.docx`;
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=fileName;a.style.display='none';
+ document.body.appendChild(a);
+ try{a.click();}catch(err){window.open(url,'_blank');}
+ setTimeout(()=>{a.remove();},1500);
+ // Keep the object URL alive longer so Android download/open handlers can finish reading it.
+ setTimeout(()=>URL.revokeObjectURL(url),10*60*1000);
+ alert('تم إنشاء ملف Word. ابحث عنه في مجلد التنزيلات باسم: '+fileName);
 }
 function renderRole(){
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
