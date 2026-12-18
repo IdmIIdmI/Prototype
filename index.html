@@ -391,6 +391,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #schoolPanel.idmiLanding{display:block!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
 body.menu-open #menu{display:none!important}
 
+/* V1.10.37 — reset data demo melalui Pentadbir sahaja */
+#clearSchoolData{display:none!important}
+
 /* V1.10.36 — IDMI premium side drawer; semua fungsi asal V1.10.29 dikekalkan */
 #idmiDrawerTab{position:fixed;left:-39px;top:27%;z-index:7000;width:58px;min-height:104px;border:1px solid #b8e8ed;border-left:0;border-radius:0 13px 13px 0;padding:10px 7px;background:linear-gradient(160deg,#173653,#087f86);color:#fff;font-weight:950;font-size:10px;letter-spacing:.4px;box-shadow:4px 7px 20px #071b2c55;writing-mode:vertical-rl;transform:rotate(180deg);cursor:pointer}
 #idmiSideDrawer{position:fixed;z-index:6999;left:0;top:0;bottom:0;width:min(310px,84vw);padding:calc(18px + env(safe-area-inset-top,0px)) 15px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(165deg,#102b43 0%,#173653 55%,#075e68 100%);color:#fff;box-shadow:12px 0 36px #06182777;transform:translateX(-105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
@@ -1403,8 +1406,19 @@ function renderRole(){
  renderIDMIDashboard();renderStudentMonitoring();
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
  if(schoolRole==='admin'){
-  roleArea.innerHTML=`<h3>Pentadbir sekolah</h3><div class="schoolList"><b>Direktori sekolah · Pentadbir / Guru / Murid</b><div>${schoolData.users.map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>${u.role==='admin'?'Pentadbir':u.role==='teacher'?'Guru':'Murid'} · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada akaun.</p>'}</div></div><label>Tambah akaun guru atau murid</label><input id="newName" class="schoolField" placeholder="Nama guru atau murid"><select id="newRole" class="schoolField"><option value="teacher">Guru</option><option value="student">Murid</option></select><input id="newCode" class="schoolField" placeholder="ID / kod ringkas"><button class="schoolBtn" id="addUser">+ Tambah akaun demo</button><div class="schoolList"><b>Ringkasan kelas</b><div>${schoolData.classes.length?schoolData.classes.map(c=>`<div class="schoolItem"><span>${escSchool(c.name)}<br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')} · Murid: ${c.studentCodes.length}/60</small></span></div>`).join(''):'<p class="small">Belum ada kelas.</p>'}</div></div><p class="schoolNote">Pentadbir mendaftarkan akaun. Guru mengurus kelas dan memasukkan murid ke kelas.</p>`;
+  roleArea.innerHTML=`<h3>Pentadbir sekolah</h3><div class="schoolList"><b>Direktori sekolah · Pentadbir / Guru / Murid</b><div>${schoolData.users.map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>${u.role==='admin'?'Pentadbir':u.role==='teacher'?'Guru':'Murid'} · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada akaun.</p>'}</div></div><label>Tambah akaun guru atau murid</label><input id="newName" class="schoolField" placeholder="Nama guru atau murid"><select id="newRole" class="schoolField"><option value="teacher">Guru</option><option value="student">Murid</option></select><input id="newCode" class="schoolField" placeholder="ID / kod ringkas"><button class="schoolBtn" id="addUser">+ Tambah akaun demo</button><div class="schoolList" style="border:1px solid #e7b7a8;background:#fff8f5"><b style="color:#9b4034">Pengurusan data demo</b><p class="schoolNote">Kosongkan semua akaun dan rekod demo pada peranti ini untuk mula pendaftaran semula.</p><button class="schoolBtn" id="resetIdmiDemo" type="button" style="width:100%;background:linear-gradient(135deg,#b94b43,#8f302c)!important;box-shadow:0 3px 0 #70251f!important">♻️ RESET SEMUA DATA DEMO</button></div><div class="schoolList"><b>Ringkasan kelas</b><div>${schoolData.classes.length?schoolData.classes.map(c=>`<div class="schoolItem"><span>${escSchool(c.name)}<br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')} · Murid: ${c.studentCodes.length}/60</small></span></div>`).join(''):'<p class="small">Belum ada kelas.</p>'}</div></div><p class="schoolNote">Pentadbir mendaftarkan akaun. Guru mengurus kelas dan memasukkan murid ke kelas.</p>`;
   document.getElementById('addUser').onclick=()=>{const name=document.getElementById('newName').value.trim(),code=document.getElementById('newCode').value.trim(),role=document.getElementById('newRole').value;if(!name||!code){alert('Isi nama dan ID/kod.');return}if(schoolData.users.some(u=>u.code===code)){alert('ID/kod ini sudah digunakan.');return}schoolData.users.push({name,code,role});saveSchool();renderRole()};
+  const resetDemoBtn=document.getElementById('resetIdmiDemo');
+  if(resetDemoBtn)resetDemoBtn.onclick=()=>{
+   const ok=confirm('RESET DATA DEMO IDMI PADA PERANTI INI?\\n\\nSemua akaun demo Pentadbir/Guru/Murid, kelas, tugasan, keputusan, rekod aktiviti dan pemantauan akan dipadam.\\n\\nAkaun sebenar Supabase tidak dipadam. Sandaran awan sedia ada juga tidak disentuh.\\n\\nTeruskan?');
+   if(!ok)return;
+   if(typeof arabskCloudTimer!=='undefined'&&arabskCloudTimer){clearTimeout(arabskCloudTimer);arabskCloudTimer=null;}
+   window.__idmiDemoReset=true;
+   schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{},interventionChecks:[]};
+   try{saveSchool();renderRole();renderSchoolUsers();alert('Data demo pada peranti ini telah dikosongkan. Anda boleh mula daftar akaun demo yang baharu.');}
+   finally{window.__idmiDemoReset=false;}
+  };
+
  }else if(schoolRole==='teacher'){
   const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
   const totalClasses=schoolData.classes.length,totalStudents=students.length,totalTasks=schoolData.tasks.length;
@@ -1687,7 +1701,7 @@ document.querySelectorAll('[data-idmi-open]').forEach(b=>b.onclick=()=>{
   if(Number.isInteger(target))requestAnimationFrame(()=>{const btn=document.querySelector(`#idmiTeacherPager [data-jump="${target}"]`);if(btn)btn.click();});
  }
  window.scrollTo({top:0,behavior:'instant'});
-});document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');const universalHome=document.getElementById('idmiUniversalHome');if(universalHome)universalHome.style.display='inline-flex';document.getElementById('schoolRoleArea').style.display='block';renderRole();renderArabSKStudentRegistration();mountIDMIOrbitForTeacher();setupIDMITeacherPages()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{}};saveSchool();renderRole()}};
+});document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');const universalHome=document.getElementById('idmiUniversalHome');if(universalHome)universalHome.style.display='inline-flex';document.getElementById('schoolRoleArea').style.display='block';renderRole();renderArabSKStudentRegistration();mountIDMIOrbitForTeacher();setupIDMITeacherPages()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{alert('Gunakan fungsi RESET DATA DEMO dalam tab Pentadbir.');};
 
 // ArabSK V1.8.38 — sandaran awan guru dan pendaftaran murid. Data asal/localStorage dikekalkan.
 const ARABSK_SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
@@ -1855,7 +1869,7 @@ async function loadCloudInterventionProgress(){
 document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=await arabskCloudClient().auth.signOut();if(error)throw error;arabskSession=null;arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudSetStatus('telah log keluar');arabskCloudMessage('Log keluar berjaya. Data tempatan tidak dipadam.');}catch(e){arabskCloudMessage(e.message||String(e));}};
 // Pantau perubahan localStorage untuk kunci data sekolah sahaja; simpanan diselaraskan secara tertangguh.
 const arabskOriginalSetItem=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo')arabskQueueCloudSave();return result;};
+Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo'&&!window.__idmiDemoReset)arabskQueueCloudSave();return result;};
 try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatus('log masuk: '+session.user.email);renderArabSKStudentRegistration();await refreshRemoteActivityAccess();}}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
 
 // Paparan pertama fail ialah halaman rasmi IDMI (bukan menu kelas 3D).
