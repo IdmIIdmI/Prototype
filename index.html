@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ArabSK V1.10.27 — IDMI Direct Landing Premium</title>
+<title>ArabSK V1.10.28 — IDMI Instant Landing</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -377,6 +377,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* V1.10.24 — Pemantauan Murid */
 .monitorFilters{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0}.monitorFilters label{font-size:12px;font-weight:850;color:#35536b}.monitorStudent{border:1px solid #d6e2eb;border-radius:16px;background:#fff;padding:13px;margin:10px 0;box-shadow:0 5px 16px #1736530c}.monitorStudentHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.monitorStudentName{font-weight:900;color:#173653}.monitorPills{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.monitorPill{font-size:10px;font-weight:850;border-radius:999px;padding:5px 8px;background:#edf3f7;color:#35536b}.monitorPill.good{background:#e1f5e9;color:#17643b}.monitorPill.warn{background:#fff0d9;color:#895400}.monitorPill.bad{background:#ffe7e4;color:#9b3028}.monitorProgress{height:8px;border-radius:99px;background:#e8eef3;overflow:hidden;margin:7px 0}.monitorProgress>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0b8990,#49b69c)}.monitorSkillRows{display:grid;gap:6px;margin-top:10px}.monitorSkill{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 9px;border-radius:10px;background:#f5f8fa}.monitorEmpty{padding:16px;text-align:center;color:#718397;font-size:13px;background:#f5f8fa;border-radius:12px}@media(min-width:680px){.monitorFilters{grid-template-columns:120px 1fr 150px 1.5fr;align-items:center}}
 
+/* V1.10.28 — cegah flash skrin kelas lama sebelum Three.js siap dimuatkan. */
+#menu{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#schoolPanel.idmiLanding{display:block!important;visibility:visible!important;opacity:1!important;z-index:99999!important}
+body.menu-open #menu{display:none!important}
 </style>
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 </head>
@@ -407,7 +411,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
   <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
   <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><p class="small">Rekod pembelajaran disimpan pada peranti. Sandaran awan guru ialah salinan data, bukan penyegerakan langsung antara peranti murid.</p>
-  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.10.27 · IDMI</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.10.28 · IDMI</p>
  </div>
 </div>
 <div id="panel"><div class="panelCard">
