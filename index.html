@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ArabSK V1.9.7 — Pemantauan Kemajuan Kelas</title>
+<title>ArabSK V1.10.22 — IDMI Menu Utama Kad Berwarna</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
 #scene{position:fixed;inset:0;touch-action:none}
 canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
+#hud{position:fixed;inset:0;pointer-events:none}body.menu-open #hud{display:none}
 .topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .pill{pointer-events:auto;background:#263b24dd;border:1px solid #d5e7a188;border-radius:14px;padding:8px 12px;box-shadow:0 4px 18px #0006;font-size:12px}
 .pill strong{color:var(--gold)}
@@ -24,7 +24,7 @@ canvas{display:block}
 .act:nth-child(3){background:linear-gradient(150deg,#f0e6ff,#cdb5ff 52%,#a98af0);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #6546a8,0 9px 15px #0005}
 .act:nth-child(4){background:linear-gradient(150deg,#e5fff0,#9bf0bd 52%,#63d99b);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #298d5a,0 9px 15px #0005}
 .act:nth-child(5){background:linear-gradient(150deg,#ffeaf3,#ffb9d3 52%,#f486b1);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #a94370,0 9px 15px #0005}
-#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#789b4a99,#263b24f2 70%);padding:18px}
+#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,#183c55 0%,#10283e 58%,#091827 100%);padding:18px}
 .menuCard{width:min(560px,100%);text-align:center;border:1px solid #e3d49a88;border-radius:26px;padding:22px 18px;background:linear-gradient(150deg,#536f3bee,#263b24ee);box-shadow:0 18px 60px #0009}
 .logo{font-weight:1000;letter-spacing:1px;font-size:clamp(25px,7vw,44px);color:#ffe16a;text-shadow:0 3px 0 #9a5b15,0 0 22px #28dfff}
 .menuCard p{line-height:1.55;color:#d7f4ff}
@@ -73,7 +73,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .focusToggle.on{background:#d8f7df;border-color:#159447;color:#075b2c}
 .focusStatus{font-size:12px;margin:8px 0;color:#425466}
 
-/* ArabSK V1.9.7 — Pemantauan Kemajuan Kelas */
+/* ArabSK V1.10.1 — Pemantauan Kemajuan Kelas */
 #arabskCloudModal{background:rgba(4,17,27,.82)!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:22px!important;display:none}
 #arabskCloudModal>div{max-width:420px!important;margin:7vh auto!important;padding:26px 22px!important;border:1px solid rgba(255,225,122,.55)!important;border-radius:26px!important;background:linear-gradient(155deg,#304b31 0%,#1c3428 100%)!important;box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important}
 #arabskCloudModal h2{font-size:24px;line-height:1.25;margin:0 0 12px;color:#ffe17a;letter-spacing:-.4px}
@@ -97,10 +97,280 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #arabskStudentRegister h3{margin:0 0 8px;color:#ffe17a}
 #arabskStudentRegister .schoolBtn{width:100%;margin-top:7px}
 #arabskStudentRegister .schoolNote{margin:8px 0}
+
+/* ArabSK V1.10.1 — Antara muka portal guru yang lebih kemas */
+#schoolPanel{background:linear-gradient(145deg,#eef4ec 0%,#e4eee4 48%,#f5f2e7 100%);color:#203629;padding:clamp(10px,2.5vw,24px)}
+.schoolCard{max-width:980px;margin:12px auto 28px;padding:clamp(14px,2.8vw,28px);background:#f8fbf7;border:1px solid #d9e6d8;border-radius:26px;box-shadow:0 18px 55px #183b2920;color:#203629}
+.schoolCard .panelHead{position:sticky;top:-16px;z-index:4;margin:-4px -4px 18px;padding:12px 4px;background:#f8fbf7ee;backdrop-filter:blur(12px);border-bottom:1px solid #e3ece1}
+.schoolCard .panelHead h2{color:#214c37;font-size:clamp(20px,4vw,27px);letter-spacing:-.5px;margin:0}
+.schoolCard .exit{background:#e8eee7;color:#35513d;border:1px solid #d4e1d2;border-radius:12px;padding:10px 14px}
+.schoolCard h3{color:#24553b;font-size:20px;margin:18px 0 10px}
+.schoolTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0 20px;padding:6px;background:#edf3ec;border:1px solid #e0e9de;border-radius:17px}
+.schoolTabs button{border:0;border-radius:12px;padding:13px 8px;background:transparent;color:#58705e;font-weight:850;transition:.18s}
+.schoolTabs button:focus,.schoolTabs button:hover{background:#fff;color:#205438;box-shadow:0 3px 12px #254b3015}
+.schoolTabs button[style*="outline"]{background:#24583d!important;color:#fff!important;outline:0!important;box-shadow:0 4px 12px #24583d30}
+.schoolList{background:#fff;border:1px solid #e1eae0;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #183b2908;color:#263c2d}
+.schoolList>b{display:block;color:#24543a;font-size:15px;font-weight:900;margin-bottom:10px}
+.schoolNote{background:#f0f5ed;border:1px solid #e2ebdf;border-radius:12px;padding:11px 13px;color:#536b58;font-size:12px;line-height:1.55}
+.schoolField{display:block;width:100%;min-height:46px;padding:12px 14px;margin:6px 0 14px;border:1px solid #d7e3d5;border-radius:12px;background:#fbfdfb;color:#243b2c;font-size:15px;outline:none;box-shadow:inset 0 1px 2px #183b2908}
+.schoolField:focus{border-color:#4b9669;box-shadow:0 0 0 3px #4b96691c;background:#fff}
+.schoolCard label{display:block;color:#526a57;font-size:12px;font-weight:800;margin:12px 0 5px;letter-spacing:.15px}
+.schoolBtn{min-height:44px;padding:11px 16px;border-radius:12px;background:linear-gradient(135deg,#2d704d,#24583d);color:#fff;border:0;font-weight:850;box-shadow:0 4px 10px #24583d20;transition:transform .15s,filter .15s}
+.schoolBtn:active{transform:translateY(1px);filter:brightness(.96)}
+.schoolItem{align-items:center;padding:12px 10px;border-bottom:1px solid #edf1eb;color:#2d4333;line-height:1.45}
+.schoolItem:last-child{border-bottom:0}
+.schoolItem small,.small{color:#718274;line-height:1.5}
+.focusToggle{border:1px solid #dce7d9;border-radius:12px;background:#f3f7f1;color:#365540;min-height:46px}
+.focusToggle.on{background:#e1f3e5;border-color:#9acba5;color:#21643b}
+#cloudInterventionDashboard{background:linear-gradient(145deg,#f1f7ef,#fff);border-color:#cfe1cf}
+#cloudInterventionDashboard> b{font-size:17px}
+#cloudInterventionDashboard #refreshCloudIntervention{width:100%;margin:8px 0}
+#classReport,#individualReport,#skillAssessmentView,#teacherTasks,#cloudInterventionResults{margin-top:10px}
+#schoolUsers{margin-top:8px}
+#schoolPanel .schoolCard>label:first-of-type{margin-top:16px}
+@media(max-width:600px){#schoolPanel{padding:8px}.schoolCard{margin:0 auto 16px;border-radius:20px;padding:14px}.schoolCard .panelHead{top:-14px}.schoolTabs button{font-size:12px;padding:12px 4px}.schoolList{padding:14px;margin:10px 0;border-radius:15px}.schoolBtn{width:100%;margin-top:6px}.schoolItem{align-items:flex-start;flex-wrap:wrap}.focusControls{grid-template-columns:1fr 1fr}}
+
+.teacherWelcome{padding:20px;margin:8px 0 16px;border-radius:20px;background:linear-gradient(120deg,#24583d,#397b55);color:#fff;box-shadow:0 10px 24px #24583d22}
+.teacherWelcome h3{color:#fff!important;margin:0 0 5px!important;font-size:clamp(19px,4vw,24px)!important}
+.teacherWelcome p{margin:0;color:#e0eee3;font-size:13px;line-height:1.5}
+.teacherStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.teacherStats>div{padding:12px 10px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff16;display:flex;flex-direction:column;gap:3px}
+.teacherStats strong{font-size:24px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.teacherStats span{font-size:11px;color:#e3f0e5;font-weight:750}
+@media(max-width:380px){.teacherStats{gap:6px}.teacherStats>div{padding:10px 7px}.teacherStats strong{font-size:21px}}
+
+
+
+/* ArabSK V1.10.1 — palet baharu: navy, teal dan amber */
+#schoolPanel{background:linear-gradient(145deg,#eaf1f7 0%,#dce8f0 52%,#f7eee1 100%)!important;color:#172b45!important}
+.schoolCard{background:#fbfdff!important;border:1px solid #cbd9e5!important;color:#172b45!important;box-shadow:0 18px 48px #102b4626!important;border-radius:24px!important}
+.schoolCard .panelHead{background:#fbfdfff2!important;border-bottom:1px solid #dce5ed!important}
+.schoolCard .panelHead h2,.schoolCard h3{color:#173653!important}
+.schoolCard .exit{background:#e8eef5!important;color:#27445f!important;border:1px solid #cbd8e4!important}
+.schoolTabs{background:#e8eff5!important;border:1px solid #d2dee9!important;border-radius:16px!important}
+.schoolTabs button{color:#456078!important}
+.schoolTabs button:focus,.schoolTabs button:hover{background:#fff!important;color:#087e83!important;box-shadow:0 4px 14px #17365318!important}
+.schoolTabs button[style*="outline"]{background:#087e83!important;color:#fff!important;box-shadow:0 5px 14px #087e8338!important}
+.schoolList{background:#fff!important;border:1px solid #dce5ed!important;color:#203951!important;box-shadow:0 5px 18px #1736530c!important}
+.schoolList>b{color:#08777d!important}
+.schoolNote{background:#edf4f7!important;border:1px solid #d7e5eb!important;color:#496174!important}
+.schoolField{background:#fff!important;border:1px solid #cbd9e5!important;color:#18334d!important;box-shadow:inset 0 1px 2px #1736530c!important}
+.schoolField:focus{border-color:#07969a!important;box-shadow:0 0 0 3px #07969a24!important}
+.schoolCard label{color:#36536b!important}
+.schoolBtn{background:linear-gradient(135deg,#07969a,#08747c)!important;color:#fff!important;box-shadow:0 4px 0 #07545b,0 8px 16px #08747c24!important;border-radius:13px!important}
+.schoolBtn:active{filter:brightness(.94)!important}
+.schoolItem{color:#203951!important;border-bottom-color:#e8eef3!important}
+.schoolItem small,.small{color:#63798b!important}
+.focusToggle{background:#eef3f7!important;border:1px solid #d3dfe8!important;color:#35536b!important}
+.focusToggle.on{background:#d9f2ee!important;border-color:#78c9bd!important;color:#086b69!important}
+#cloudInterventionDashboard{background:linear-gradient(145deg,#e5f5f3,#fff)!important;border-color:#b9dfd9!important}
+.teacherWelcome{background:linear-gradient(115deg,#173653 0%,#155e70 58%,#087e83 100%)!important;color:#fff!important;box-shadow:0 12px 28px #1736532c!important;border:1px solid #ffffff26!important}
+.teacherWelcome h3{color:#fff!important}
+.teacherWelcome p{color:#e2f4f4!important}
+.teacherStats>div{background:#ffffff18!important;border:1px solid #ffffff38!important}
+.teacherStats strong{color:#ffd27a!important}
+.teacherStats span{color:#e3f2f4!important}
+#arabskCloudModal>div{background:linear-gradient(150deg,#173653,#0e5963)!important;border-color:#f2bd63!important}
+#arabskCloudModal h2{color:#ffd27a!important}
+#arabskCloudModal .schoolBtn{background:linear-gradient(135deg,#ffd27a,#f0a83c)!important;color:#18334d!important;box-shadow:0 4px 0 #b87922,0 8px 16px #0003!important}
+#arabskCloudModal #arabskSignIn{background:linear-gradient(135deg,#36b7b0,#087e83)!important;color:#fff!important;box-shadow:0 4px 0 #07545b!important}
+@media(max-width:600px){.schoolCard{border-radius:20px!important}.schoolTabs button[style*="outline"]{box-shadow:0 3px 10px #087e8338!important}}
+
+
+/* ArabSK V1.10.1 — kemasan portal guru: kontras lembut dan padat */
+#schoolPanel{
+  background:linear-gradient(145deg,#edf4f8 0%,#e6eef5 55%,#f7f3e9 100%)!important;
+  color:#19324b!important;
+}
+.schoolCard{
+  max-width:900px!important;
+  background:#ffffff!important;
+  border:1px solid #d8e3ec!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 34px rgba(25,50,75,.10)!important;
+  padding:clamp(12px,2.5vw,22px)!important;
+}
+.schoolCard .panelHead{
+  position:relative!important;top:auto!important;
+  margin:0 0 12px!important;padding:4px 0 13px!important;
+  background:#fff!important;backdrop-filter:none!important;
+  border-bottom:1px solid #e5edf2!important;
+  align-items:center!important;
+}
+.schoolCard .panelHead h2{
+  color:#183b58!important;font-size:clamp(18px,4.5vw,24px)!important;
+  line-height:1.2!important;max-width:calc(100% - 112px);
+}
+.schoolCard .exit{
+  min-width:104px!important;min-height:44px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;white-space:nowrap!important;flex-shrink:0!important;
+  padding:9px 12px!important;border-radius:12px!important;
+  background:#edf3f7!important;color:#294a63!important;
+}
+.schoolCard h3{color:#173e5b!important;font-size:19px!important}
+.schoolTabs{margin:12px 0 16px!important;padding:5px!important;gap:6px!important}
+.schoolTabs button{min-height:43px!important;padding:10px 5px!important;font-size:13px!important}
+.schoolTabs button[style*="outline"]{background:#087f86!important;color:#fff!important}
+.schoolList{
+  background:#fff!important;border:1px solid #e1eaf0!important;
+  border-radius:15px!important;padding:14px!important;
+  margin:10px 0!important;box-shadow:0 3px 12px rgba(24,55,78,.035)!important;
+}
+.schoolList>b{color:#244c68!important}
+.schoolNote{
+  background:#f1f7fa!important;border:1px solid #e0ebf1!important;
+  color:#526b7c!important;border-radius:11px!important;
+}
+.schoolField{border-color:#d6e2ea!important;background:#fbfdff!important;color:#1c3549!important}
+.schoolBtn{
+  background:#087f86!important;color:#fff!important;
+  box-shadow:0 3px 0 #06666c!important;border-radius:11px!important;
+}
+#arabskStudentRegister{
+  display:block!important;background:#fff!important;
+  border:1px solid #dce8ef!important;border-left:5px solid #0b9298!important;
+  border-radius:16px!important;padding:15px!important;margin:12px 0!important;
+  box-shadow:0 5px 16px rgba(20,55,75,.06)!important;color:#203b50!important;
+}
+#arabskStudentRegister h3{
+  color:#173e5b!important;font-size:18px!important;
+  line-height:1.3!important;margin:0 0 10px!important;
+}
+#arabskStudentRegister .schoolNote{
+  background:#f0f8fa!important;color:#536d7b!important;
+}
+#arabskStudentRegister label{color:#36556b!important}
+#arabskStudentRegister .schoolBtn{
+  width:100%!important;background:linear-gradient(135deg,#0b9298,#08727d)!important;
+  color:#fff!important;min-height:48px!important;
+}
+.teacherWelcome{
+  background:linear-gradient(120deg,#173e5b,#246b78)!important;
+  border:1px solid #ffffff20!important;border-radius:17px!important;
+  box-shadow:0 8px 20px rgba(20,55,75,.12)!important;
+}
+.teacherStats>div{background:#ffffff18!important;border-color:#ffffff30!important}
+@media(max-width:600px){
+  #schoolPanel{padding:7px!important}
+  .schoolCard{padding:12px!important;border-radius:17px!important}
+  .schoolCard .panelHead{margin-bottom:10px!important}
+  .schoolTabs button{font-size:12px!important}
+  #arabskStudentRegister{padding:13px!important}
+}
+
+
+/* ArabSK V1.10.1 — identiti premium dan navigasi pulang */
+.schoolCard .panelHead{display:block!important;position:relative!important;top:auto!important;margin:0 0 16px!important;padding:8px 0 16px!important;background:transparent!important;border-bottom:1px solid #e5edf2!important}
+.schoolHeading{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.schoolEyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#0b9298}
+.schoolCard .schoolHeading h2{max-width:none!important;margin:0!important;color:#173653!important;font-size:clamp(22px,5vw,30px)!important;line-height:1.15!important;letter-spacing:-.7px!important}
+.schoolBackBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;min-height:39px;padding:8px 15px;border:1px solid #b9dce0;border-radius:999px;background:linear-gradient(135deg,#e8f7f7,#f5fbff);color:#086e78;font-size:12px;font-weight:850;letter-spacing:.1px;box-shadow:0 3px 0 #c7e4e6,0 6px 14px #17365310;cursor:pointer}
+.schoolBackBtn span{font-size:18px;line-height:1}
+.schoolBackBtn:active{transform:translateY(1px);box-shadow:0 1px 0 #c7e4e6}
+@media(max-width:600px){.schoolCard .panelHead{padding:5px 0 13px!important}.schoolBackBtn{min-height:36px;padding:7px 13px;font-size:11px}}
+
+
+/* ArabSK V1.10.3 — I.D.M.I dipusatkan dan navigasi Menu Utama */
+.schoolCard .schoolHeading{gap:8px!important;align-items:center!important;text-align:center!important;width:100%!important}
+.schoolCard .schoolHeading .idmiWordmark{font-size:clamp(34px,8vw,48px)!important;font-weight:1000!important;letter-spacing:5px!important;line-height:1!important;color:#173653!important;margin:2px 0 0!important;text-shadow:0 2px 0 #dbe7ee}
+.schoolCard .schoolHeading .idmiFullName{font-size:clamp(9px,2.5vw,12px)!important;font-weight:850!important;letter-spacing:1.15px!important;line-height:1.5!important;color:#087f86!important;max-width:100%;overflow-wrap:anywhere}
+.schoolBackBtn{align-self:center!important;margin:12px auto 0!important;min-height:44px!important;padding:10px 20px!important;background:linear-gradient(135deg,#173e5b 0%,#087f86 100%)!important;color:#fff!important;border:1px solid #0a7880!important;box-shadow:0 4px 0 #0d5365,0 8px 18px #17365320!important;font-size:11px!important;font-weight:950!important;letter-spacing:.55px!important}
+.schoolBackBtn span{font-size:17px!important}
+.schoolBackBtn:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #0d5365!important}
+
+
+/* IDMI V1.10.4 — Smart Dashboard: calm, spacious, mobile-first */
+.idmiDash{margin:16px 0 20px;padding:18px;border:1px solid #dce7ef;border-radius:22px;background:linear-gradient(145deg,#ffffff 0%,#f5f9fc 100%);box-shadow:0 10px 28px rgba(23,54,83,.07);color:#173653}
+.idmiDashTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.idmiDashEyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#087f86}
+.idmiDashTitle{font-size:clamp(21px,5vw,28px);font-weight:950;letter-spacing:-.7px;margin:3px 0 4px;color:#173653}
+.idmiDashSub{font-size:12px;line-height:1.5;color:#607487;margin:0}
+.idmiLive{white-space:nowrap;border:1px solid #d8e9e5;border-radius:999px;padding:6px 9px;background:#f0faf7;color:#16806f;font-size:10px;font-weight:850}
+.idmiMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.idmiMetric{min-width:0;padding:13px 11px;border:1px solid #e2eaf0;border-radius:16px;background:#fff}
+.idmiMetricIcon{font-size:17px;line-height:1.2}.idmiMetricNum{font-size:clamp(23px,5vw,31px);font-weight:950;letter-spacing:-1px;color:#173653;line-height:1.2;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.idmiMetricLabel{font-size:11px;font-weight:750;color:#65798b;line-height:1.3}
+.idmiDashFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding:11px 13px;border-radius:13px;background:#edf5fa;color:#536b7d;font-size:11px;line-height:1.45}
+.idmiDashFoot strong{color:#087f86}
+.idmiDashEmpty{margin-top:10px;color:#708394;font-size:11px}
+@media(max-width:520px){.idmiDash{padding:15px 12px;border-radius:18px}.idmiDashTop{margin-bottom:12px}.idmiMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.idmiMetric{padding:12px}.idmiDashFoot{align-items:flex-start;flex-direction:column}}
+
+/* V1.10.12 — orbit dipulihkan di dalam kad portal guru supaya sentiasa kelihatan pada peranan Guru */
+#menu .menuCard{position:absolute;z-index:4;bottom:10px;left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 154px));padding:8px 12px;border-radius:16px;background:#203c34c9;backdrop-filter:blur(9px);box-shadow:0 8px 24px #061a2b55}
+#menu .menuCard .logo{font-size:20px;margin:0!important}
+#menu .menuCard h2{font-size:11px;margin:2px 0!important}
+#menu .menuCard>div:not(.logo),#menu .menuCard p:not(:first-of-type),#menu .menuCard .small{display:none!important}
+#menu .menuCard p:first-of-type{font-size:10px;line-height:1.25;margin:3px 0!important}
+#menu .menuCard #enter{padding:8px 18px;margin:3px auto 0;font-size:11px}
+#idmiOrbitStage{display:none;position:relative;z-index:1;width:min(100%,920px);height:clamp(230px,38vh,340px);margin:10px auto 14px;overflow:hidden;pointer-events:none;perspective:700px;border-radius:26px;background:radial-gradient(ellipse at 50% 45%,#ffffff18 0%,#ffffff08 58%,transparent 75%),linear-gradient(145deg,#102b43,#173b55);border:1px solid #8edcff45;box-shadow:inset 0 0 45px #5ecbff12,0 12px 32px #102b4325}
+.idmiOrbitTitle{position:absolute;top:2px;left:50%;transform:translateX(-50%);font:900 9px system-ui;letter-spacing:2px;color:#ffffffb8;text-shadow:0 2px 8px #102c45;white-space:nowrap}
+.idmiEmptyOrbit{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:clamp(148px,38vw,190px);height:clamp(148px,38vw,190px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:#e8f7ff;background:radial-gradient(circle at 35% 28%,#ffffff20,#55bce51a 45%,#0b2740aa 78%);border:1px solid #a7e7ff66;box-shadow:0 0 22px #63d7ff30,inset 0 0 28px #9be5ff16;animation:emptyOrbitPulse 4s ease-in-out infinite}
+.idmiEmptyRing{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffe58b99;background:radial-gradient(circle,#fff3ad55,#ffd95b14 65%,transparent 70%);box-shadow:0 0 12px #ffe58b99,0 0 28px #ffe58b55}
+.idmiEmptyRing span{font-size:27px;color:#fff1a8;text-shadow:0 0 8px #fff,0 0 20px #ffd85b}
+.idmiEmptyOrbit b{font:900 10px/1.2 system-ui;letter-spacing:1.2px}.idmiEmptyOrbit small{max-width:125px;font:500 10px/1.4 system-ui;color:#b9d6e8}
+@keyframes emptyOrbitPulse{0%,100%{box-shadow:0 0 18px #63d7ff25,inset 0 0 20px #9be5ff12;transform:translate(-50%,-50%) scale(.98)}50%{box-shadow:0 0 34px #63d7ff55,inset 0 0 30px #9be5ff25;transform:translate(-50%,-50%) scale(1.03)}}
+.idmiStudentOrb{--orb:#36d9c5;position:absolute;width:clamp(72px,10vw,92px);height:clamp(72px,10vw,92px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid color-mix(in srgb,var(--orb),white 65%);background:radial-gradient(circle at 32% 25%,#ffffffed 0%,color-mix(in srgb,var(--orb),white 58%) 25%,color-mix(in srgb,var(--orb),#10243d 20%) 100%);color:#15324a;box-shadow:0 0 var(--glow,12px) color-mix(in srgb,var(--orb),transparent 25%),inset 0 2px 9px #ffffffc9,0 7px 18px #061a2b40;animation:orbDrift var(--duration,8s) ease-in-out var(--delay,0s) infinite alternate;transform-style:preserve-3d}
+.idmiStudentOrb .orbName{max-width:90%;font:900 9px/1.1 system-ui;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idmiStudentOrb .orbStar{font-size:11px;line-height:1;color:var(--star,#ffe45c);text-shadow:0 0 var(--glow,12px) var(--star,#ffe45c),0 0 calc(var(--glow,12px)*1.8) var(--star,#ffe45c)}
+.idmiStudentOrb.dim{filter:saturate(.65);opacity:.78}
+@keyframes orbDrift{0%{transform:translate3d(0,0,0) rotateY(-18deg) scale(.94)}35%{transform:translate3d(var(--dx,22px),var(--dy,-15px),12px) rotateY(24deg) scale(1.04)}70%{transform:translate3d(calc(var(--dx,22px)*-.65),calc(var(--dy,-15px)*-.8),-8px) rotateY(-28deg) scale(.98)}100%{transform:translate3d(var(--dx,22px),var(--dy,-15px),8px) rotateY(18deg) scale(1.02)}}
+@media(max-width:600px){#menu .menuCard{width:calc(100% - 142px);bottom:8px;padding:7px 8px}#menu .menuCard .logo{font-size:17px}#idmiOrbitStage{height:260px;margin:8px auto 12px}.idmiStudentOrb{width:74px;height:74px}.idmiStudentOrb .orbName{font-size:8px}.idmiStudentOrb .orbStar{font-size:10px}}
+
+/* V1.10.12: ruang orbit berada dalam kad portal dan tidak hilang di luar aliran paparan */
+#schoolPanel .schoolCard #idmiOrbitStage{box-sizing:border-box;width:100%;height:clamp(250px,42vh,390px);min-height:250px;margin:12px auto 18px;flex:none}
+#schoolPanel .schoolCard #idmiOrbitStage .idmiOrbitTitle{top:10px}
+#schoolPanel .schoolCard #idmiOrbitBubbles{position:absolute;inset:30px 8px 8px;overflow:hidden}
+@media(max-width:600px){#schoolPanel .schoolCard #idmiOrbitStage{height:300px;min-height:300px;margin:8px auto 14px}}
+
+/* V1.10.17 — orbit dipasang terus selepas kandungan Guru dirender */
+#schoolPanel .schoolCard #idmiOrbitStage{display:none;position:relative;isolation:isolate;min-height:300px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#245777 0%,#14334d 58%,#0b2034 100%);}
+#schoolPanel .schoolCard #idmiOrbitBubbles{position:absolute;inset:34px 8px 8px;overflow:hidden;}
+.idmiStudentOrb{animation:orbDrift var(--duration,8s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform;}
+.idmiStudentOrb .orbName{font-size:clamp(7px,1.6vw,9px);}
+@media(max-width:600px){#schoolPanel .schoolCard #idmiOrbitStage{height:clamp(310px,48vh,430px);min-height:310px;}#schoolPanel .schoolCard #idmiOrbitBubbles{inset:32px 5px 5px}}
+
+
+#schoolPanel .schoolBackBtn{display:none!important}
+.idmiDash{margin-top:14px}
+
+/* V1.10.23: satu navigasi premium di bahagian bawah setiap halaman Guru */
+#idmiTeacherPager{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 8px;padding:13px;border:1px solid #c8dce8;border-radius:20px;background:linear-gradient(135deg,#f8fbff 0%,#e8f2f8 100%);box-shadow:0 10px 28px #17365318;position:relative;z-index:6}
+#idmiTeacherPager .pagerTitle{font-weight:900;color:#173653;font-size:13px;flex:1;text-align:center;letter-spacing:.04em}
+#idmiTeacherPager button{border:1px solid #087f86;border-radius:13px;padding:10px 14px;background:linear-gradient(135deg,#0b8990,#086b78);color:white;font-weight:900;font-size:12px;min-height:42px;box-shadow:0 5px 12px #087f8626;transition:transform .18s,box-shadow .18s}#idmiTeacherPager button:active{transform:translateY(1px);box-shadow:0 2px 6px #087f8622}
+#idmiTeacherPager button:disabled{opacity:.35;box-shadow:none}#idmiTeacherPager .pageJumps{display:flex;gap:6px;justify-content:center;width:100%;flex-wrap:wrap}#idmiTeacherPager .pageJumps button{min-width:34px;padding:7px 10px;background:#e1edf4;color:#173653;border-color:#cfdee8;box-shadow:none}#idmiTeacherPager .pageJumps button.selected{background:linear-gradient(135deg,#173653,#087f86);color:#fff;border-color:#173653;box-shadow:0 4px 12px #17365335}
+.idmiTeacherPage{display:none;animation:idmiPageIn .22s ease}
+.idmiTeacherPage.active{display:block}
+.idmiTeacherPage>h3{margin:8px 0 12px;color:#173653}
+.idmiTeacherPage .schoolList,.idmiTeacherPage .schoolNote{margin-top:10px}
+.idmiTeacherPage #idmiDashboard{display:block!important;margin:0 0 12px}
+.idmiTeacherPage #idmiOrbitStage{display:block!important}
+@keyframes idmiPageIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#idmiTeacherPager{padding:10px;gap:6px;margin-top:16px}#idmiTeacherPager button{padding:9px 10px;font-size:11px;min-height:40px}.idmiTeacherPage{min-height:35vh}}
+
+
+/* V1.10.17 — halaman rasmi IDMI menjadi menu utama; kandungan guru dibuka berasingan. */
+#schoolPanel.idmiLanding{display:block!important;position:fixed;inset:0;z-index:20;overflow:auto;padding:clamp(8px,2.5vw,18px);background:linear-gradient(145deg,#edf4f8 0%,#e6eef5 55%,#f7f3e9 100%)!important}
+#schoolPanel.idmiLanding .schoolCard{max-width:900px;margin:0 auto 24px}
+#schoolPanel.idmiLanding #schoolRoleArea{display:none!important}
+#schoolPanel.idmiLanding #idmiOrbitStage{display:none!important}
+#schoolPanel.idmiLanding .schoolList,#schoolPanel.idmiLanding #clearSchoolData{display:none!important}
+#schoolPanel.idmiRoleView{display:block!important}
+#schoolPanel.idmiRoleView #idmiOrbitParking{display:none!important}
+#schoolPanel.idmiRoleView #schoolRoleArea{display:block!important}
+#schoolPanel.idmiRoleView .schoolTabs{display:none!important}
+
+/* V1.10.22: menu rasmi sahaja — kad peranan berwarna; dashboard hanya dalam paparan Guru. */
+#schoolPanel.idmiLanding .schoolTabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;padding:6px!important;background:#e8eff5!important;border:1px solid #d2dee9!important;border-radius:17px!important}
+#schoolPanel.idmiLanding .schoolTabs button{display:block!important;min-height:50px!important;border:0!important;border-radius:13px!important;background:#087f86!important;color:#fff!important;font-weight:900!important;box-shadow:0 5px 13px #087f8633!important}
+#schoolPanel.idmiLanding .schoolTabs button:hover,#schoolPanel.idmiLanding .schoolTabs button:focus{background:#066c73!important;color:#fff!important}
+#schoolPanel.idmiLanding #idmiDashboard{display:none!important}
+#schoolPanel.idmiRoleView #idmiDashboard{display:block}
+@media(max-width:600px){#schoolPanel.idmiLanding .schoolTabs button{min-height:48px!important;font-size:13px!important;padding:11px 5px!important}}
 </style>
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 </head>
-<body>
+<body class="menu-open">
 <div id="scene"></div>
 <div id="hud">
  <div class="topbar">
@@ -120,21 +390,21 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  <button id="returnMain" type="button">⌂ MENU UTAMA</button>
 </div>
 <div id="menu">
- <div class="menuCard">
+  <div class="menuCard">
   <div class="logo">مَلَايُو عَرَبِيّ</div>
   <h2>BAHASA ARAB · DARJAH 2</h2>
   <div style="font-size:48px;margin:8px">📚 ✏️ 📏 🎒 🖊️</div>
   <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
   <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
-  <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><div style="height:12px"></div><button class="primary" id="openSchool" type="button" style="font-size:14px;padding:11px 18px;background:linear-gradient(135deg,#d9f5ff,#76c9e8)">PENGURUSAN SEKOLAH · ArabSK</button><p class="small">Rekod pembelajaran disimpan pada peranti. Sandaran awan guru ialah salinan data, bukan penyegerakan langsung antara peranti murid.</p>
-  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.9.7 · PORTAL GURU</p>
+  <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><p class="small">Rekod pembelajaran disimpan pada peranti. Sandaran awan guru ialah salinan data, bukan penyegerakan langsung antara peranti murid.</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.10.22 · IDMI</p>
  </div>
 </div>
 <div id="panel"><div class="panelCard">
  <div class="panelHead"><h2 id="panelTitle">Aktiviti</h2><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="exit" id="exit">KELUAR ✕</button></div></div>
  <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
 </div></div>
-<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><h2>Pengurusan Sekolah · V1.9.7</h2><button class="exit" id="closeSchool">TUTUP ✕</button></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><div class="schoolHeading"><div class="schoolEyebrow">ARABSK • EDUCATOR HUB</div><h2 class="idmiWordmark">I.D.M.I</h2><div class="idmiFullName">INTEGRATED DIGITAL MASTERY INTELLIGENCE</div></div></div><div id="idmiOrbitParking" style="display:none"><div id="idmiOrbitStage" aria-label="Pencapaian murid bergerak"><div class="idmiOrbitTitle">IDMI • STUDENT ACHIEVEMENT</div><div id="idmiOrbitBubbles"></div></div></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -510,19 +780,23 @@ function addScore(n){score+=n;best=Math.max(best,score);localStorage.setItem('ma
 function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.style.display='none',1800)}
 document.getElementById('reset').onclick=()=>{if(confirm('Reset semua markah dan rekod?')){score=0;best=0;localStorage.removeItem('ma_score');localStorage.removeItem('ma_best');paintScore();showToast('Markah telah direset')}};
 function showReturnMainButton(){const b=document.getElementById('returnMain');b.style.display='block';b.textContent='⌂  MENU UTAMA';}
-document.getElementById('enter').addEventListener('click',()=>{document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true;showToast('Selamat datang ke kelas Bahasa Arab!')});
-function returnToMainMenu(){
-  try{speechSynthesis?.cancel()}catch(e){}
-  document.getElementById('panel').style.display='none';
-  document.getElementById('schoolPanel').style.display='none';
-  document.getElementById('toast').style.display='none';
-  document.getElementById('modeBadge').style.display='none';
-  document.getElementById('menu').style.display='flex';
-  document.getElementById('returnMain').style.display='none';
-  controls.enabled=false;
-  activeActivity=0;currentMode='';
-  window.activeTaskContext=null;
+document.getElementById('enter').addEventListener('click',()=>{document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');showReturnMainButton();controls.enabled=true;showToast('Selamat datang ke kelas Bahasa Arab!')});
+function showIDMILanding(){
+ const panel=document.getElementById('schoolPanel');
+ panel.classList.remove('idmiRoleView');panel.classList.add('idmiLanding');panel.style.display='block';
+ document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');
+ const role=document.getElementById('schoolRoleArea');if(role){role.innerHTML='';role.removeAttribute('data-paged');role.style.display='none';}
+ const dash=document.getElementById('idmiDashboard');if(dash){dash.style.display='none';}
+ const tabs=panel.querySelector('.schoolTabs');if(tabs)tabs.style.display='grid';
+ const orbit=document.getElementById('idmiOrbitStage');if(orbit){orbit.style.display='none';orbit.setAttribute('aria-hidden','true');}
+ const list=panel.querySelector('.schoolList');if(list)list.style.display='none';
+ const clear=document.getElementById('clearSchoolData');if(clear)clear.style.display='none';
+ renderSchoolUsers();renderIDMIDashboard();
+ document.getElementById('panel').style.display='none';document.getElementById('toast').style.display='none';document.getElementById('modeBadge').style.display='none';
+ document.getElementById('returnMain').style.display='none';controls.enabled=false;activeActivity=0;currentMode='';window.activeTaskContext=null;
+ window.scrollTo({top:0,behavior:'instant'});
 }
+function returnToMainMenu(){try{speechSynthesis?.cancel()}catch(e){}showIDMILanding();}
 document.getElementById('returnMain').onclick=returnToMainMenu;
 // The button is shown whenever any teacher/student route enters the classroom.
 document.getElementById('panelMain').onclick=returnToMainMenu;
@@ -819,10 +1093,10 @@ function animate(){requestAnimationFrame(animate);controls.update();renderer.ren
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)});
 addEventListener('orientationchange',()=>{setTimeout(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)},180)});
 
-// V1.9.7: rekod penguasaan kosa kata dan laporan individu; fungsi stabil V1.7.4 dikekalkan.
+// V1.10.0: rekod penguasaan kosa kata dan laporan individu; fungsi stabil V1.7.4 dikekalkan.
 const schoolPanel=document.getElementById('schoolPanel'), roleArea=document.getElementById('schoolRoleArea');
 let schoolRole='admin';
-// ArabSK V1.9.7 — kapasiti kelas dan pemantauan kelas.
+// ArabSK V1.10.1 — kapasiti kelas dan pemantauan kelas.
 const ARABSK_CLASS_STANDARD=45, ARABSK_CLASS_TARGET_MAX=60;
 function arabskClassCapacityLabel(count){
  const n=Number(count)||0;
@@ -845,7 +1119,7 @@ refreshActivityFocusUI();
 // V1.8.18: log peristiwa append-only supaya sejarah percubaan tidak hilang apabila ringkasan tugasan dikemas kini.
 function logLearningEvent(event){schoolData.events=Array.isArray(schoolData.events)?schoolData.events:[];const ctx=window.activeTaskContext||{};const task=schoolData.tasks.find(t=>t.id===(event.taskId||ctx.taskId));schoolData.events.push({eventId:'evt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentCode:event.studentCode||ctx.studentCode||'',taskId:event.taskId||ctx.taskId||'',teacherCode:task?.teacherCode||'',className:task?.className||'',taskTitle:task?.title||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',occurredAt:new Date().toISOString()});if(schoolData.events.length>10000)schoolData.events=schoolData.events.slice(-10000);}
 function saveTaskResult(taskId,studentCode,mark,total,kind){const task=schoolData.tasks.find(t=>t.id===taskId);if(!task)return;const old=schoolData.results.findIndex(r=>r.taskId===taskId&&r.studentCode===studentCode);const submittedAt=new Date().toISOString();const result={taskId,studentCode,teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,mark:mark===null?null:Number(mark),total:total===null?null:Number(total),kind,status:'Selesai',submittedAt};if(old>=0)schoolData.results[old]=result;else schoolData.results.push(result);logLearningEvent({studentCode,taskId,eventType:'tugasan_dihantar',section:kind,detail:mark===null?'Tugasan dihantar tanpa markah automatik':`Markah ${mark}/${total}`});saveSchool();}
-function saveSchool(){localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));renderSchoolUsers()}
+function saveSchool(){localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));renderSchoolUsers();renderIDMIDashboard();if(typeof renderIDMIOrbit==='function')renderIDMIOrbit()}
 // Rekod kosa kata agregat dikekalkan; setiap cubaan turut disimpan sebagai peristiwa berasingan.
 function recordWordAttempt(item,section,ok){const code=window.activeTaskContext?.studentCode;if(!code||!item)return;schoolData.mastery=schoolData.mastery||{};schoolData.mastery[code]=schoolData.mastery[code]||{};const key=item.ms;const rec=schoolData.mastery[code][key]||{ar:item.ar,ms:item.ms,attempts:0,correct:0,wrong:0,sections:[]};rec.ar=item.ar;rec.ms=item.ms;rec.attempts=(rec.attempts||0)+1;if(ok)rec.correct=(rec.correct||0)+1;else rec.wrong=(rec.wrong||0)+1;if(!rec.sections.includes(section))rec.sections.push(section);rec.lastAttempt=new Date().toISOString();schoolData.mastery[code][key]=rec;logLearningEvent({studentCode:code,eventType:'percubaan_kosa_kata',section,wordAr:item.ar,wordMs:item.ms,correct:!!ok,detail:ok?'Jawapan betul':'Jawapan salah'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));}
 function getStudentLearningProfile(studentCode){const events=(schoolData.events||[]).filter(e=>e.studentCode===studentCode).sort((a,b)=>new Date(a.occurredAt)-new Date(b.occurredAt));const attempts=events.filter(e=>e.eventType==='percubaan_kosa_kata');const completed=events.filter(e=>e.eventType==='tugasan_dihantar');const correct=attempts.filter(e=>e.correct===true).length;const wrong=attempts.filter(e=>e.correct===false).length;const latest=events.length?events[events.length-1]:null;const errors={};attempts.filter(e=>e.correct===false).forEach(e=>{const k=e.wordMs||'Tidak dikenal pasti';errors[k]=(errors[k]||0)+1});return {events,attempts:attempts.length,correct,wrong,completed:completed.length,latest,errors};}
@@ -970,14 +1244,41 @@ async function rphArabicDoc(){
  setTimeout(()=>URL.revokeObjectURL(url),10*60*1000);
  alert('تم إنشاء ملف Word. ابحث عنه في مجلد التنزيلات باسم: '+fileName);
 }
+function renderIDMIDashboard(){
+ const box=document.getElementById('idmiDashboard');if(!box)return;
+ const users=Array.isArray(schoolData.users)?schoolData.users:[];
+ const classes=Array.isArray(schoolData.classes)?schoolData.classes:[];
+ const tasks=Array.isArray(schoolData.tasks)?schoolData.tasks:[];
+ const results=Array.isArray(schoolData.results)?schoolData.results:[];
+ const events=Array.isArray(schoolData.events)?schoolData.events:[];
+ const teachers=users.filter(u=>u.role==='teacher').length;
+ const students=users.filter(u=>u.role==='student').length;
+ const attempts=events.filter(e=>e.eventType==='percubaan_kosa_kata');
+ const correct=attempts.filter(e=>e.correct===true).length;
+ const accuracy=attempts.length?Math.round(correct/attempts.length*100):0;
+ const completed=results.length;
+ const recent=events.slice().sort((a,b)=>new Date(b.occurredAt||0)-new Date(a.occurredAt||0))[0];
+ const school=schoolData.school?escSchool(schoolData.school):'Ruang pembelajaran anda';
+ const recentText=recent?`Aktiviti terkini: ${escSchool(recent.detail||recent.eventType||'Rekod pembelajaran')} · ${new Date(recent.occurredAt).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'})}`:'Belum ada aktiviti direkodkan. Data akan muncul apabila guru dan murid mula menggunakan sistem.';
+ box.innerHTML=`<div class="idmiDashTop"><div><div class="idmiDashEyebrow">IDMI • SMART OVERVIEW</div><div class="idmiDashTitle">${school}</div><p class="idmiDashSub">Gambaran ringkas operasi pembelajaran ArabSK.</p></div><span class="idmiLive">● DATA PERANTI INI</span></div><div class="idmiMetrics"><div class="idmiMetric"><div class="idmiMetricIcon">🏫</div><div class="idmiMetricNum">${classes.length}</div><div class="idmiMetricLabel">Kelas</div></div><div class="idmiMetric"><div class="idmiMetricIcon">👩‍🏫</div><div class="idmiMetricNum">${teachers}</div><div class="idmiMetricLabel">Guru</div></div><div class="idmiMetric"><div class="idmiMetricIcon">🎓</div><div class="idmiMetricNum">${students}</div><div class="idmiMetricLabel">Murid</div></div><div class="idmiMetric"><div class="idmiMetricIcon">📚</div><div class="idmiMetricNum">${tasks.length}</div><div class="idmiMetricLabel">Tugasan</div></div></div><div class="idmiDashFoot"><span>${recentText}</span><span><strong>${completed}</strong> tugasan dihantar · <strong>${accuracy}%</strong> ketepatan latihan</span></div><div class="idmiDashEmpty">Ringkasan dikira daripada rekod yang tersedia pada peranti ini sahaja. Sandaran awan tidak bermaksud data murid telah disegerakkan antara peranti.</div>`;
+}
 function renderRole(){
+ const orbitStage=document.getElementById('idmiOrbitStage');
+ const orbitParking=document.getElementById('idmiOrbitParking');
+ if(orbitStage&&orbitParking&&orbitStage.parentElement!==orbitParking)orbitParking.appendChild(orbitStage);
+ if(orbitStage){orbitStage.style.display='none';orbitStage.setAttribute('aria-hidden','true');}
+ const dash=document.getElementById('idmiDashboard');
+ if(dash&&dash.parentElement!==schoolPanel.querySelector('.schoolCard'))schoolPanel.querySelector('.schoolCard').insertBefore(dash,roleArea);
+ roleArea.removeAttribute('data-paged');
+ renderIDMIDashboard();
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
  if(schoolRole==='admin'){
   roleArea.innerHTML=`<h3>Pentadbir sekolah</h3><div class="schoolList"><b>Direktori sekolah · Pentadbir / Guru / Murid</b><div>${schoolData.users.map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>${u.role==='admin'?'Pentadbir':u.role==='teacher'?'Guru':'Murid'} · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada akaun.</p>'}</div></div><label>Tambah akaun guru atau murid</label><input id="newName" class="schoolField" placeholder="Nama guru atau murid"><select id="newRole" class="schoolField"><option value="teacher">Guru</option><option value="student">Murid</option></select><input id="newCode" class="schoolField" placeholder="ID / kod ringkas"><button class="schoolBtn" id="addUser">+ Tambah akaun demo</button><div class="schoolList"><b>Ringkasan kelas</b><div>${schoolData.classes.length?schoolData.classes.map(c=>`<div class="schoolItem"><span>${escSchool(c.name)}<br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')} · Murid: ${c.studentCodes.length}/60</small></span></div>`).join(''):'<p class="small">Belum ada kelas.</p>'}</div></div><p class="schoolNote">Pentadbir mendaftarkan akaun. Guru mengurus kelas dan memasukkan murid ke kelas.</p>`;
   document.getElementById('addUser').onclick=()=>{const name=document.getElementById('newName').value.trim(),code=document.getElementById('newCode').value.trim(),role=document.getElementById('newRole').value;if(!name||!code){alert('Isi nama dan ID/kod.');return}if(schoolData.users.some(u=>u.code===code)){alert('ID/kod ini sudah digunakan.');return}schoolData.users.push({name,code,role});saveSchool();renderRole()};
  }else if(schoolRole==='teacher'){
   const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
-  roleArea.innerHTML=`<h3>Ruang guru</h3><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Sasaran operasi kelas: 45 murid/peranti. Had ujian kapasiti: 60. Laporan setempat menggunakan rekod pada peranti ini; laporan awan hanya berfungsi jika Edge Function ArabSK menyokong tindakan get_student_progress.</p><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Muat semula kemajuan murid</button><div id="cloudInterventionStatus" class="schoolNote">Belum dimuatkan.</div><div id="cloudInterventionResults"></div></div><div class="schoolList"><b>Direktori sekolah · Guru dan murid</b><div>${schoolData.users.filter(u=>u.role==='teacher').map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Guru · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada guru.</p>'}${schoolData.users.filter(u=>u.role==='student').map(u=>{const cls=schoolData.classes.filter(c=>c.studentCodes.includes(u.code));const attempts=(schoolData.events||[]).filter(e=>e.studentCode===u.code).length;const results=(schoolData.results||[]).filter(r=>r.studentCode===u.code).length;return `<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Murid · ${escSchool(u.code)} · Kelas: ${cls.map(c=>escSchool(c.name)).join(', ')||'Belum ditempatkan'}</small><br><small>Rekod aktiviti: ${attempts} · Hantaran tugasan: ${results}</small></span></div>`}).join('')||'<p class="small">Belum ada murid.</p>'}</div><p class="schoolNote">Paparan ini menunjukkan semua akaun dan ringkasan rekod yang tersedia pada storan peranti ini. Rekod terperinci murid boleh disemak melalui laporan kelas dan individu.</p></div><div class="schoolList"><b>🎯 Kawalan fokus aktiviti murid</b><p class="small">Setiap akaun guru mengawal murid dalam kelas miliknya sahaja. Semua aktiviti bermula dalam keadaan terkunci. Guru boleh membuka beberapa aktiviti serentak. Setiap butang dikawal secara berasingan: tekan untuk buka, tekan sekali lagi untuk kunci aktiviti itu sahaja.</p><div id="activityFocusControls" class="focusControls"></div><div id="activityFocusStatus" class="focusStatus"></div></div>${teachers.length?`<label>Pilih akaun guru (simulasi)</label><select id="activeTeacher" class="schoolField">${teachers.map(t=>`<option value="${escSchool(t.code)}">${escSchool(t.name)} · ${escSchool(t.code)}</option>`).join('')}</select><label>Nama kelas</label><input id="className" class="schoolField" placeholder="Contoh: Tahun 2 Bestari"><button class="schoolBtn" id="addClass">+ Cipta kelas</button><div class="schoolList"><b>Kelas dan ahli</b><div id="classList"></div></div><div class="schoolList"><b>Berikan tugasan</b><label>Mata pelajaran / Tahun</label><select id="taskCurriculum" class="schoolField"><option value="Bahasa Arab Tahun 2 · KSSR Semakan 2017">Bahasa Arab Tahun 2 · KSSR Semakan 2017</option></select><label>Tema</label><select id="taskTheme" class="schoolField"><option value="الأدوات الدراسية · Alat-alat sekolah">الأدوات الدراسية · Alat-alat sekolah</option><option value="التعارف · Perkenalan">التعارف · Perkenalan</option><option value="الأسرة · Keluarga">الأسرة · Keluarga</option><option value="أعضاء الجسم · Anggota badan">أعضاء الجسم · Anggota badan</option></select><label>Standard Pembelajaran (pilih satu sahaja — SK akan diisi automatik)</label><select id="taskSP" class="schoolField">${AR2_DSKP.flatMap(k=>k[2].map(sp=>`<option value="${sp[0]}">${sp[0]} · ${sp[1]}</option>`)).join('')}</select><div class="schoolNote" id="taskSKText">Pilih SP untuk memaparkan Standard Kandungan yang berkaitan.</div><div class="schoolNote" id="taskSPText">Objektif, aktiviti, arahan dan kriteria kejayaan akan dijana secara automatik.</div><input type="hidden" id="taskSK" value="1.3"><label>Tajuk tugasan</label><input id="taskTitle" class="schoolField" placeholder="Contoh: Sebut 5 perkataan alat sekolah"><label>Objektif pembelajaran (auto — boleh edit)</label><textarea id="taskObjective" class="schoolField" rows="2"></textarea><label>Arahan langkah demi langkah (auto — boleh edit)</label><textarea id="taskInstructions" class="schoolField" rows="5"></textarea><label>Kriteria kejayaan (auto — boleh edit)</label><textarea id="taskSuccess" class="schoolField" rows="3"></textarea><label>Pilih kelas</label><select id="taskClass" class="schoolField"></select><label>Aktiviti</label><select id="taskActivity" class="schoolField"><option value="1">Sebutan perkataan</option><option value="2">Sebut dan bina ayat</option><option value="3">Soal jawab: Apa ini?</option><option value="4">Nombor 1–20</option><option value="5">Kuiz</option></select><label>Arahan ringkas (pilihan)</label><input id="taskNote" class="schoolField" placeholder="Contoh: Siapkan sebelum Jumaat"><button class="schoolBtn" id="assignTask">+ Berikan tugasan</button><div id="teacherTasks"></div></div><div class="schoolList" id="rphGenerator"><b>📘 مولّد خطة الدرس · Jana RPH</b><p class="small">Pilih tarikh, masa dan kelas. Sistem mengambil SK, SP, tema, aktiviti, objektif, arahan serta kriteria kejayaan daripada tugasan guru. Tandakan kehadiran, kemudian tekan JANA RPH untuk memuat turun fail Word (.docx) secara automatik.</p><label>Tarikh PdP (hari ini hingga 5 tahun akan datang)</label><input id="rphDate" type="date" class="schoolField"><div class="schoolNote" id="rphDay">Hari akan dipaparkan di sini.</div><label>Masa mula</label><input id="rphStart" type="time" class="schoolField" value="08:00"><label>Masa tamat</label><input id="rphEnd" type="time" class="schoolField" value="09:00"><label>Kelas</label><select id="rphClass" class="schoolField"></select><div class="schoolList"><b>الحضور · Kehadiran murid</b><div id="rphAttendance"><p class="small">Pilih kelas untuk memaparkan senarai murid.</p></div></div><label>Catatan / refleksi guru (boleh dilengkapkan selepas PdP)</label><textarea id="rphReflection" class="schoolField" rows="3" placeholder="Catatan berdasarkan apa yang benar-benar berlaku semasa PdP."></textarea><button class="schoolBtn" id="generateRph">⬇ Jana RPH (Word)</button><p class="schoolNote">Fail Microsoft Word (.docx) dijana terus apabila butang ditekan. Kandungan RPH diisi daripada pilihan dan data tugasan dalam game. Refleksi selepas PdP kekal untuk pengesahan guru berdasarkan bukti sebenar.</p></div><div class="schoolList"><b>Laporan prestasi kelas</b><label>Pilih kelas</label><select id="reportClass" class="schoolField"></select><button class="schoolBtn" id="refreshReport">Kemas kini laporan</button><div id="classReport"></div><button class="schoolBtn" id="exportClassReport">Eksport CSV</button></div><div class="schoolList"><b>Rekod & analisis individu murid · V1.9.7</b><label>Pilih murid</label><select id="individualStudent" class="schoolField"></select><div id="individualReport"></div><div class="schoolList"><b>Catatan pentaksiran guru · 4 kemahiran</b><p class="small">Guru pilih tahap pemerhatian berdasarkan bukti PdP. Ini bukan penetapan TP PBD automatik.</p><label>Mendengar (الاستماع)</label><select id="skillListen" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bertutur (التحدث)</label><select id="skillSpeak" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Membaca (القراءة)</label><select id="skillRead" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Menulis (الكتابة)</label><select id="skillWrite" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bukti / catatan guru</label><textarea id="skillEvidence" class="schoolField" rows="3" placeholder="Contoh: Boleh menyebut 8 daripada 10 perkataan dengan sebutan yang jelas."></textarea><button class="schoolBtn" id="saveSkillAssessment">Simpan pentaksiran guru</button><div id="skillAssessmentView"></div></div><button class="schoolBtn" id="exportIndividualReport">Eksport rekod murid (CSV)</button></div>`:'<p class="schoolNote">Pentadbir perlu daftarkan sekurang-kurangnya seorang guru dahulu.</p>'}<p class="schoolNote">Pilih akaun guru untuk simulasi. Tugasan disimpan pada peranti ini. Untuk operasi 45 peranti serentak, penyegerakan tugasan dan rekod murid antara peranti masih memerlukan sambungan backend khusus.</p>`;
+  const totalClasses=schoolData.classes.length,totalStudents=students.length,totalTasks=schoolData.tasks.length;
+  roleArea.innerHTML=`<div class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Semua urusan kelas, tugasan dan pemantauan murid dalam satu tempat.</p><div class="teacherStats"><div><strong>${totalClasses}</strong><span>Kelas</span></div><div><strong>${totalStudents}</strong><span>Murid berdaftar</span></div><div><strong>${totalTasks}</strong><span>Tugasan</span></div></div></div><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Sasaran operasi kelas: 45 murid/peranti. Had ujian kapasiti: 60. Laporan setempat menggunakan rekod pada peranti ini; laporan awan hanya berfungsi jika Edge Function ArabSK menyokong tindakan get_student_progress.</p><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Muat semula kemajuan murid</button><div id="cloudInterventionStatus" class="schoolNote">Belum dimuatkan.</div><div id="cloudInterventionResults"></div></div><div class="schoolList"><b>Direktori sekolah · Guru dan murid</b><div>${schoolData.users.filter(u=>u.role==='teacher').map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Guru · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada guru.</p>'}${schoolData.users.filter(u=>u.role==='student').map(u=>{const cls=schoolData.classes.filter(c=>c.studentCodes.includes(u.code));const attempts=(schoolData.events||[]).filter(e=>e.studentCode===u.code).length;const results=(schoolData.results||[]).filter(r=>r.studentCode===u.code).length;return `<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Murid · ${escSchool(u.code)} · Kelas: ${cls.map(c=>escSchool(c.name)).join(', ')||'Belum ditempatkan'}</small><br><small>Rekod aktiviti: ${attempts} · Hantaran tugasan: ${results}</small></span></div>`}).join('')||'<p class="small">Belum ada murid.</p>'}</div><p class="schoolNote">Paparan ini menunjukkan semua akaun dan ringkasan rekod yang tersedia pada storan peranti ini. Rekod terperinci murid boleh disemak melalui laporan kelas dan individu.</p></div><div class="schoolList"><b>🎯 Kawalan fokus aktiviti murid</b><p class="small">Setiap akaun guru mengawal murid dalam kelas miliknya sahaja. Semua aktiviti bermula dalam keadaan terkunci. Guru boleh membuka beberapa aktiviti serentak. Setiap butang dikawal secara berasingan: tekan untuk buka, tekan sekali lagi untuk kunci aktiviti itu sahaja.</p><div id="activityFocusControls" class="focusControls"></div><div id="activityFocusStatus" class="focusStatus"></div></div>${teachers.length?`<label>Pilih akaun guru (simulasi)</label><select id="activeTeacher" class="schoolField">${teachers.map(t=>`<option value="${escSchool(t.code)}">${escSchool(t.name)} · ${escSchool(t.code)}</option>`).join('')}</select><label>Nama kelas</label><input id="className" class="schoolField" placeholder="Contoh: Tahun 2 Bestari"><button class="schoolBtn" id="addClass">+ Cipta kelas</button><div class="schoolList"><b>Kelas dan ahli</b><div id="classList"></div></div><div class="schoolList"><b>Berikan tugasan</b><label>Mata pelajaran / Tahun</label><select id="taskCurriculum" class="schoolField"><option value="Bahasa Arab Tahun 2 · KSSR Semakan 2017">Bahasa Arab Tahun 2 · KSSR Semakan 2017</option></select><label>Tema</label><select id="taskTheme" class="schoolField"><option value="الأدوات الدراسية · Alat-alat sekolah">الأدوات الدراسية · Alat-alat sekolah</option><option value="التعارف · Perkenalan">التعارف · Perkenalan</option><option value="الأسرة · Keluarga">الأسرة · Keluarga</option><option value="أعضاء الجسم · Anggota badan">أعضاء الجسم · Anggota badan</option></select><label>Standard Pembelajaran (pilih satu sahaja — SK akan diisi automatik)</label><select id="taskSP" class="schoolField">${AR2_DSKP.flatMap(k=>k[2].map(sp=>`<option value="${sp[0]}">${sp[0]} · ${sp[1]}</option>`)).join('')}</select><div class="schoolNote" id="taskSKText">Pilih SP untuk memaparkan Standard Kandungan yang berkaitan.</div><div class="schoolNote" id="taskSPText">Objektif, aktiviti, arahan dan kriteria kejayaan akan dijana secara automatik.</div><input type="hidden" id="taskSK" value="1.3"><label>Tajuk tugasan</label><input id="taskTitle" class="schoolField" placeholder="Contoh: Sebut 5 perkataan alat sekolah"><label>Objektif pembelajaran (auto — boleh edit)</label><textarea id="taskObjective" class="schoolField" rows="2"></textarea><label>Arahan langkah demi langkah (auto — boleh edit)</label><textarea id="taskInstructions" class="schoolField" rows="5"></textarea><label>Kriteria kejayaan (auto — boleh edit)</label><textarea id="taskSuccess" class="schoolField" rows="3"></textarea><label>Pilih kelas</label><select id="taskClass" class="schoolField"></select><label>Aktiviti</label><select id="taskActivity" class="schoolField"><option value="1">Sebutan perkataan</option><option value="2">Sebut dan bina ayat</option><option value="3">Soal jawab: Apa ini?</option><option value="4">Nombor 1–20</option><option value="5">Kuiz</option></select><label>Arahan ringkas (pilihan)</label><input id="taskNote" class="schoolField" placeholder="Contoh: Siapkan sebelum Jumaat"><button class="schoolBtn" id="assignTask">+ Berikan tugasan</button><div id="teacherTasks"></div></div><div class="schoolList" id="rphGenerator"><b>📘 مولّد خطة الدرس · Jana RPH</b><p class="small">Pilih tarikh, masa dan kelas. Sistem mengambil SK, SP, tema, aktiviti, objektif, arahan serta kriteria kejayaan daripada tugasan guru. Tandakan kehadiran, kemudian tekan JANA RPH untuk memuat turun fail Word (.docx) secara automatik.</p><label>Tarikh PdP (hari ini hingga 5 tahun akan datang)</label><input id="rphDate" type="date" class="schoolField"><div class="schoolNote" id="rphDay">Hari akan dipaparkan di sini.</div><label>Masa mula</label><input id="rphStart" type="time" class="schoolField" value="08:00"><label>Masa tamat</label><input id="rphEnd" type="time" class="schoolField" value="09:00"><label>Kelas</label><select id="rphClass" class="schoolField"></select><div class="schoolList"><b>الحضور · Kehadiran murid</b><div id="rphAttendance"><p class="small">Pilih kelas untuk memaparkan senarai murid.</p></div></div><label>Catatan / refleksi guru (boleh dilengkapkan selepas PdP)</label><textarea id="rphReflection" class="schoolField" rows="3" placeholder="Catatan berdasarkan apa yang benar-benar berlaku semasa PdP."></textarea><button class="schoolBtn" id="generateRph">⬇ Jana RPH (Word)</button><p class="schoolNote">Fail Microsoft Word (.docx) dijana terus apabila butang ditekan. Kandungan RPH diisi daripada pilihan dan data tugasan dalam game. Refleksi selepas PdP kekal untuk pengesahan guru berdasarkan bukti sebenar.</p></div><div class="schoolList"><b>Laporan prestasi kelas</b><label>Pilih kelas</label><select id="reportClass" class="schoolField"></select><button class="schoolBtn" id="refreshReport">Kemas kini laporan</button><div id="classReport"></div><button class="schoolBtn" id="exportClassReport">Eksport CSV</button></div><div class="schoolList"><b>Rekod & analisis individu murid · V1.10.0</b><label>Pilih murid</label><select id="individualStudent" class="schoolField"></select><div id="individualReport"></div><div class="schoolList"><b>Catatan pentaksiran guru · 4 kemahiran</b><p class="small">Guru pilih tahap pemerhatian berdasarkan bukti PdP. Ini bukan penetapan TP PBD automatik.</p><label>Mendengar (الاستماع)</label><select id="skillListen" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bertutur (التحدث)</label><select id="skillSpeak" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Membaca (القراءة)</label><select id="skillRead" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Menulis (الكتابة)</label><select id="skillWrite" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bukti / catatan guru</label><textarea id="skillEvidence" class="schoolField" rows="3" placeholder="Contoh: Boleh menyebut 8 daripada 10 perkataan dengan sebutan yang jelas."></textarea><button class="schoolBtn" id="saveSkillAssessment">Simpan pentaksiran guru</button><div id="skillAssessmentView"></div></div><button class="schoolBtn" id="exportIndividualReport">Eksport rekod murid (CSV)</button></div>`:'<p class="schoolNote">Pentadbir perlu daftarkan sekurang-kurangnya seorang guru dahulu.</p>'}<p class="schoolNote">Pilih akaun guru untuk simulasi. Tugasan disimpan pada peranti ini. Untuk operasi 45 peranti serentak, penyegerakan tugasan dan rekod murid antara peranti masih memerlukan sambungan backend khusus.</p>`;
   if(teachers.length){const draw=()=>{const code=document.getElementById('activeTeacher').value,owned=schoolData.classes.filter(c=>c.teacherCode===code);document.getElementById('classList').innerHTML=owned.map(c=>`<div class="schoolItem"><div style="flex:1"><b>${escSchool(c.name)}</b><br><small>${c.studentCodes.length} murid · ${arabskClassCapacityLabel(c.studentCodes.length)}</small><div style="margin-top:7px">${students.map(st=>`<label style="display:block;font-size:13px;padding:3px"><input type="checkbox" data-class="${escSchool(c.name)}" data-student="${escSchool(st.code)}" ${c.studentCodes.includes(st.code)?'checked':''}> ${escSchool(st.name)}</label>`).join('')||'<small>Belum ada akaun murid.</small>'}</div></div><button class="schoolBtn" data-delclass="${escSchool(c.name)}" style="padding:5px 9px;background:#ffc3b8;align-self:flex-start">Padam</button></div>`).join('')||'<p class="small">Guru ini belum mempunyai kelas.</p>';
    document.querySelectorAll('[data-student]').forEach(ch=>ch.onchange=()=>{const cl=schoolData.classes.find(x=>x.name===ch.dataset.class&&x.teacherCode===code);if(!cl)return;if(ch.checked){if(!cl.studentCodes.includes(ch.dataset.student)){if(cl.studentCodes.length>=ARABSK_CLASS_TARGET_MAX){ch.checked=false;alert('Kelas ini sudah mencapai had sasaran 60 murid/peranti. Cipta kelas tambahan untuk murid seterusnya.');return}cl.studentCodes.push(ch.dataset.student);if(cl.studentCodes.length>ARABSK_CLASS_STANDARD)alert('Perhatian: kelas ini melebihi kapasiti operasi biasa 45 murid. Sistem masih membenarkan sehingga 60 untuk tujuan ujian kapasiti.')}}else cl.studentCodes=cl.studentCodes.filter(x=>x!==ch.dataset.student);saveSchool();draw()});
    document.querySelectorAll('[data-delclass]').forEach(b=>b.onclick=()=>{if(confirm('Padam kelas ini?')){schoolData.classes=schoolData.classes.filter(x=>!(x.name===b.dataset.delclass&&x.teacherCode===code));saveSchool();draw()}});
@@ -1014,7 +1315,7 @@ function renderRole(){
    }).join('');
    const wordStats=displayItems.map(([ar,ms])=>{let attempts=0,correct=0,studentsTried=0;students.forEach(st=>{const x=((schoolData.mastery||{})[st.code]||{})[ms],n=masteryAttempts(x);if(x&&n){attempts+=n;correct+=x.correct||0;studentsTried++}});return {ar,ms,attempts,correct,studentsTried,pct:attempts?Math.round(correct/attempts*100):null}}).sort((a,b)=>(a.pct??101)-(b.pct??101));
    const weakWords=wordStats.filter(x=>x.attempts).slice(0,5).map(x=>`<div class="schoolItem"><span><b>${x.ar} · ${escSchool(x.ms)}</b><br><small>${x.correct}/${x.attempts} betul · ${x.pct}% tepat · ${x.studentsTried} murid mencuba</small></span></div>`).join('');
-   // V1.9.7: cadangan pemulihan individu berdasarkan rekod sebenar; belum dicuba diasingkan daripada jawapan salah.
+   // V1.10.0: cadangan pemulihan individu berdasarkan rekod sebenar; belum dicuba diasingkan daripada jawapan salah.
    const followupRows=students.map(st=>{
     const sm=((schoolData.mastery||{})[st.code]||{});
     const items=displayItems.map(([ar,ms])=>({ar,ms,...masteryStatus(sm[ms]),attempts:masteryAttempts(sm[ms])}));
@@ -1094,11 +1395,155 @@ function renderRole(){
  }
  }else{
   const students=schoolData.users.filter(u=>u.role==='student');roleArea.innerHTML=`<h3>Ruang murid</h3>${students.length?`<label>Nama murid</label><select id="activeStudent" class="schoolField">${students.map(st=>`<option value="${escSchool(st.code)}">${escSchool(st.name)}</option>`).join('')}</select><div class="schoolList"><b>Kelas</b><div id="studentClasses"></div></div><div class="schoolList"><b>Tugasan saya</b><div id="studentTasks"></div></div><button class="schoolBtn" id="goPlay">Mula permainan</button>`:'<p>Belum ada akaun murid. Minta pentadbir mendaftarkan akaun demo.</p>'}<p class="schoolNote">Tugasan dan rekod ini disimpan pada peranti yang sama. Belum ada log masuk sebenar atau penyegerakan berpusat.</p>`;
-  if(students.length){const draw=()=>{const code=document.getElementById('activeStudent').value;window.activeStudentCode=code;refreshActivityFocusUI();const classes=schoolData.classes.filter(c=>c.studentCodes.includes(code));document.getElementById('studentClasses').innerHTML=classes.map(c=>`<div class="schoolItem"><span><b>${escSchool(c.name)}</b><br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')}</small></span></div>`).join('')||'<p class="small">Belum dimasukkan ke mana-mana kelas.</p>';const tasks=schoolData.tasks.filter(t=>classes.some(c=>c.name===t.className&&c.teacherCode===t.teacherCode));document.getElementById('studentTasks').innerHTML=tasks.map(t=>{const r=schoolData.results.find(x=>x.taskId===t.id&&x.studentCode===code);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)} · SP ${escSchool(t.sp||'—')}</small>${t.objective?`<br><small>Objektif: ${escSchool(t.objective)}</small>`:''}${t.instructions?`<br><small>Arahan: ${escSchool(t.instructions).replace(/\n/g,' · ')}</small>`:''}<br><small>Status: ${r?'Selesai'+(r.mark!==null?' · Markah '+r.mark+'/'+r.total:''):'Belum dihantar'}</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}</span><button class="schoolBtn" data-starttask="${escSchool(t.id)}" style="padding:6px 9px">${r?'Ulang':'Mula'}</button></div>`}).join('')||'<p class="small">Tiada tugasan diberikan.</p>';document.querySelectorAll('[data-starttask]').forEach(b=>b.onclick=()=>{const task=schoolData.tasks.find(t=>t.id===b.dataset.starttask);if(!task)return;schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true;window.activeTaskContext={taskId:task.id,studentCode:code};logLearningEvent({studentCode:code,taskId:task.id,eventType:'tugasan_dimulakan',section:task.activityLabel,detail:'Murid memulakan tugasan'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));openPanel(task.activity);if(task.activity===1){setTimeout(()=>renderSpeakingTask(task,code),250)}else if(task.activity!==5){setTimeout(()=>{const area=document.getElementById('panelContent');if(!area||document.getElementById('submitTaskResult'))return;const b=document.createElement('button');b.id='submitTaskResult';b.className='choice';b.textContent='✓ Hantar tugasan selesai';b.style.cssText='display:block;margin:14px auto;background:#b9f6ca;color:#123';b.onclick=()=>{saveTaskResult(task.id,code,null,null,task.activityLabel);window.activeTaskContext=null;b.disabled=true;b.textContent='✓ Tugasan telah dihantar';alert('Tugasan berjaya dihantar.');};area.appendChild(b);},250)}});};draw();document.getElementById('activeStudent').onchange=draw;document.getElementById('goPlay').onclick=()=>{schoolPanel.style.display='none';document.getElementById('menu').style.display='none';showReturnMainButton();controls.enabled=true};}
+  if(students.length){const draw=()=>{const code=document.getElementById('activeStudent').value;window.activeStudentCode=code;refreshActivityFocusUI();const classes=schoolData.classes.filter(c=>c.studentCodes.includes(code));document.getElementById('studentClasses').innerHTML=classes.map(c=>`<div class="schoolItem"><span><b>${escSchool(c.name)}</b><br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')}</small></span></div>`).join('')||'<p class="small">Belum dimasukkan ke mana-mana kelas.</p>';const tasks=schoolData.tasks.filter(t=>classes.some(c=>c.name===t.className&&c.teacherCode===t.teacherCode));document.getElementById('studentTasks').innerHTML=tasks.map(t=>{const r=schoolData.results.find(x=>x.taskId===t.id&&x.studentCode===code);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)} · SP ${escSchool(t.sp||'—')}</small>${t.objective?`<br><small>Objektif: ${escSchool(t.objective)}</small>`:''}${t.instructions?`<br><small>Arahan: ${escSchool(t.instructions).replace(/\n/g,' · ')}</small>`:''}<br><small>Status: ${r?'Selesai'+(r.mark!==null?' · Markah '+r.mark+'/'+r.total:''):'Belum dihantar'}</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}</span><button class="schoolBtn" data-starttask="${escSchool(t.id)}" style="padding:6px 9px">${r?'Ulang':'Mula'}</button></div>`}).join('')||'<p class="small">Tiada tugasan diberikan.</p>';document.querySelectorAll('[data-starttask]').forEach(b=>b.onclick=()=>{const task=schoolData.tasks.find(t=>t.id===b.dataset.starttask);if(!task)return;schoolPanel.style.display='none';document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');showReturnMainButton();controls.enabled=true;window.activeTaskContext={taskId:task.id,studentCode:code};logLearningEvent({studentCode:code,taskId:task.id,eventType:'tugasan_dimulakan',section:task.activityLabel,detail:'Murid memulakan tugasan'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));openPanel(task.activity);if(task.activity===1){setTimeout(()=>renderSpeakingTask(task,code),250)}else if(task.activity!==5){setTimeout(()=>{const area=document.getElementById('panelContent');if(!area||document.getElementById('submitTaskResult'))return;const b=document.createElement('button');b.id='submitTaskResult';b.className='choice';b.textContent='✓ Hantar tugasan selesai';b.style.cssText='display:block;margin:14px auto;background:#b9f6ca;color:#123';b.onclick=()=>{saveTaskResult(task.id,code,null,null,task.activityLabel);window.activeTaskContext=null;b.disabled=true;b.textContent='✓ Tugasan telah dihantar';alert('Tugasan berjaya dihantar.');};area.appendChild(b);},250)}});};draw();document.getElementById('activeStudent').onchange=draw;document.getElementById('goPlay').onclick=()=>{schoolPanel.style.display='none';document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');showReturnMainButton();controls.enabled=true};}
  }
 }
+ // Orbit dipasang selepas kandungan peranan siap dibina.
+ mountIDMIOrbitForTeacher();
 roleArea.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshCloudIntervention')loadCloudInterventionProgress();});
-document.getElementById('openSchool').onclick=()=>{schoolPanel.style.display='block';renderSchoolUsers();renderRole();renderArabSKStudentRegistration()};document.getElementById('closeSchool').onclick=()=>schoolPanel.style.display='none';document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;renderRole();renderArabSKStudentRegistration()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{}};saveSchool();renderRole()}};
+// V1.10.17: pasang orbit secara eksplisit dalam Ruang Guru selepas setiap render.
+function mountIDMIOrbitForTeacher(){
+ const stage=document.getElementById('idmiOrbitStage');
+ const parking=document.getElementById('idmiOrbitParking');
+ const host=document.getElementById('schoolRoleArea');
+ if(!stage||!host)return;
+ if(schoolRole==='teacher'){
+  if(stage.parentElement!==host) host.insertBefore(stage,host.firstChild);
+  stage.style.display='block';
+  stage.style.visibility='visible';
+  stage.setAttribute('aria-hidden','false');
+  requestAnimationFrame(()=>{renderIDMIOrbit();});
+ }else{
+  if(parking && stage.parentElement!==parking) parking.appendChild(stage);
+  stage.style.display='none';
+  stage.style.visibility='hidden';
+  stage.setAttribute('aria-hidden','true');
+ }
+}
+// IDMI V1.10.10: bulatan lebih besar untuk sehingga 60 murid; satu bintang kecil dengan warna dan cahaya mengikut pencapaian.
+function renderIDMIOrbit(){
+ const host=document.getElementById('idmiOrbitBubbles'); if(!host)return;
+ let data={users:[],results:[]}; try{data=JSON.parse(localStorage.getItem('ma_school_demo')||'{}')}catch{}
+ const students=(Array.isArray(data.users)?data.users:[]).filter(u=>u.role==='student').slice(0,60);
+ host.innerHTML='';
+ if(!students.length){host.innerHTML='<div class="idmiEmptyOrbit"><div class="idmiEmptyRing"><span>★</span></div><b>ORBIT PENCAPAIAN</b><small>Daftar murid untuk mengaktifkan orbit</small></div>';return}
+ const palette=['#36c9ff','#35d6c5','#ffc857','#ff6685','#8d83ff','#62b7ff','#b6e65c','#ed83e8'];
+ const w=host.clientWidth||320, h=host.clientHeight||260, n=students.length;
+ const size=n<=8?68:n<=18?60:n<=32?52:n<=45?46:40;
+ // Susun pada gelang konsentrik supaya 60 murid tidak bertindih secara rawak.
+ const rings=n<=10?[1]:n<=24?[8,16]:n<=42?[10,16,16]:[12,18,30];
+ let positions=[]; let remaining=n, ringIndex=0;
+ while(remaining>0){const count=Math.min(remaining,rings[Math.min(ringIndex,rings.length-1)]);const radiusFactor= rings.length===1?.28:(.18+ringIndex*.19);for(let j=0;j<count;j++){const angle=(Math.PI*2*j/count)+(ringIndex%2)*.13;positions.push({x:50+Math.cos(angle)*Math.min(43,radiusFactor*100),y:50+Math.sin(angle)*Math.min(39,radiusFactor*85)});}remaining-=count;ringIndex++;}
+ // Shuffle positions to avoid a fixed name order while keeping every bubble within the stage.
+ for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[positions[i],positions[j]]=[positions[j],positions[i]];}
+ students.forEach((st,i)=>{
+  const results=(Array.isArray(data.results)?data.results:[]).filter(r=>r.studentCode===st.code);
+  const marks=results.filter(r=>Number.isFinite(Number(r.mark))&&Number(r.total)>0);
+  const pct=marks.length?Math.max(0,Math.min(100,marks.reduce((a,r)=>a+(Number(r.mark)/Number(r.total))*100,0)/marks.length)):Math.min(35,results.length*8);
+  const glow=5+Math.round(pct*.32), pos=positions[i]||{x:50,y:50};
+  const orb=document.createElement('div');orb.className='idmiStudentOrb'+(pct<30?' dim':'');
+  orb.style.width=size+'px';orb.style.height=size+'px';orb.style.left=`calc(${pos.x}% - ${size/2}px)`;orb.style.top=`calc(${pos.y}% - ${size/2}px)`;
+  const starColor=pct>=80?'#42a5ff':pct>=60?'#35e58b':pct>=30?'#ffd43b':'#ff4d5e';
+  orb.style.setProperty('--orb',palette[i%palette.length]);orb.style.setProperty('--star',starColor);orb.style.setProperty('--glow',glow+'px');orb.style.setProperty('--duration',(7+Math.random()*8).toFixed(1)+'s');orb.style.setProperty('--delay',(-Math.random()*8).toFixed(1)+'s');orb.style.setProperty('--dx',(Math.random()*16-8).toFixed(0)+'px');orb.style.setProperty('--dy',(Math.random()*16-8).toFixed(0)+'px');
+  const name=document.createElement('span');name.className='orbName';name.textContent=st.name||'Murid';
+  const star=document.createElement('span');star.className='orbStar';star.textContent='★';
+  orb.append(name,star);host.appendChild(orb);
+ });
+}
+
+renderIDMIOrbit();
+window.addEventListener('storage',e=>{if(e.key==='ma_school_demo')renderIDMIOrbit()});
+
+// V1.10.23 — portal Guru berhalaman dengan satu navigasi premium di bawah sahaja.
+function setupIDMITeacherPages(){
+ if(schoolRole!=='teacher')return;
+ const host=document.getElementById('schoolRoleArea');
+ if(!host || host.dataset.paged==='1')return;
+ const original=[...host.children];
+ const pages=[
+  {title:'2 · RUANG GURU',nodes:[]},
+  {title:'3 · SMART OVERVIEW & ORBIT',nodes:[]},
+  {title:'4 · PEMANTAUAN MURID',nodes:[]},
+  {title:'5 · KELAS',nodes:[]},
+  {title:'6 · TUGASAN',nodes:[]},
+  {title:'7 · RPH',nodes:[]},
+  {title:'8 · LAPORAN & ANALISIS',nodes:[]}
+ ];
+ const take=(node,page)=>{if(node)pages[page].nodes.push(node)};
+ original.forEach(node=>{
+  const id=node.id||'', cls=node.classList||{contains:()=>false}, txt=(node.innerText||'').trim();
+  if(id==='idmiOrbitStage'||id==='idmiDashboard'){take(node,1);return}
+  if(id==='arabskStudentRegister'||cls.contains('teacherWelcome')||(node.tagName==='DIV'&&cls.contains('schoolNote')&&!id)){take(node,0);return}
+  if(id==='cloudInterventionDashboard'||txt.startsWith('Direktori sekolah')||txt.startsWith('🎯 Kawalan fokus')){take(node,2);return}
+  if(id==='rphGenerator'){take(node,5);return}
+  if(txt.startsWith('Laporan prestasi kelas')||txt.startsWith('Rekod & analisis individu')){take(node,6);return}
+  if(id==='classList'||txt.startsWith('Kelas dan ahli')||node.id==='activeTeacher'||(node.tagName==='LABEL'&&txt.includes('akaun guru'))||(node.id==='className')||(node.id==='addClass')){take(node,3);return}
+  if(txt.startsWith('Berikan tugasan')||node.id==='teacherTasks'){take(node,4);return}
+  // Kawalan/pilihan guru yang berada sebelum borang kelas dimasukkan ke halaman Kelas.
+  if(node.tagName==='SELECT' && node.id==='activeTeacher'){take(node,3);return}
+  take(node,3);
+ });
+ const reg=pages[0].nodes.find(n=>n.id==='arabskStudentRegister');
+ const dashboard=document.getElementById('idmiDashboard');
+ if(dashboard)take(dashboard,1);
+ const pager=document.createElement('div');pager.id='idmiTeacherPager';
+ const pageEls=[];
+ pages.forEach((pg,i)=>{
+  const section=document.createElement('section');section.className='idmiTeacherPage'+(i===0?' active':'');section.dataset.page=String(i);section.setAttribute('aria-label',pg.title);
+  const heading=document.createElement('h3');heading.textContent=pg.title;section.appendChild(heading);
+  pg.nodes.forEach(n=>{if(n&&n.parentNode)n.parentNode.removeChild(n);section.appendChild(n)});
+  pageEls.push(section);pagesWrap.appendChild(section);
+ });
+ host.replaceChildren();
+ const prev=document.createElement('button');prev.type='button';prev.dataset.action='prev';prev.textContent='← Kembali';
+ const title=document.createElement('div');title.className='pagerTitle';title.textContent=pages[0].title;
+ const next=document.createElement('button');next.type='button';next.dataset.action='next';next.textContent='Seterusnya →';
+ const home=document.createElement('button');home.type='button';home.dataset.action='home';home.textContent='⌂ Menu Utama';home.style.background='#173653';
+ const jumps=document.createElement('div');jumps.className='pageJumps';
+ pages.forEach((pg,i)=>{const b=document.createElement('button');b.type='button';b.dataset.jump=String(i);b.textContent=String(i+2);b.title=pg.title;jumps.appendChild(b)});
+ pager.append(prev,title,next,home,jumps);
+ host.append(...pageEls);
+ // Satu-satunya navigasi diletakkan selepas kandungan halaman, di bahagian bawah.
+ host.appendChild(pager);
+ let current=0;
+ const render=()=>{
+  pageEls.forEach((el,i)=>el.classList.toggle('active',i===current));
+  [pager].forEach(nav=>{
+   nav.querySelector('.pagerTitle').textContent=pages[current].title;
+   nav.querySelector('[data-action="prev"]').disabled=current===0;
+   nav.querySelector('[data-action="next"]').disabled=current===pages.length-1;
+   nav.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.jump)===current));
+  });
+  host.scrollIntoView({block:'start',behavior:'smooth'});
+  if(current===1){requestAnimationFrame(()=>{renderIDMIOrbit();});}
+ };
+ const bind=nav=>{
+  nav.querySelector('[data-action="prev"]').onclick=()=>{if(current>0){current--;render()}};
+  nav.querySelector('[data-action="next"]').onclick=()=>{if(current<pages.length-1){current++;render()}};
+  nav.querySelector('[data-action="home"]').onclick=()=>returnToMainMenu();
+  nav.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{current=Number(b.dataset.jump);render()});
+ };
+ bind(pager);
+ host.dataset.paged='1';
+ render();
+}
+
+document.querySelectorAll('[data-idmi-open]').forEach(b=>b.onclick=()=>{
+ const targetRole=b.dataset.idmiOpen;
+ const isRoleView=schoolPanel.classList.contains('idmiRoleView');
+ if(isRoleView && schoolRole===targetRole){showIDMILanding();return;}
+ schoolRole=targetRole;
+ schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');schoolPanel.style.display='block';
+ document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');
+ const role=document.getElementById('schoolRoleArea');if(role)role.style.display='block';
+ renderSchoolUsers();renderRole();renderArabSKStudentRegistration();mountIDMIOrbitForTeacher();setupIDMITeacherPages();
+ const section=b.dataset.idmiSection||'';
+ if(targetRole==='teacher' && section && section!=='teacher'){
+  const jumpMap={classes:3,tasks:4,student:0};const target=jumpMap[section];
+  if(Number.isInteger(target))requestAnimationFrame(()=>{const btn=document.querySelector(`#idmiTeacherPager [data-jump="${target}"]`);if(btn)btn.click();});
+ }
+ window.scrollTo({top:0,behavior:'instant'});
+});document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');document.getElementById('schoolRoleArea').style.display='block';renderRole();renderArabSKStudentRegistration();mountIDMIOrbitForTeacher();setupIDMITeacherPages()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{if(confirm('Padam semua rekod demo pada peranti ini?')){schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{}};saveSchool();renderRole()}};
 
 // ArabSK V1.8.38 — sandaran awan guru dan pendaftaran murid. Data asal/localStorage dikekalkan.
 const ARABSK_SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
@@ -1190,11 +1635,13 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
  if(!arabskSession?.access_token){arabskCloudMessage('Sila log masuk akaun guru dahulu.');return;}
  // Buka terus ruang guru selepas sesi awan disahkan; sandaran kekal boleh dipilih secara berasingan.
  schoolRole='teacher';
- schoolPanel.style.display='block';
+ schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');schoolPanel.style.display='block';
  renderSchoolUsers();
  renderRole();
  renderArabSKStudentRegistration();
  refreshActivityFocusUI();
+ mountIDMIOrbitForTeacher();
+ setupIDMITeacherPages();
  arabskCloudModal.style.display='none';
 };
 document.getElementById('arabskSignUp').onclick=async()=>{
@@ -1266,6 +1713,9 @@ document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=awa
 const arabskOriginalSetItem=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo')arabskQueueCloudSave();return result;};
 try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatus('log masuk: '+session.user.email);renderArabSKStudentRegistration();await refreshRemoteActivityAccess();}}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
+
+// Paparan pertama fail ialah halaman rasmi IDMI (bukan menu kelas 3D).
+showIDMILanding();
 
 </script>
 </body></html>
