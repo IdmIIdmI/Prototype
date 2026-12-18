@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ArabSK V1.10.22 — IDMI Menu Utama Kad Berwarna</title>
+<title>ArabSK V1.10.25 — IDMI Orbit 360 dan Menu Utama Tetap</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -348,6 +348,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @keyframes idmiPageIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){#idmiTeacherPager{padding:10px;gap:6px;margin-top:16px}#idmiTeacherPager button{padding:9px 10px;font-size:11px;min-height:40px}.idmiTeacherPage{min-height:35vh}}
 
+
+
+/* V1.10.25 — Menu Utama sentiasa mudah dicapai dalam portal Guru. */
+#idmiTeacherPager [data-action="home"]{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1200;min-height:46px;padding:11px 16px;border:1px solid #9ddde0;border-radius:999px;background:linear-gradient(135deg,#173653,#087f86)!important;color:#fff;box-shadow:0 8px 24px #071c2e55;font-weight:900}
+#idmiTeacherPager{padding-bottom:68px}
+@media(max-width:600px){#idmiTeacherPager [data-action="home"]{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:12px;padding:10px 14px;min-height:44px}}
 
 /* V1.10.17 — halaman rasmi IDMI menjadi menu utama; kandungan guru dibuka berasingan. */
 #schoolPanel.idmiLanding{display:block!important;position:fixed;inset:0;z-index:20;overflow:auto;padding:clamp(8px,2.5vw,18px);background:linear-gradient(145deg,#edf4f8 0%,#e6eef5 55%,#f7f3e9 100%)!important}
@@ -1461,33 +1467,45 @@ function renderIDMIOrbit(){
  host.innerHTML='';
  if(!students.length){host.innerHTML='<div class="idmiEmptyOrbit"><div class="idmiEmptyRing"><span>★</span></div><b>ORBIT PENCAPAIAN</b><small>Daftar murid untuk mengaktifkan orbit</small></div>';return}
  const palette=['#36c9ff','#35d6c5','#ffc857','#ff6685','#8d83ff','#62b7ff','#b6e65c','#ed83e8'];
- const w=host.clientWidth||320, h=host.clientHeight||260, n=students.length;
- const size=n<=8?68:n<=18?60:n<=32?52:n<=45?46:40;
- // Susun pada gelang konsentrik supaya 60 murid tidak bertindih secara rawak.
- const rings=n<=10?[1]:n<=24?[8,16]:n<=42?[10,16,16]:[12,18,30];
- let positions=[]; let remaining=n, ringIndex=0;
- while(remaining>0){const count=Math.min(remaining,rings[Math.min(ringIndex,rings.length-1)]);const radiusFactor= rings.length===1?.28:(.18+ringIndex*.19);for(let j=0;j<count;j++){const angle=(Math.PI*2*j/count)+(ringIndex%2)*.13;positions.push({x:50+Math.cos(angle)*Math.min(43,radiusFactor*100),y:50+Math.sin(angle)*Math.min(39,radiusFactor*85)});}remaining-=count;ringIndex++;}
- // Shuffle positions to avoid a fixed name order while keeping every bubble within the stage.
- for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[positions[i],positions[j]]=[positions[j],positions[i]];}
+ const n=students.length;
+ const size=n<=8?68:n<=18?58:n<=32?50:n<=45?44:38;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const bounds=()=>{const r=host.getBoundingClientRect();return {w:Math.max(120,r.width),h:Math.max(150,r.height)}};
+ const point=()=>{const {w,h}=bounds();const pad=size/2+3;return {x:rand(pad,Math.max(pad,w-pad)),y:rand(pad,Math.max(pad,h-pad))}};
  students.forEach((st,i)=>{
   const results=(Array.isArray(data.results)?data.results:[]).filter(r=>r.studentCode===st.code);
   const marks=results.filter(r=>Number.isFinite(Number(r.mark))&&Number(r.total)>0);
   const pct=marks.length?Math.max(0,Math.min(100,marks.reduce((a,r)=>a+(Number(r.mark)/Number(r.total))*100,0)/marks.length)):Math.min(35,results.length*8);
-  const glow=5+Math.round(pct*.32), pos=positions[i]||{x:50,y:50};
+  const glow=5+Math.round(pct*.32),pos=point();
   const orb=document.createElement('div');orb.className='idmiStudentOrb'+(pct<30?' dim':'');
-  orb.style.width=size+'px';orb.style.height=size+'px';orb.style.left=`calc(${pos.x}% - ${size/2}px)`;orb.style.top=`calc(${pos.y}% - ${size/2}px)`;
+  orb.style.width=size+'px';orb.style.height=size+'px';orb.style.left=(pos.x-size/2)+'px';orb.style.top=(pos.y-size/2)+'px';
+  orb.style.animation='none';orb.style.willChange='left,top,transform';
   const starColor=pct>=80?'#42a5ff':pct>=60?'#35e58b':pct>=30?'#ffd43b':'#ff4d5e';
-  orb.style.setProperty('--orb',palette[i%palette.length]);orb.style.setProperty('--star',starColor);orb.style.setProperty('--glow',glow+'px');orb.style.setProperty('--duration',(7+Math.random()*8).toFixed(1)+'s');orb.style.setProperty('--delay',(-Math.random()*8).toFixed(1)+'s');orb.style.setProperty('--dx',(Math.random()*16-8).toFixed(0)+'px');orb.style.setProperty('--dy',(Math.random()*16-8).toFixed(0)+'px');
+  orb.style.setProperty('--orb',palette[i%palette.length]);orb.style.setProperty('--star',starColor);orb.style.setProperty('--glow',glow+'px');
   const name=document.createElement('span');name.className='orbName';name.textContent=st.name||'Murid';
-  const star=document.createElement('span');star.className='orbStar';star.textContent='★';
-  orb.append(name,star);host.appendChild(orb);
+  const star=document.createElement('span');star.className='orbStar';star.textContent='★';orb.append(name,star);host.appendChild(orb);
+  // Setiap murid memilih titik baharu secara rawak di seluruh kawasan, bukan bergetar setempat.
+  const travel=()=>{
+   if(!orb.isConnected)return;
+   const fromX=parseFloat(orb.style.left)||0,fromY=parseFloat(orb.style.top)||0;
+   const to=point(),toX=to.x-size/2,toY=to.y-size/2;
+   const angle=Math.atan2(toY-fromY,toX-fromX)*180/Math.PI;
+   const duration=rand(7000,15000);
+   const animation=orb.animate([
+    {left:fromX+'px',top:fromY+'px',transform:'rotateY(0deg) rotateZ(0deg) scale(.96)'},
+    {left:(fromX+(toX-fromX)*.5)+'px',top:(fromY+(toY-fromY)*.5)+'px',transform:'rotateY('+rand(-24,24)+'deg) rotateZ('+angle+'deg) scale(1.04)'},
+    {left:toX+'px',top:toY+'px',transform:'rotateY('+rand(-24,24)+'deg) rotateZ('+(angle+rand(-30,30))+'deg) scale(1)'}
+   ],{duration,easing:'ease-in-out',fill:'forwards'});
+   animation.onfinish=()=>{if(!orb.isConnected)return;orb.style.left=toX+'px';orb.style.top=toY+'px';orb.style.transform='';travel()};
+  };
+  setTimeout(travel,Math.random()*3500);
  });
 }
 
 renderIDMIOrbit();
 window.addEventListener('storage',e=>{if(e.key==='ma_school_demo')renderIDMIOrbit()});
 
-// V1.10.23 — portal Guru berhalaman dengan satu navigasi premium di bawah sahaja.
+// V1.10.25 — portal Guru berhalaman dengan satu navigasi premium di bawah sahaja.
 function setupIDMITeacherPages(){
  if(schoolRole!=='teacher')return;
  const host=document.getElementById('schoolRoleArea');
