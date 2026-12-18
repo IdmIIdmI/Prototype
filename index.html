@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ArabSK V1.10.25 — IDMI Orbit 360 dan Menu Utama Tetap</title>
+<title>ArabSK V1.10.27 — IDMI Direct Landing Premium</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -24,7 +24,7 @@ canvas{display:block}
 .act:nth-child(3){background:linear-gradient(150deg,#f0e6ff,#cdb5ff 52%,#a98af0);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #6546a8,0 9px 15px #0005}
 .act:nth-child(4){background:linear-gradient(150deg,#e5fff0,#9bf0bd 52%,#63d99b);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #298d5a,0 9px 15px #0005}
 .act:nth-child(5){background:linear-gradient(150deg,#ffeaf3,#ffb9d3 52%,#f486b1);box-shadow:inset 0 2px 0 #ffffffd9,0 4px 0 #a94370,0 9px 15px #0005}
-#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,#183c55 0%,#10283e 58%,#091827 100%);padding:18px}
+#menu{position:fixed;inset:0;z-index:5;display:none!important;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,#183c55 0%,#10283e 58%,#091827 100%);padding:18px}
 .menuCard{width:min(560px,100%);text-align:center;border:1px solid #e3d49a88;border-radius:26px;padding:22px 18px;background:linear-gradient(150deg,#536f3bee,#263b24ee);box-shadow:0 18px 60px #0009}
 .logo{font-weight:1000;letter-spacing:1px;font-size:clamp(25px,7vw,44px);color:#ffe16a;text-shadow:0 3px 0 #9a5b15,0 0 22px #28dfff}
 .menuCard p{line-height:1.55;color:#d7f4ff}
@@ -350,7 +350,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 
 
-/* V1.10.25 — Menu Utama sentiasa mudah dicapai dalam portal Guru. */
+/* V1.10.26 — Menu Utama sentiasa mudah dicapai dalam portal Guru. */
 #idmiTeacherPager [data-action="home"]{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1200;min-height:46px;padding:11px 16px;border:1px solid #9ddde0;border-radius:999px;background:linear-gradient(135deg,#173653,#087f86)!important;color:#fff;box-shadow:0 8px 24px #071c2e55;font-weight:900}
 #idmiTeacherPager{padding-bottom:68px}
 @media(max-width:600px){#idmiTeacherPager [data-action="home"]{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:12px;padding:10px 14px;min-height:44px}}
@@ -407,14 +407,14 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
   <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
   <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><p class="small">Rekod pembelajaran disimpan pada peranti. Sandaran awan guru ialah salinan data, bukan penyegerakan langsung antara peranti murid.</p>
-  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.10.22 · IDMI</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · ArabSK V1.10.27 · IDMI</p>
  </div>
 </div>
 <div id="panel"><div class="panelCard">
  <div class="panelHead"><h2 id="panelTitle">Aktiviti</h2><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="exit" id="exit">KELUAR ✕</button></div></div>
  <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
 </div></div>
-<div id="schoolPanel"><div class="schoolCard"><div class="panelHead"><div class="schoolHeading"><div class="schoolEyebrow">ARABSK • EDUCATOR HUB</div><h2 class="idmiWordmark">I.D.M.I</h2><div class="idmiFullName">INTEGRATED DIGITAL MASTERY INTELLIGENCE</div></div></div><div id="idmiOrbitParking" style="display:none"><div id="idmiOrbitStage" aria-label="Pencapaian murid bergerak"><div class="idmiOrbitTitle">IDMI • STUDENT ACHIEVEMENT</div><div id="idmiOrbitBubbles"></div></div></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<div id="schoolPanel" class="idmiLanding" style="display:block"><div class="schoolCard"><div class="panelHead"><div class="schoolHeading"><div class="schoolEyebrow">ARABSK • EDUCATOR HUB</div><h2 class="idmiWordmark">I.D.M.I</h2><div class="idmiFullName">INTEGRATED DIGITAL MASTERY INTELLIGENCE</div></div></div><div id="idmiOrbitParking" style="display:none"><div id="idmiOrbitStage" aria-label="Pencapaian murid bergerak"><div class="idmiOrbitTitle">IDMI • STUDENT ACHIEVEMENT</div><div id="idmiOrbitBubbles"></div></div></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -1490,22 +1490,23 @@ function renderIDMIOrbit(){
    const fromX=parseFloat(orb.style.left)||0,fromY=parseFloat(orb.style.top)||0;
    const to=point(),toX=to.x-size/2,toY=to.y-size/2;
    const angle=Math.atan2(toY-fromY,toX-fromX)*180/Math.PI;
-   const duration=rand(7000,15000);
+   const midX=fromX+(toX-fromX)*.5+rand(-34,34),midY=fromY+(toY-fromY)*.5+rand(-28,28);
+   const duration=rand(2800,5200);
    const animation=orb.animate([
     {left:fromX+'px',top:fromY+'px',transform:'rotateY(0deg) rotateZ(0deg) scale(.96)'},
-    {left:(fromX+(toX-fromX)*.5)+'px',top:(fromY+(toY-fromY)*.5)+'px',transform:'rotateY('+rand(-24,24)+'deg) rotateZ('+angle+'deg) scale(1.04)'},
+    {left:midX+'px',top:midY+'px',transform:'rotateY('+rand(-38,38)+'deg) rotateZ('+(angle+rand(-45,45))+'deg) scale(1.12)'},
     {left:toX+'px',top:toY+'px',transform:'rotateY('+rand(-24,24)+'deg) rotateZ('+(angle+rand(-30,30))+'deg) scale(1)'}
    ],{duration,easing:'ease-in-out',fill:'forwards'});
    animation.onfinish=()=>{if(!orb.isConnected)return;orb.style.left=toX+'px';orb.style.top=toY+'px';orb.style.transform='';travel()};
   };
-  setTimeout(travel,Math.random()*3500);
+  setTimeout(travel,Math.random()*900);
  });
 }
 
 renderIDMIOrbit();
 window.addEventListener('storage',e=>{if(e.key==='ma_school_demo')renderIDMIOrbit()});
 
-// V1.10.25 — portal Guru berhalaman dengan satu navigasi premium di bawah sahaja.
+// V1.10.26 — portal Guru berhalaman dengan satu navigasi premium di bawah sahaja.
 function setupIDMITeacherPages(){
  if(schoolRole!=='teacher')return;
  const host=document.getElementById('schoolRoleArea');
