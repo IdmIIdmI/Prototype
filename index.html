@@ -3122,7 +3122,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
    if(!raw.includes('@'))throw new Error('Masukkan e-mel penuh untuk log masuk Master Admin.');
    const lib=window.supabase;
    if(!lib?.createClient)throw new Error('Pustaka log masuk belum dimuatkan. Muat semula portal.');
-   const client=lib.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+   const client=lib.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
    const {data,error}=await client.auth.signInWithPassword({email:raw.toLowerCase(),password});
    if(error)throw error;
    if(!data.session?.access_token)throw new Error('Token sesi tidak diterima.');
@@ -3156,6 +3156,9 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
    if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
    document.body.style.overflow='';
    say('Akaun pentadbir berjaya disahkan.');
+   const cloudStatus=document.getElementById('arabskCloudStatus');
+   if(cloudStatus)cloudStatus.textContent='Awan: log masuk sebagai '+(profile.role==='master_admin'?'Master Admin':'School Admin');
+   window.dispatchEvent(new CustomEvent('idmi-authenticated',{detail:{role:profile.role,userId:data.user.id}}));
    panel.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){say('Log masuk gagal: '+(e.message||String(e)));console.error('IDMI login:',e);}
   finally{busy=false;btn.disabled=false;}
