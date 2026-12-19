@@ -508,7 +508,32 @@ body.menu-open #menu{display:none!important}
 /* IDMI production: hide local demo account-management controls */
 .schoolTabs,#schoolUsers,#clearSchoolData{display:none!important}
 </style>
-</head>
+<style id="idmi-production-demo-cleanup">
+/* Production cleanup: remove all legacy local/demo account controls from the school admin view. */
+#schoolPanel #schoolUsers,
+#schoolPanel .schoolList:has(>#schoolUsers),
+#schoolPanel #clearSchoolData,
+#schoolPanel #idmiLegacyDemoAccounts,
+#schoolPanel .legacy-demo,
+#schoolPanel [data-demo-only="true"]{display:none!important}
+</style>
+<script id="idmi-production-demo-cleanup-js">
+(function(){
+ function clean(){
+  const root=document.getElementById('schoolPanel');if(!root)return;
+  const users=root.querySelector('#schoolUsers');if(users){const card=users.closest('.schoolList');if(card)card.remove();}
+  const reset=root.querySelector('#clearSchoolData');if(reset)reset.remove();
+  const area=root.querySelector('#schoolRoleArea');if(area){
+   const text=(area.innerText||'').toLowerCase();
+   if(text.includes('tambah akaun demo')||text.includes('pengurusan data demo')||text.includes('reset semua data demo')){
+    area.innerHTML='<h3>Pengurusan IDMI sebenar</h3><p class="schoolNote">Pengurusan akaun demo telah dinyahaktifkan. Gunakan log masuk akaun IDMI yang diluluskan.</p>';
+   }
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
+ const obs=new MutationObserver(clean);obs.observe(document.documentElement,{subtree:true,childList:true});
+})();
+</script></head>
 <body class="menu-open">
 <div id="scene"></div>
 <div id="hud">
