@@ -1993,10 +1993,7 @@ async function arabskVerifyAccountRole(){
  if(String(data?.access_status||'active')!=='active')throw new Error('Akses akaun belum aktif atau telah disekat.');
  if(role!=='master_admin'){
   if(!data.school_id && role!=='student')throw new Error('Akaun ini belum dipautkan kepada sekolah. Hubungi Master Admin.');
-  if(data.school_id){
-   const {data:school,error:schoolError}=await c.from('schools').select('status').eq('id',data.school_id).maybeSingle();
-   if(schoolError||!school||school.status!=='approved')throw new Error('Sekolah belum diluluskan atau telah digantung.');
-  }
+  // Status kelulusan sekolah disahkan oleh Edge Function menggunakan service-role; elakkan bacaan terus yang tertakluk RLS.
  }
  window.arabskVerifiedRole=role;window.idmiProfile=data;
  return role;
