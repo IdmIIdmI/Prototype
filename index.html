@@ -1935,7 +1935,7 @@ async function arabskFlushLearningAttempts(){
  finally{arabskLearningFlushBusy=false;}
 }
 window.addEventListener('online',()=>arabskFlushLearningAttempts());
-async function arabskCloudGetSession(){const c=arabskCloudClient();const {data,error}=await c.auth.getSession();if(error)throw error;arabskSession=data.session;arabskCloudSetStatus(arabskSession?('log masuk: '+arabskSession.user.email):'belum log masuk');return arabskSession;}
+async function arabskCloudGetSession(){const c=arabskCloudClient();const {data,error}=await c.auth.getSession();if(error)throw error;arabskSession=data.session;arabskCloudSetStatus(arabskSession?'akaun disambungkan':'belum log masuk');return arabskSession;}
 async function arabskCloudRead(){const c=arabskCloudClient();const {data,error}=await c.from('arabsk_cloud_backups').select('payload,updated_at').eq('owner_id',arabskSession.user.id).maybeSingle();if(error)throw error;return data;}
 async function arabskCloudWrite(){
  if(!arabskSession)return;
@@ -2014,7 +2014,7 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
   await arabskCloudGetSession();
   if(arabskSession){
    const verifiedRole=await arabskVerifyAccountRole();
-   arabskCloudSetStatus('log masuk: '+arabskSession.user.email);
+   arabskCloudSetStatus('akaun disambungkan');
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
    if(verifiedRole==='student')arabskEnterStudentSpace();
@@ -2047,7 +2047,7 @@ document.getElementById('arabskSignIn').onclick=async()=>{
   if(error)throw error;
   arabskSession=data.session||null;
   if(!arabskSession)throw new Error('Log masuk tidak memulangkan sesi. Cuba semula.');
-  arabskCloudSetStatus('log masuk: '+loginId);
+  arabskCloudSetStatus('akaun disambungkan');
   arabskCloudMessage('Log masuk berjaya. Mengesahkan peranan akaun…');
   const verifiedRole=await arabskVerifyAccountRole();
   if(verifiedRole==='student'){
@@ -2067,7 +2067,7 @@ document.getElementById('arabskSignIn').onclick=async()=>{
 };
 arabskCloudClient().auth.onAuthStateChange((_event,session)=>{
  arabskSession=session||null;
- if(session)arabskCloudSetStatus('log masuk: '+(session.user.user_metadata?.arabsk_login_id||'guru')); 
+ if(session)arabskCloudSetStatus('akaun disambungkan'); 
 });
 document.getElementById('arabskRestore').onclick=()=>{if(!arabskCloudPending?.payload)return;if(!confirm('Gantikan semua data ArabSK pada peranti ini dengan sandaran awan? Data peranti yang belum disimpan akan hilang.'))return;localStorage.setItem('ma_school_demo',JSON.stringify(arabskCloudPending.payload));location.reload();};
 document.getElementById('arabskUpload').onclick=async()=>{if(!confirm('Gantikan sandaran awan akaun ini dengan data pada peranti sekarang?'))return;try{await arabskCloudWrite();arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Data peranti dihantar ke awan.');}catch(e){arabskCloudMessage(e.message||String(e));}};
@@ -2454,7 +2454,7 @@ document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=awa
 // Pantau perubahan localStorage untuk kunci data sekolah sahaja; simpanan diselaraskan secara tertangguh.
 const arabskOriginalSetItem=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo'&&!window.__idmiDemoReset)arabskQueueCloudSave();return result;};
-try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatus('log masuk: '+session.user.email);renderArabSKStudentRegistration();await refreshRemoteActivityAccess();}}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
+try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatus('akaun disambungkan');renderArabSKStudentRegistration();await refreshRemoteActivityAccess();}}).catch(e=>console.warn('ArabSK auth status:',e));}catch(e){console.warn(e);}
 
 // IDMI V1.10.39 — sandaran manual setempat (tanpa internet, tanpa menyertakan token log masuk).
 (()=>{
