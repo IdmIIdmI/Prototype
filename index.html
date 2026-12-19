@@ -1756,6 +1756,8 @@ function setupIDMITeacherPages(){
   if(id==='idmiOrbitStage'||id==='idmiDashboard'){take(node,1);return}
   if(id==='arabskStudentRegister'||cls.contains('teacherWelcome')||(node.tagName==='DIV'&&cls.contains('schoolNote')&&!id)){take(node,0);return}
   if(id==='cloudInterventionDashboard'||txt.startsWith('Direktori sekolah')||txt.startsWith('🎯 Kawalan fokus')){take(node,2);return}
+  if(id==='rphIntegratedWorkspace'){take(node,5);return}
+  if(id==='rphTaskWorkspace'){take(node,4);return}
   if(id==='rphGenerator'){take(node,5);return}
   if(txt.startsWith('Laporan prestasi kelas')||txt.startsWith('Rekod & analisis individu')){take(node,6);return}
   if(id==='classList'||txt.startsWith('Kelas dan ahli')||node.id==='activeTeacher'||(node.tagName==='LABEL'&&txt.includes('akaun guru'))||(node.id==='className')||(node.id==='addClass')){take(node,3);return}
