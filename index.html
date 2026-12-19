@@ -2083,6 +2083,14 @@ document.getElementById('arabskSignIn').onclick=async()=>{
    if(verifiedRole==='teacher')await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}
    catch(e){arabskCloudMessage('Log masuk berjaya. Namun sandaran awan bermasalah: '+(e.message||String(e))+'.');}
+   if(['master_admin','school_admin'].includes(verifiedRole)){
+    arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
+    arabskCloudMessage('Log masuk berjaya. Membuka panel '+(verifiedRole==='master_admin'?'Master Admin':'School Admin')+'…');
+    arabskCloudModal.style.display='none';
+    document.body.style.overflow='';
+    const accessPanel=document.getElementById('idmiLiveAccessPanel');
+    if(accessPanel){accessPanel.style.display='block';setTimeout(()=>accessPanel.scrollIntoView({behavior:'smooth',block:'start'}),150);}
+   }
   }
  }catch(e){
   arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));
