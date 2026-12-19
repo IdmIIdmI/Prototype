@@ -1973,6 +1973,38 @@ async function idmiLoadStudentAssignments(code) {
  }
 }
 
+async function idmiLoadTeacherAssignments() {
+ try {
+  const result = await idmiTaskApi("list_idmi_assignments");
+  const rows = result.assignments || [];
+  const activeCode = document.getElementById("activeTeacher")?.value || "";
+  rows.forEach(a => {
+   let task = schoolData.tasks.find(t => String(t.cloudId || t.id) === String(a.id));
+   const cls = schoolData.classes.find(c => String(c.cloudId || "") === String(a.class_id));
+   if (!task) {
+    task = {id:String(a.id),cloudId:String(a.id),teacherCode:cls?.teacherCode || activeCode,
+     className:String(a.class_name || "Kelas"),title:String(a.title || "Tugasan"),
+     activity:Number(a.activity || 1),activityLabel:String(a.activity_label || "Aktiviti murid"),
+     curriculum:a.curriculum||"",theme:a.theme||"",sk:a.sk||"",sp:a.sp||"",
+     objective:a.objective||"",instructions:a.instructions||"",
+     successCriteria:a.success_criteria||"",note:a.note||"",createdAt:a.created_at};
+    schoolData.tasks.push(task);
+   }
+   schoolData.results = schoolData.results.filter(r => !(r.remoteSubmission && String(r.taskId) === String(a.id)));
+   (a.submissions || []).forEach(sub => schoolData.results.push({
+    taskId:String(a.id),studentCode:String(sub.student_name || "Murid"),
+    teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,
+    mark:sub.score==null?null:Number(sub.score),total:sub.score==null?null:100,
+    kind:"Hantaran murid",status:"Selesai",submittedAt:sub.attempted_at,remoteSubmission:true
+   }));
+  });
+  saveSchool();
+  renderRole();
+ } catch(e) {
+  arabskCloudSetStatus("Tugasan awan belum dapat dimuatkan: "+(e.message||String(e)));
+ }
+}
+
 const ARABSK_PENDING_ATTEMPTS_KEY='arabsk_pending_learning_attempts_v1';
 function arabskReadPendingLearningAttempts(){try{const a=JSON.parse(localStorage.getItem(ARABSK_PENDING_ATTEMPTS_KEY)||'[]');return Array.isArray(a)?a:[];}catch{return [];}}
 function arabskQueueLearningAttempt(event){
@@ -2099,6 +2131,7 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
  renderSchoolUsers();
  renderRole();
  renderArabSKStudentRegistration();
+ idmiLoadTeacherAssignments();
  refreshActivityFocusUI();
  mountIDMIOrbitForTeacher();
  setupIDMITeacherPages();
