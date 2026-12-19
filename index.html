@@ -504,7 +504,11 @@ body.menu-open #menu{display:none!important}
  #idmiPrintableStudentReport .signature{margin-top:25px}#idmiPrintableStudentReport .footnote{font-size:9pt;color:#555;margin-top:24px}
 }
 @media screen{#idmiPrintableStudentReport{display:none}}
-</style></head>
+</style><style id="idmi-hide-legacy-demo">
+/* IDMI production: hide local demo account-management controls */
+.schoolTabs,#schoolUsers,#clearSchoolData{display:none!important}
+</style>
+</head>
 <body class="menu-open">
 <div id="scene"></div>
 <div id="hud">
@@ -1471,19 +1475,7 @@ function renderRole(){
  renderIDMIDashboard();renderStudentMonitoring();
  document.querySelectorAll('[data-role]').forEach(b=>b.style.outline=b.dataset.role===schoolRole?'3px solid #fff':'none');
  if(schoolRole==='admin'){
-  roleArea.innerHTML=`<h3>Pentadbir sekolah</h3><div class="schoolList"><b>Direktori sekolah · Pentadbir / Guru / Murid</b><div>${schoolData.users.map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>${u.role==='admin'?'Pentadbir':u.role==='teacher'?'Guru':'Murid'} · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada akaun.</p>'}</div></div><label>Tambah akaun guru atau murid</label><input id="newName" class="schoolField" placeholder="Nama guru atau murid"><select id="newRole" class="schoolField"><option value="teacher">Guru</option><option value="student">Murid</option></select><input id="newCode" class="schoolField" placeholder="ID / kod ringkas"><button class="schoolBtn" id="addUser">+ Tambah akaun demo</button><div class="schoolList" style="border:1px solid #e7b7a8;background:#fff8f5"><b style="color:#9b4034">Pengurusan data demo</b><p class="schoolNote">Kosongkan semua akaun dan rekod demo pada peranti ini untuk mula pendaftaran semula.</p><button class="schoolBtn" id="resetIdmiDemo" type="button" style="width:100%;background:linear-gradient(135deg,#b94b43,#8f302c)!important;box-shadow:0 3px 0 #70251f!important">♻️ RESET SEMUA DATA DEMO</button></div><div class="schoolList"><b>Ringkasan kelas</b><div>${schoolData.classes.length?schoolData.classes.map(c=>`<div class="schoolItem"><span>${escSchool(c.name)}<br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')} · Murid: ${c.studentCodes.length}/60</small></span></div>`).join(''):'<p class="small">Belum ada kelas.</p>'}</div></div><p class="schoolNote">Pentadbir mendaftarkan akaun. Guru mengurus kelas dan memasukkan murid ke kelas.</p>`;
-  document.getElementById('addUser').onclick=()=>{const name=document.getElementById('newName').value.trim(),code=document.getElementById('newCode').value.trim(),role=document.getElementById('newRole').value;if(!name||!code){alert('Isi nama dan ID/kod.');return}if(schoolData.users.some(u=>u.code===code)){alert('ID/kod ini sudah digunakan.');return}schoolData.users.push({name,code,role});saveSchool();renderRole()};
-  const resetDemoBtn=document.getElementById('resetIdmiDemo');
-  if(resetDemoBtn)resetDemoBtn.onclick=()=>{
-   const ok=confirm('RESET DATA DEMO IDMI PADA PERANTI INI?\\n\\nSemua akaun demo Pentadbir/Guru/Murid, kelas, tugasan, keputusan, rekod aktiviti dan pemantauan akan dipadam.\\n\\nAkaun sebenar Supabase tidak dipadam. Sandaran awan sedia ada juga tidak disentuh.\\n\\nTeruskan?');
-   if(!ok)return;
-   if(typeof arabskCloudTimer!=='undefined'&&arabskCloudTimer){clearTimeout(arabskCloudTimer);arabskCloudTimer=null;}
-   window.__idmiDemoReset=true;
-   schoolData={school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocusByTeacher:{},activityFocus:null,mastery:{},assessments:{},interventionChecks:[]};
-   try{saveSchool();renderRole();renderSchoolUsers();alert('Data demo pada peranti ini telah dikosongkan. Anda boleh mula daftar akaun demo yang baharu.');}
-   finally{window.__idmiDemoReset=false;}
-  };
-
+  roleArea.innerHTML='<h3>Pengurusan IDMI sebenar</h3><p class="schoolNote">Panel demo telah dinyahaktifkan. Untuk pengurusan sebenar, log masuk melalui butang LOG MASUK / SYNC ARABSK menggunakan akaun Master Admin atau School Admin yang diluluskan.</p>';
  }else if(schoolRole==='teacher'){
   const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
   const totalClasses=schoolData.classes.length,totalStudents=students.length,totalTasks=schoolData.tasks.length;
