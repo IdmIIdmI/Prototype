@@ -3009,4 +3009,43 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  setTimeout(bindIDMILoginOpen,500);
 })();
 </script>
+<script id="idmi-login-relocate-fix">
+(function(){
+ function repair(){
+  var modal=document.getElementById('arabskCloudModal');
+  var btn=document.getElementById('arabskCloudOpen');
+  if(modal && modal.parentElement!==document.body) document.body.appendChild(modal);
+  if(modal){
+   modal.style.position='fixed';modal.style.inset='0';modal.style.zIndex='2147483000';
+   modal.style.overflow='auto';
+  }
+  if(btn && !btn.dataset.idmiRelocateBound){
+   btn.dataset.idmiRelocateBound='1';
+   var show=function(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    var m=document.getElementById('arabskCloudModal');
+    if(!m)return;
+    if(m.parentElement!==document.body)document.body.appendChild(m);
+    m.style.setProperty('display','block','important');
+    m.style.setProperty('visibility','visible','important');
+    m.style.setProperty('opacity','1','important');
+    m.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var f=document.getElementById('arabskEmail');if(f)f.focus({preventScroll:true});
+   };
+   btn.addEventListener('click',show,true);
+   btn.addEventListener('pointerup',show,true);
+   btn.addEventListener('touchend',show,{capture:true,passive:false});
+  }
+  var close=document.getElementById('arabskCloudClose');
+  if(close&&!close.dataset.idmiRelocateBound){
+   close.dataset.idmiRelocateBound='1';
+   close.addEventListener('click',function(e){e.preventDefault();var m=document.getElementById('arabskCloudModal');if(m)m.style.setProperty('display','none','important');document.body.style.overflow='';},true);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',repair);else repair();
+ window.addEventListener('load',repair);
+ setTimeout(repair,300);
+})();
+</script>
 </body></html>
