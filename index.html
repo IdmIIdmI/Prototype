@@ -3049,65 +3049,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
-<script id="idmi-login-independent-v11">
-(function(){
- const SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
- const SUPABASE_KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
- document.addEventListener('click',async function(ev){
-  const button=ev.target && ev.target.closest ? ev.target.closest('#arabskSignIn') : null;
-  if(!button)return;
-  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
-  const emailInput=document.getElementById('arabskEmail');
-  const passwordInput=document.getElementById('arabskPassword');
-  const message=document.getElementById('arabskCloudMsg');
-  const say=t=>{if(message){message.textContent=t;message.style.display='block';}};
-  const email=(emailInput?.value||'').trim().toLowerCase();
-  const password=passwordInput?.value||'';
-  if(!email||!password){say('Masukkan e-mel dan kata laluan dahulu.');return;}
-  if(!window.supabase || typeof window.supabase.createClient!=='function'){
-   say('Modul sambungan Supabase tidak tersedia. Muat semula portal dan cuba lagi.');return;
-  }
-  button.disabled=true;
-  say('Sedang mengesahkan akaun dengan Supabase…');
-  try{
-   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-   const result=await client.auth.signInWithPassword({email,password});
-   if(result.error)throw result.error;
-   if(!result.data || !result.data.session)throw new Error('Sesi log masuk tidak diterima daripada pelayan.');
-   say('Kata laluan diterima. Menyediakan sesi IDMI…');
-   sessionStorage.setItem('idmi_auto_open_after_login','1');
-   setTimeout(function(){location.reload();},900);
-  }catch(error){
-   say('Log masuk gagal: '+(error && error.message ? error.message : String(error)));
-   button.disabled=false;
-  }
- },true);
-})();
-</script>
 
-<script id="idmi-post-login-resume-v12">
-(function(){
- function resume(){
-  try{
-   if(sessionStorage.getItem('idmi_auto_open_after_login')!=='1')return;
-   sessionStorage.removeItem('idmi_auto_open_after_login');
-   var n=0;
-   var timer=setInterval(function(){
-    n++;
-    var open=document.getElementById('arabskCloudOpen');
-    if(open && typeof open.onclick==='function'){
-     clearInterval(timer);
-     open.click();
-    }else if(n>=30){
-     clearInterval(timer);
-     var m=document.getElementById('arabskCloudModal');
-     if(m){m.style.display='block';var msg=document.getElementById('arabskCloudMsg');if(msg)msg.textContent='Sesi log masuk telah diterima. Muat semula portal sekali lagi jika kawalan guru belum muncul.';}
-    }
-   },250);
-  }catch(e){}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resume);
- else resume();
-})();
-</script>
+
+
 </body></html>
