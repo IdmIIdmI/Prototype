@@ -2086,8 +2086,15 @@ document.getElementById('arabskSignIn').onclick=async()=>{
    arabskCloudModal.style.display='none';
    arabskCloudModal.setAttribute('aria-hidden','true');
    document.body.style.overflow='';
-   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
+   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole+' · menyemak sync awan…');
    setTimeout(()=>accessPanel.scrollIntoView({behavior:'smooth',block:'start'}),180);
+   // Sync sandaran akaun diteruskan di latar; kegagalan sync tidak menghalang panel Master Admin.
+   arabskCloudAfterLogin().then(()=>{
+    arabskCloudSetStatus('akaun disambungkan · '+verifiedRole+' · sync awan disemak');
+   }).catch(e=>{
+    arabskCloudSetStatus('akaun aktif · sync awan gagal: '+(e.message||String(e)));
+    console.error('IDMI admin cloud sync:',e);
+   });
    return;
   }
   if(verifiedRole==='student'){
