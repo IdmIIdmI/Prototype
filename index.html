@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ArabSK V1.10.36 — IDMI Instant Landing</title>
+<title>IDMI ArabSK V1.10.61 — Jurulatih Sebutan Adaptif</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -469,6 +469,27 @@ body.menu-open #menu{display:none!important}
  #idmiDrawerTab{left:-49px!important;top:19%!important;width:60px!important;min-height:112px!important}
 }
 
+
+/* V1.10.54 — Khidmat Guru ikut bentuk bujur tab hijau, warna ungu */
+#idmiTeacherServicesTab{
+  position:fixed;left:-49px;top:calc(19% + 126px);z-index:7000;
+  width:60px;min-height:112px;padding:12px 8px;
+  border:1px solid #e5d3f2;border-left:1px solid #e5d3f2;
+  border-radius:999px;
+  background:linear-gradient(155deg,#f0e2fb 0%,#d0b1e8 52%,#b58bd5 100%);
+  color:#55336f;font-size:10px;font-weight:1000;letter-spacing:1px;
+  box-shadow:3px 7px 20px #62427a38,inset 0 1px 0 #ffffffcc;
+  text-shadow:0 1px 0 #ffffffa8;
+  outline:1px solid #ffffff70;writing-mode:vertical-rl;
+  transform:rotate(180deg);cursor:pointer
+}
+#idmiTeacherServicesTab:active{filter:brightness(.97);box-shadow:2px 4px 12px #62427a45,inset 0 2px 4px #62427a22}
+.idmiDrawerPane[hidden]{display:none!important}
+.idmiDrawerPane{padding-bottom:12px}
+.idmiDrawerHint{margin:12px 3px;padding:12px;border:1px solid #ffffff25;border-radius:12px;background:#ffffff12;color:#d5eaf2;font-size:12px;line-height:1.55}
+@media(max-width:600px){#idmiTeacherServicesTab{left:-49px;top:calc(19% + 126px);width:60px;min-height:112px;padding:12px 8px;font-size:10px}}
+
+
 </style>
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 </head>
@@ -507,7 +528,7 @@ body.menu-open #menu{display:none!important}
  <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
 </div></div>
 <div id="schoolPanel" class="idmiLanding" style="display:block"><div class="schoolCard"><div class="panelHead"><div class="schoolHeading"><div class="schoolEyebrow">ARABSK • EDUCATOR HUB</div><h2 class="idmiWordmark">I.D.M.I</h2><div class="idmiFullName">INTEGRATED DIGITAL MASTERY INTELLIGENCE</div></div></div><div id="idmiOrbitParking" style="display:none"><div id="idmiOrbitStage" aria-label="Pencapaian murid bergerak"><div class="idmiOrbitTitle">IDMI • STUDENT ACHIEVEMENT</div><div id="idmiOrbitBubbles"></div></div></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div>
-<div id="idmiLocalBackup" class="schoolList" style="margin-top:12px"><b>💾 Sandaran data peranti</b><p class="schoolNote">Simpan salinan data murid, kelas, tugasan, keputusan dan bukti suara ke telefon. Gunakan fail sandaran ini jika bertukar peranti atau data terpadam.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="schoolBtn" id="idmiExportBackup" type="button">⬇️ MUAT TURUN SANDARAN</button><button class="schoolBtn" id="idmiImportBackup" type="button">⬆️ PULIHKAN SANDARAN</button><input id="idmiBackupFile" type="file" accept=".json,application/json" style="display:none"></div><div id="idmiBackupStatus" class="schoolNote" aria-live="polite">Sandaran manual tersedia walaupun tanpa internet.</div></div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><button id="idmiDrawerTab" type="button" aria-controls="idmiSideDrawer" aria-expanded="false">☰ MENU</button><div id="idmiDrawerShade"></div><aside id="idmiSideDrawer" aria-label="Menu pintas IDMI"><div class="idmiDrawerBrand"><b>I.D.M.I</b><small>INTEGRATED DIGITAL MASTERY INTELLIGENCE</small></div><button class="idmiDrawerLink home" data-home="1"><span class="ico">⌂</span> MENU UTAMA</button><div class="idmiDrawerSection">PAUTAN PERKHIDMATAN GURU</div><a class="idmiDrawerLink hrmis" href="https://hrmis2.eghrmis.gov.my/" target="_blank" rel="noopener"><span class="ico">👤</span> HRMIS 2.0</a><a class="idmiDrawerLink delima" href="https://d2.delima.edu.my/" target="_blank" rel="noopener"><span class="ico">📘</span> DELIMa</a><a class="idmiDrawerLink idme" href="https://idme.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🪪</span> idMe</a><a class="idmiDrawerLink gaji" href="https://epenyatagaji-laporan.anm.gov.my/" target="_blank" rel="noopener"><span class="ico">💳</span> ePenyata Gaji</a><a class="idmiDrawerLink splkpm" href="https://splkpm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏅</span> SPLKPM</a><a class="idmiDrawerLink operasi" href="https://eoperasi.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">⚙️</span> e-Operasi</a><a class="idmiDrawerLink apdm" href="https://apdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">👥</span> APDM</a><a class="idmiDrawerLink ssdm" href="https://ssdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🛡️</span> SSDM</a><a class="idmiDrawerLink pajsk" href="https://pajsk.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏃</span> PAJSK</a><a class="idmiDrawerLink epangkat" href="https://epangkat.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">📈</span> e-Pangkat</a><a class="idmiDrawerLink epsa" href="https://www.epsa.gov.my/" target="_blank" rel="noopener"><span class="ico">🎓</span> EPSA</a></aside><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Gunakan e-mel DELIMa sebagai ID dan kata laluan ArabSK yang berasingan. Ini akaun Supabase ArabSK, bukan kata laluan DELIMa.</p><label>E-mel guru</label><input id="arabskEmail" type="email" autocomplete="username" class="schoolField" placeholder="nama@moe-dl.edu.my"><label>Kata laluan ArabSK</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Minimum 8 aksara"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<div id="idmiLocalBackup" class="schoolList" style="margin-top:12px"><b>💾 Sandaran data peranti</b><p class="schoolNote">Simpan salinan data murid, kelas, tugasan, keputusan dan bukti suara ke telefon. Gunakan fail sandaran ini jika bertukar peranti atau data terpadam.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="schoolBtn" id="idmiExportBackup" type="button">⬇️ MUAT TURUN SANDARAN</button><button class="schoolBtn" id="idmiImportBackup" type="button">⬆️ PULIHKAN SANDARAN</button><input id="idmiBackupFile" type="file" accept=".json,application/json" style="display:none"></div><div id="idmiBackupStatus" class="schoolNote" aria-live="polite">Sandaran manual tersedia walaupun tanpa internet.</div></div><button class="schoolBtn" id="arabskCloudOpen" type="button">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div><div class="schoolList"><b>Rekod akaun demo</b><div id="schoolUsers"></div></div><button class="schoolBtn" id="clearSchoolData" style="background:#ffc3b8">Padam semua data demo</button></div></div><button id="idmiDrawerTab" type="button" aria-controls="idmiSideDrawer" aria-expanded="false">☰ MENU PdP</button><button id="idmiTeacherServicesTab" type="button" aria-controls="idmiSideDrawer">🧑‍🏫 KHIDMAT GURU</button><div id="idmiDrawerShade"></div><aside id="idmiSideDrawer" aria-label="Menu pintas IDMI"><div class="idmiDrawerBrand"><b>I.D.M.I</b><small>INTEGRATED DIGITAL MASTERY INTELLIGENCE</small></div><section class="idmiDrawerPane active" data-drawer-pane="pdp"><div class="idmiDrawerSection">PEMBELAJARAN & PENGAJARAN</div><button class="idmiDrawerLink home" data-home="1"><span class="ico">⌂</span> MENU UTAMA IDMI</button><div class="idmiDrawerHint">Akses ruang pembelajaran, aktiviti Bahasa Arab, pengurusan kelas, tugasan, RPH, pemantauan murid dan intervensi melalui menu utama IDMI.</div></section><section class="idmiDrawerPane" data-drawer-pane="khidmat" hidden><div class="idmiDrawerSection">PAUTAN PERKHIDMATAN GURU</div><a class="idmiDrawerLink hrmis" href="https://hrmis2.eghrmis.gov.my/" target="_blank" rel="noopener"><span class="ico">👤</span> HRMIS 2.0</a><a class="idmiDrawerLink delima" href="https://d2.delima.edu.my/" target="_blank" rel="noopener"><span class="ico">📘</span> DELIMa</a><a class="idmiDrawerLink idme" href="https://idme.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🪪</span> idMe</a><a class="idmiDrawerLink gaji" href="https://epenyatagaji-laporan.anm.gov.my/" target="_blank" rel="noopener"><span class="ico">💳</span> ePenyata Gaji</a><a class="idmiDrawerLink splkpm" href="https://splkpm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏅</span> SPLKPM</a><a class="idmiDrawerLink operasi" href="https://eoperasi.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">⚙️</span> e-Operasi</a><a class="idmiDrawerLink apdm" href="https://apdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">👥</span> APDM</a><a class="idmiDrawerLink ssdm" href="https://ssdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🛡️</span> SSDM</a><a class="idmiDrawerLink pajsk" href="https://pajsk.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏃</span> PAJSK</a><a class="idmiDrawerLink epangkat" href="https://epangkat.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">📈</span> e-Pangkat</a><a class="idmiDrawerLink epsa" href="https://www.epsa.gov.my/" target="_blank" rel="noopener"><span class="ico">🎓</span> EPSA</a></section></aside><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Log masuk menggunakan ID ArabSK dan kata laluan. Tidak perlu e-mel DELIMa.</p><label>ID pengguna</label><input id="arabskEmail" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" class="schoolField" placeholder="Contoh: GURU01"><label>Kata laluan</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Kata laluan akaun"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignUp">DAFTAR AKAUN</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -1423,7 +1444,16 @@ function renderRole(){
  }else if(schoolRole==='teacher'){
   const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
   const totalClasses=schoolData.classes.length,totalStudents=students.length,totalTasks=schoolData.tasks.length;
-  roleArea.innerHTML=`<div class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Semua urusan kelas, tugasan dan pemantauan murid dalam satu tempat.</p><div class="teacherStats"><div><strong>${totalClasses}</strong><span>Kelas</span></div><div><strong>${totalStudents}</strong><span>Murid berdaftar</span></div><div><strong>${totalTasks}</strong><span>Tugasan</span></div></div></div><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Analisis berdasarkan rekod pembelajaran yang tersedia pada peranti ini. Paparan ini menunjukkan penguasaan, kesalahan, percubaan dan keputusan semakan intervensi setiap murid.</p><div class="monitorFilters"><label for="monitorClassFilter">Tapis kelas</label><select id="monitorClassFilter" class="schoolField"><option value="all">Semua kelas</option></select><label for="monitorSearch">Cari nama / kod murid</label><input id="monitorSearch" class="schoolField" type="search" placeholder="Taip nama atau kod murid…"></div><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Kemas kini paparan</button><div id="cloudInterventionStatus" class="schoolNote">Ringkasan rekod setempat.</div><div id="cloudInterventionResults"></div></div><div class="schoolList"><b>Direktori sekolah · Guru dan murid</b><div>${schoolData.users.filter(u=>u.role==='teacher').map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Guru · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada guru.</p>'}${schoolData.users.filter(u=>u.role==='student').map(u=>{const cls=schoolData.classes.filter(c=>c.studentCodes.includes(u.code));const attempts=(schoolData.events||[]).filter(e=>e.studentCode===u.code).length;const results=(schoolData.results||[]).filter(r=>r.studentCode===u.code).length;return `<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Murid · ${escSchool(u.code)} · Kelas: ${cls.map(c=>escSchool(c.name)).join(', ')||'Belum ditempatkan'}</small><br><small>Rekod aktiviti: ${attempts} · Hantaran tugasan: ${results}</small></span></div>`}).join('')||'<p class="small">Belum ada murid.</p>'}</div><p class="schoolNote">Paparan ini menunjukkan semua akaun dan ringkasan rekod yang tersedia pada storan peranti ini. Rekod terperinci murid boleh disemak melalui laporan kelas dan individu.</p></div><div class="schoolList"><b>🎯 Kawalan fokus aktiviti murid</b><p class="small">Setiap akaun guru mengawal murid dalam kelas miliknya sahaja. Semua aktiviti bermula dalam keadaan terkunci. Guru boleh membuka beberapa aktiviti serentak. Setiap butang dikawal secara berasingan: tekan untuk buka, tekan sekali lagi untuk kunci aktiviti itu sahaja.</p><div id="activityFocusControls" class="focusControls"></div><div id="activityFocusStatus" class="focusStatus"></div></div>${teachers.length?`<label>Pilih akaun guru (simulasi)</label><select id="activeTeacher" class="schoolField">${teachers.map(t=>`<option value="${escSchool(t.code)}">${escSchool(t.name)} · ${escSchool(t.code)}</option>`).join('')}</select><label>Nama kelas</label><input id="className" class="schoolField" placeholder="Contoh: Tahun 2 Bestari"><button class="schoolBtn" id="addClass">+ Cipta kelas</button><div class="schoolList"><b>Kelas dan ahli</b><div id="classList"></div></div><div class="schoolList"><b>Berikan tugasan</b><label>Mata pelajaran / Tahun</label><select id="taskCurriculum" class="schoolField"><option value="Bahasa Arab Tahun 2 · KSSR Semakan 2017">Bahasa Arab Tahun 2 · KSSR Semakan 2017</option></select><label>Tema</label><select id="taskTheme" class="schoolField"><option value="الأدوات الدراسية · Alat-alat sekolah">الأدوات الدراسية · Alat-alat sekolah</option><option value="التعارف · Perkenalan">التعارف · Perkenalan</option><option value="الأسرة · Keluarga">الأسرة · Keluarga</option><option value="أعضاء الجسم · Anggota badan">أعضاء الجسم · Anggota badan</option></select><label>Standard Pembelajaran (pilih satu sahaja — SK akan diisi automatik)</label><select id="taskSP" class="schoolField">${AR2_DSKP.flatMap(k=>k[2].map(sp=>`<option value="${sp[0]}">${sp[0]} · ${sp[1]}</option>`)).join('')}</select><div class="schoolNote" id="taskSKText">Pilih SP untuk memaparkan Standard Kandungan yang berkaitan.</div><div class="schoolNote" id="taskSPText">Objektif, aktiviti, arahan dan kriteria kejayaan akan dijana secara automatik.</div><input type="hidden" id="taskSK" value="1.3"><label>Tajuk tugasan</label><input id="taskTitle" class="schoolField" placeholder="Contoh: Sebut 5 perkataan alat sekolah"><label>Objektif pembelajaran (auto — boleh edit)</label><textarea id="taskObjective" class="schoolField" rows="2"></textarea><label>Arahan langkah demi langkah (auto — boleh edit)</label><textarea id="taskInstructions" class="schoolField" rows="5"></textarea><label>Kriteria kejayaan (auto — boleh edit)</label><textarea id="taskSuccess" class="schoolField" rows="3"></textarea><label>Pilih kelas</label><select id="taskClass" class="schoolField"></select><label>Aktiviti</label><select id="taskActivity" class="schoolField"><option value="1">Sebutan perkataan</option><option value="2">Sebut dan bina ayat</option><option value="3">Soal jawab: Apa ini?</option><option value="4">Nombor 1–20</option><option value="5">Kuiz</option></select><label>Arahan ringkas (pilihan)</label><input id="taskNote" class="schoolField" placeholder="Contoh: Siapkan sebelum Jumaat"><button class="schoolBtn" id="assignTask">+ Berikan tugasan</button><div id="teacherTasks"></div></div><div class="schoolList" id="rphGenerator"><b>📘 مولّد خطة الدرس · Jana RPH</b><p class="small">Pilih tarikh, masa dan kelas. Sistem mengambil SK, SP, tema, aktiviti, objektif, arahan serta kriteria kejayaan daripada tugasan guru. Tandakan kehadiran, kemudian tekan JANA RPH untuk memuat turun fail Word (.docx) secara automatik.</p><label>Tarikh PdP (hari ini hingga 5 tahun akan datang)</label><input id="rphDate" type="date" class="schoolField"><div class="schoolNote" id="rphDay">Hari akan dipaparkan di sini.</div><label>Masa mula</label><input id="rphStart" type="time" class="schoolField" value="08:00"><label>Masa tamat</label><input id="rphEnd" type="time" class="schoolField" value="09:00"><label>Kelas</label><select id="rphClass" class="schoolField"></select><div class="schoolList"><b>الحضور · Kehadiran murid</b><div id="rphAttendance"><p class="small">Pilih kelas untuk memaparkan senarai murid.</p></div></div><label>Catatan / refleksi guru (boleh dilengkapkan selepas PdP)</label><textarea id="rphReflection" class="schoolField" rows="3" placeholder="Catatan berdasarkan apa yang benar-benar berlaku semasa PdP."></textarea><button class="schoolBtn" id="generateRph">⬇ Jana RPH (Word)</button><p class="schoolNote">Fail Microsoft Word (.docx) dijana terus apabila butang ditekan. Kandungan RPH diisi daripada pilihan dan data tugasan dalam game. Refleksi selepas PdP kekal untuk pengesahan guru berdasarkan bukti sebenar.</p></div><div class="schoolList"><b>Laporan prestasi kelas</b><label>Pilih kelas</label><select id="reportClass" class="schoolField"></select><button class="schoolBtn" id="refreshReport">Kemas kini laporan</button><div id="classReport"></div><button class="schoolBtn" id="exportClassReport">Eksport CSV</button></div><div class="schoolList"><b>Rekod & analisis individu murid · V1.10.0</b><label>Pilih murid</label><select id="individualStudent" class="schoolField"></select><div id="individualReport"></div><div class="schoolList"><b>Catatan pentaksiran guru · 4 kemahiran</b><p class="small">Guru pilih tahap pemerhatian berdasarkan bukti PdP. Ini bukan penetapan TP PBD automatik.</p><label>Mendengar (الاستماع)</label><select id="skillListen" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bertutur (التحدث)</label><select id="skillSpeak" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Membaca (القراءة)</label><select id="skillRead" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Menulis (الكتابة)</label><select id="skillWrite" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bukti / catatan guru</label><textarea id="skillEvidence" class="schoolField" rows="3" placeholder="Contoh: Boleh menyebut 8 daripada 10 perkataan dengan sebutan yang jelas."></textarea><button class="schoolBtn" id="saveSkillAssessment">Simpan pentaksiran guru</button><div id="skillAssessmentView"></div></div><button class="schoolBtn" id="exportIndividualReport">Eksport rekod murid (CSV)</button></div>`:'<p class="schoolNote">Pentadbir perlu daftarkan sekurang-kurangnya seorang guru dahulu.</p>'}<p class="schoolNote">Pilih akaun guru untuk simulasi. Tugasan disimpan pada peranti ini. Untuk operasi 45 peranti serentak, penyegerakan tugasan dan rekod murid antara peranti masih memerlukan sambungan backend khusus.</p>`;
+  roleArea.innerHTML=`<div class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Semua urusan kelas, tugasan dan pemantauan murid dalam satu tempat.</p><div class="teacherStats"><div><strong>${totalClasses}</strong><span>Kelas</span></div><div><strong>${totalStudents}</strong><span>Murid berdaftar</span></div><div><strong>${totalTasks}</strong><span>Tugasan</span></div></div></div><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Analisis berdasarkan rekod pembelajaran yang tersedia pada peranti ini. Paparan ini menunjukkan penguasaan, kesalahan, percubaan dan keputusan semakan intervensi setiap murid.</p><div class="monitorFilters"><label for="monitorClassFilter">Tapis kelas</label><select id="monitorClassFilter" class="schoolField"><option value="all">Semua kelas</option></select><label for="monitorSearch">Cari nama / kod murid</label><input id="monitorSearch" class="schoolField" type="search" placeholder="Taip nama atau kod murid…"></div><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Kemas kini paparan</button><div id="cloudInterventionStatus" class="schoolNote">Ringkasan rekod setempat.</div><div id="cloudInterventionResults"></div></div><div class="schoolList" id="arabskLiveDiagnostics" style="border:1px solid #b8d9ce;background:linear-gradient(145deg,#effaf6,#fff)">
+<b>🧠 Enjin Diagnostik ArabSK V1.10.69 · Sambungan Supabase langsung</b>
+<p class="small">Membaca rekod learning_attempts menggunakan sesi guru yang sedang log masuk. Data hanya boleh dibaca mengikut polisi RLS Supabase. Simpanan membezakan snapshot baharu daripada rekod yang sama supaya sejarah tidak berganda.</p>
+<button class="schoolBtn" type="button" id="runLiveDiagnostics">↻ Baca rekod awan & analisis</button>
+<div id="liveDiagnosticStatus" class="schoolNote">Menunggu arahan guru.</div>
+<button class="schoolBtn" type="button" id="loadAchievementDashboard" style="margin-top:8px;background:linear-gradient(135deg,#dff4ff,#a8d8ef);color:#173044">📈 Buka Dashboard Prestasi Murid</button>
+<div id="achievementDashboard" style="margin-top:12px"></div>
+<div id="liveDiagnosticResults"></div>
+<button class="schoolBtn" type="button" id="saveLiveDiagnoses" style="display:none">Simpan diagnosis yang disahkan</button>
+</div><div class="schoolList"><b>Direktori sekolah · Guru dan murid</b><div>${schoolData.users.filter(u=>u.role==='teacher').map(u=>`<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Guru · ${escSchool(u.code)}</small></span></div>`).join('')||'<p class="small">Belum ada guru.</p>'}${schoolData.users.filter(u=>u.role==='student').map(u=>{const cls=schoolData.classes.filter(c=>c.studentCodes.includes(u.code));const attempts=(schoolData.events||[]).filter(e=>e.studentCode===u.code).length;const results=(schoolData.results||[]).filter(r=>r.studentCode===u.code).length;return `<div class="schoolItem"><span><b>${escSchool(u.name)}</b><br><small>Murid · ${escSchool(u.code)} · Kelas: ${cls.map(c=>escSchool(c.name)).join(', ')||'Belum ditempatkan'}</small><br><small>Rekod aktiviti: ${attempts} · Hantaran tugasan: ${results}</small></span></div>`}).join('')||'<p class="small">Belum ada murid.</p>'}</div><p class="schoolNote">Paparan ini menunjukkan semua akaun dan ringkasan rekod yang tersedia pada storan peranti ini. Rekod terperinci murid boleh disemak melalui laporan kelas dan individu.</p></div><div class="schoolList"><b>🎯 Kawalan fokus aktiviti murid</b><p class="small">Setiap akaun guru mengawal murid dalam kelas miliknya sahaja. Semua aktiviti bermula dalam keadaan terkunci. Guru boleh membuka beberapa aktiviti serentak. Setiap butang dikawal secara berasingan: tekan untuk buka, tekan sekali lagi untuk kunci aktiviti itu sahaja.</p><div id="activityFocusControls" class="focusControls"></div><div id="activityFocusStatus" class="focusStatus"></div></div>${teachers.length?`<label>Pilih akaun guru (simulasi)</label><select id="activeTeacher" class="schoolField">${teachers.map(t=>`<option value="${escSchool(t.code)}">${escSchool(t.name)} · ${escSchool(t.code)}</option>`).join('')}</select><label>Nama kelas</label><input id="className" class="schoolField" placeholder="Contoh: Tahun 2 Bestari"><button class="schoolBtn" id="addClass">+ Cipta kelas</button><div class="schoolList"><b>Kelas dan ahli</b><div id="classList"></div></div><div class="schoolList"><b>Berikan tugasan</b><label>Mata pelajaran / Tahun</label><select id="taskCurriculum" class="schoolField"><option value="Bahasa Arab Tahun 2 · KSSR Semakan 2017">Bahasa Arab Tahun 2 · KSSR Semakan 2017</option></select><label>Tema</label><select id="taskTheme" class="schoolField"><option value="الأدوات الدراسية · Alat-alat sekolah">الأدوات الدراسية · Alat-alat sekolah</option><option value="التعارف · Perkenalan">التعارف · Perkenalan</option><option value="الأسرة · Keluarga">الأسرة · Keluarga</option><option value="أعضاء الجسم · Anggota badan">أعضاء الجسم · Anggota badan</option></select><label>Standard Pembelajaran (pilih satu sahaja — SK akan diisi automatik)</label><select id="taskSP" class="schoolField">${AR2_DSKP.flatMap(k=>k[2].map(sp=>`<option value="${sp[0]}">${sp[0]} · ${sp[1]}</option>`)).join('')}</select><div class="schoolNote" id="taskSKText">Pilih SP untuk memaparkan Standard Kandungan yang berkaitan.</div><div class="schoolNote" id="taskSPText">Objektif, aktiviti, arahan dan kriteria kejayaan akan dijana secara automatik.</div><input type="hidden" id="taskSK" value="1.3"><label>Tajuk tugasan</label><input id="taskTitle" class="schoolField" placeholder="Contoh: Sebut 5 perkataan alat sekolah"><label>Objektif pembelajaran (auto — boleh edit)</label><textarea id="taskObjective" class="schoolField" rows="2"></textarea><label>Arahan langkah demi langkah (auto — boleh edit)</label><textarea id="taskInstructions" class="schoolField" rows="5"></textarea><label>Kriteria kejayaan (auto — boleh edit)</label><textarea id="taskSuccess" class="schoolField" rows="3"></textarea><label>Pilih kelas</label><select id="taskClass" class="schoolField"></select><label>Aktiviti</label><select id="taskActivity" class="schoolField"><option value="1">Sebutan perkataan</option><option value="2">Sebut dan bina ayat</option><option value="3">Soal jawab: Apa ini?</option><option value="4">Nombor 1–20</option><option value="5">Kuiz</option></select><label>Arahan ringkas (pilihan)</label><input id="taskNote" class="schoolField" placeholder="Contoh: Siapkan sebelum Jumaat"><button class="schoolBtn" id="assignTask">+ Berikan tugasan</button><div id="teacherTasks"></div></div><div class="schoolList" id="rphGenerator"><b>📘 مولّد خطة الدرس · Jana RPH</b><p class="small">Pilih tarikh, masa dan kelas. Sistem mengambil SK, SP, tema, aktiviti, objektif, arahan serta kriteria kejayaan daripada tugasan guru. Tandakan kehadiran, kemudian tekan JANA RPH untuk memuat turun fail Word (.docx) secara automatik.</p><label>Tarikh PdP (hari ini hingga 5 tahun akan datang)</label><input id="rphDate" type="date" class="schoolField"><div class="schoolNote" id="rphDay">Hari akan dipaparkan di sini.</div><label>Masa mula</label><input id="rphStart" type="time" class="schoolField" value="08:00"><label>Masa tamat</label><input id="rphEnd" type="time" class="schoolField" value="09:00"><label>Kelas</label><select id="rphClass" class="schoolField"></select><div class="schoolList"><b>الحضور · Kehadiran murid</b><div id="rphAttendance"><p class="small">Pilih kelas untuk memaparkan senarai murid.</p></div></div><label>Catatan / refleksi guru (boleh dilengkapkan selepas PdP)</label><textarea id="rphReflection" class="schoolField" rows="3" placeholder="Catatan berdasarkan apa yang benar-benar berlaku semasa PdP."></textarea><button class="schoolBtn" id="generateRph">⬇ Jana RPH (Word)</button><p class="schoolNote">Fail Microsoft Word (.docx) dijana terus apabila butang ditekan. Kandungan RPH diisi daripada pilihan dan data tugasan dalam game. Refleksi selepas PdP kekal untuk pengesahan guru berdasarkan bukti sebenar.</p></div><div class="schoolList"><b>Laporan prestasi kelas</b><label>Pilih kelas</label><select id="reportClass" class="schoolField"></select><button class="schoolBtn" id="refreshReport">Kemas kini laporan</button><div id="classReport"></div><button class="schoolBtn" id="exportClassReport">Eksport CSV</button></div><div class="schoolList"><b>Rekod & analisis individu murid · V1.10.0</b><label>Pilih murid</label><select id="individualStudent" class="schoolField"></select><div id="individualReport"></div><div class="schoolList"><b>Catatan pentaksiran guru · 4 kemahiran</b><p class="small">Guru pilih tahap pemerhatian berdasarkan bukti PdP. Ini bukan penetapan TP PBD automatik.</p><label>Mendengar (الاستماع)</label><select id="skillListen" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bertutur (التحدث)</label><select id="skillSpeak" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Membaca (القراءة)</label><select id="skillRead" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Menulis (الكتابة)</label><select id="skillWrite" class="schoolField"><option value="">Belum dinilai</option><option value="1">1 · Perlu bimbingan penuh</option><option value="2">2 · Dengan banyak bimbingan</option><option value="3">3 · Dengan sedikit bimbingan</option><option value="4">4 · Secara kendiri</option></select><label>Bukti / catatan guru</label><textarea id="skillEvidence" class="schoolField" rows="3" placeholder="Contoh: Boleh menyebut 8 daripada 10 perkataan dengan sebutan yang jelas."></textarea><button class="schoolBtn" id="saveSkillAssessment">Simpan pentaksiran guru</button><div id="skillAssessmentView"></div></div><button class="schoolBtn" id="exportIndividualReport">Eksport rekod murid (CSV)</button></div>`:'<p class="schoolNote">Pentadbir perlu daftarkan sekurang-kurangnya seorang guru dahulu.</p>'}<p class="schoolNote">Pilih akaun guru untuk simulasi. Tugasan disimpan pada peranti ini. Untuk operasi 45 peranti serentak, penyegerakan tugasan dan rekod murid antara peranti masih memerlukan sambungan backend khusus.</p>`;
   if(teachers.length){const draw=()=>{const code=document.getElementById('activeTeacher').value,owned=schoolData.classes.filter(c=>c.teacherCode===code);document.getElementById('classList').innerHTML=owned.map(c=>`<div class="schoolItem"><div style="flex:1"><b>${escSchool(c.name)}</b><br><small>${c.studentCodes.length} murid · ${arabskClassCapacityLabel(c.studentCodes.length)}</small><div style="margin-top:7px">${students.map(st=>`<label style="display:block;font-size:13px;padding:3px"><input type="checkbox" data-class="${escSchool(c.name)}" data-student="${escSchool(st.code)}" ${c.studentCodes.includes(st.code)?'checked':''}> ${escSchool(st.name)}</label>`).join('')||'<small>Belum ada akaun murid.</small>'}</div></div><button class="schoolBtn" data-delclass="${escSchool(c.name)}" style="padding:5px 9px;background:#ffc3b8;align-self:flex-start">Padam</button></div>`).join('')||'<p class="small">Guru ini belum mempunyai kelas.</p>';
    document.querySelectorAll('[data-student]').forEach(ch=>ch.onchange=()=>{const cl=schoolData.classes.find(x=>x.name===ch.dataset.class&&x.teacherCode===code);if(!cl)return;if(ch.checked){if(!cl.studentCodes.includes(ch.dataset.student)){if(cl.studentCodes.length>=ARABSK_CLASS_TARGET_MAX){ch.checked=false;alert('Kelas ini sudah mencapai had sasaran 60 murid/peranti. Cipta kelas tambahan untuk murid seterusnya.');return}cl.studentCodes.push(ch.dataset.student);if(cl.studentCodes.length>ARABSK_CLASS_STANDARD)alert('Perhatian: kelas ini melebihi kapasiti operasi biasa 45 murid. Sistem masih membenarkan sehingga 60 untuk tujuan ujian kapasiti.')}}else cl.studentCodes=cl.studentCodes.filter(x=>x!==ch.dataset.student);saveSchool();draw()});
    document.querySelectorAll('[data-delclass]').forEach(b=>b.onclick=()=>{if(confirm('Padam kelas ini?')){schoolData.classes=schoolData.classes.filter(x=>!(x.name===b.dataset.delclass&&x.teacherCode===code));saveSchool();draw()}});
@@ -1546,6 +1576,7 @@ function renderRole(){
  // Orbit dipasang selepas kandungan peranan siap dibina.
  mountIDMIOrbitForTeacher();
 roleArea.addEventListener('click',e=>{if(e.target&&e.target.id==='refreshCloudIntervention')loadCloudInterventionProgress();});
+roleArea.addEventListener('click',e=>{if(e.target&&e.target.id==='runLiveDiagnostics')runArabSKLiveDiagnostics();if(e.target&&e.target.id==='saveLiveDiagnoses')saveArabSKLiveDiagnoses();});
 // V1.10.17: pasang orbit secara eksplisit dalam Ruang Guru selepas setiap render.
 function mountIDMIOrbitForTeacher(){
  const stage=document.getElementById('idmiOrbitStage');
@@ -1745,6 +1776,7 @@ function renderArabSKStudentRegistration(){
  };
 }
 function arabskCloudMessage(t){if(arabskCloudMsg)arabskCloudMsg.textContent=t;}
+function arabskLoginIdToEmail(id){const v=String(id||'').trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(v))throw new Error('ID mesti 3–32 aksara: huruf, nombor, titik, garis atau garis bawah.');return v+'@arabsk.edu.my';}
 function arabskCloudSetStatus(t){if(arabskCloudStatus)arabskCloudStatus.textContent='Awan ArabSK: '+t;}
 function arabskCloudClient(){
  if(!window.supabase?.createClient)throw new Error('Pustaka sambungan awan gagal dimuatkan. Semak internet dan buka semula fail.');
@@ -1797,7 +1829,7 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}
    catch(e){arabskCloudMessage('Log masuk berjaya, tetapi sandaran awan gagal dibaca: '+(e.message||String(e))+'. Kawalan aktiviti telah disemak.');}
-  }else{arabskCloudMessage('Belum log masuk. Masukkan e-mel dan kata laluan guru.');}
+  }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
  }catch(e){arabskCloudMessage('Gagal menyemak sesi: '+(e.message||String(e)));}
 };
 document.getElementById('arabskCloudClose').onclick=()=>arabskCloudModal.style.display='none';
@@ -1817,31 +1849,31 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
 document.getElementById('arabskSignUp').onclick=async()=>{
  const b=document.getElementById('arabskSignUp');b.disabled=true;
  try{
-  const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;
-  if(!email||password.length<8)throw new Error('Masukkan e-mel sah dan kata laluan sekurang-kurangnya 8 aksara.');
-  arabskCloudMessage('Sedang mendaftarkan akaun…');
-  const {data,error}=await arabskCloudClient().auth.signUp({email,password});if(error)throw error;
+  const loginId=document.getElementById('arabskEmail').value.trim(),email=arabskLoginIdToEmail(loginId),password=document.getElementById('arabskPassword').value;
+  if(password.length<8)throw new Error('Kata laluan mesti sekurang-kurangnya 8 aksara.');
+  arabskCloudMessage('Sedang mendaftarkan ID ArabSK…');
+  const {data,error}=await arabskCloudClient().auth.signUp({email,password,options:{data:{arabsk_login_id:loginId,account_type:'teacher'}}});if(error)throw error;
   arabskSession=data.session||null;
   if(arabskSession){
    arabskCloudSetStatus('log masuk: '+arabskSession.user.email);
    arabskCloudMessage('Akaun didaftarkan. Menyemak kawalan aktiviti…');
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun berjaya, tetapi sandaran awan gagal: '+(e.message||String(e)));}
-  }else{arabskCloudMessage('Akaun didaftarkan. Semak e-mel untuk pengesahan, kemudian log masuk.');}
+  }else{arabskCloudMessage('Permintaan akaun diterima tetapi sesi belum diwujudkan. Tetapan pengesahan e-mel Supabase perlu dimatikan oleh pentadbir projek untuk log masuk tanpa e-mel.');}
  }catch(e){arabskCloudMessage('Gagal daftar: '+(e.message||String(e)));}
  finally{b.disabled=false;}
 };
 document.getElementById('arabskSignIn').onclick=async()=>{
  const b=document.getElementById('arabskSignIn');b.disabled=true;
  try{
-  const email=document.getElementById('arabskEmail').value.trim(),password=document.getElementById('arabskPassword').value;
-  if(!email||!password)throw new Error('Isi e-mel dan kata laluan.');
-  arabskCloudMessage('Sedang log masuk ke Supabase…');
+  const loginId=document.getElementById('arabskEmail').value.trim(),email=arabskLoginIdToEmail(loginId),password=document.getElementById('arabskPassword').value;
+  if(!password)throw new Error('Masukkan kata laluan.');
+  arabskCloudMessage('Sedang log masuk ke ArabSK…');
   const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});
   if(error)throw error;
   arabskSession=data.session||null;
   if(!arabskSession)throw new Error('Log masuk tidak memulangkan sesi. Cuba semula.');
-  arabskCloudSetStatus('log masuk: '+email);
+  arabskCloudSetStatus('log masuk: '+loginId);
   arabskCloudMessage('Log masuk berjaya. Menyemak kebenaran kawalan aktiviti…');
   renderArabSKStudentRegistration();
   await refreshRemoteActivityAccess();
@@ -1857,7 +1889,7 @@ document.getElementById('arabskSignIn').onclick=async()=>{
 };
 arabskCloudClient().auth.onAuthStateChange((_event,session)=>{
  arabskSession=session||null;
- if(session)arabskCloudSetStatus('log masuk: '+(session.user.email||'guru'));
+ if(session)arabskCloudSetStatus('log masuk: '+(session.user.user_metadata?.arabsk_login_id||'guru')); 
 });
 document.getElementById('arabskRestore').onclick=()=>{if(!arabskCloudPending?.payload)return;if(!confirm('Gantikan semua data ArabSK pada peranti ini dengan sandaran awan? Data peranti yang belum disimpan akan hilang.'))return;localStorage.setItem('ma_school_demo',JSON.stringify(arabskCloudPending.payload));location.reload();};
 document.getElementById('arabskUpload').onclick=async()=>{if(!confirm('Gantikan sandaran awan akaun ini dengan data pada peranti sekarang?'))return;try{await arabskCloudWrite();arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Data peranti dihantar ke awan.');}catch(e){arabskCloudMessage(e.message||String(e));}};
@@ -1878,6 +1910,199 @@ async function loadCloudInterventionProgress(){
  }catch(e){status.textContent='Tidak dapat memuatkan laporan: '+(e.message||String(e));box.innerHTML='<p class="small">Pastikan Edge Function arabsk-sync versi V1.9.6 telah diterbitkan dan akaun guru sudah log masuk.</p>';}
  finally{if(btn){btn.disabled=false;btn.textContent='↻ Muat semula kemajuan murid';}}
 }
+
+// IDMI V1.10.66 — diagnostik Supabase dengan pemetaan metadata sahaja + bacaan berhalaman.
+let arabskLiveDiagnosticRows=[];
+const ARABSK_SKILL_MAP=[
+ {keys:['hijaiyah','huruf','letter','alphabet'],skill:'reading',subskill:'Pengenalan huruf Hijaiyah'},
+ {keys:['baris','harakat','fathah','kasrah','dammah'],skill:'reading',subskill:'Pengenalan baris'},
+ {keys:['bunyi','sebut','audio','listening','sound'],skill:'listening',subskill:'Bunyi dan pengecaman sebutan'},
+ {keys:['tanwin'],skill:'reading',subskill:'Tanwin'},
+ {keys:['sukun','tasydid','syaddah'],skill:'reading',subskill:'Sukun dan tasydid'},
+ {keys:['cantum','sambung','perkataan','word'],skill:'reading',subskill:'Cantuman huruf dan perkataan'},
+ {keys:['frasa','ayat','sentence'],skill:'reading',subskill:'Bacaan frasa dan ayat'},
+ {keys:['speaking','bertutur','dialog'],skill:'speaking',subskill:'Pertuturan Bahasa Arab'},
+ {keys:['writing','menulis','kitabah'],skill:'writing',subskill:'Penulisan Bahasa Arab'}
+];
+function arabskJsonText(v){
+ try{return (typeof v==='string'?v:JSON.stringify(v||{})).toLowerCase()}catch(_){return String(v||'').toLowerCase()}
+}
+function arabskClassifyAttempt(a,activityMeta){
+ const key=String(a.activity_key||'').toLowerCase();
+ // Pemetaan hanya daripada metadata aktiviti/soalan, bukan teks jawapan murid.
+ const q=a.question_data&&typeof a.question_data==='object'&&!Array.isArray(a.question_data)?a.question_data:{};
+ const act=activityMeta||{};
+ const meta=[a.activity_key,act.activity_name,act.description,q.activity_key,q.skill,q.skill_name,q.subskill,q.topic,q.section,q.stage,q.activity_name,q.title].filter(x=>typeof x==='string').join(' ').toLowerCase();
+ const hit=ARABSK_SKILL_MAP.find(m=>m.keys.some(k=>meta.includes(k)));
+ if(!hit)return null;
+ let subskill=hit.subskill;
+ // Use explicit subskill/topic/skill labels if the activity JSON contains them.
+ const candidate=q.subskill||q.topic||q.skill_name||q.section||q.stage;
+ if(typeof candidate==='string'&&candidate.trim().length>1)subskill=candidate.trim().slice(0,120);
+ return {...hit,subskill};
+}
+async function runArabSKLiveDiagnostics(){
+ const status=document.getElementById('liveDiagnosticStatus'),box=document.getElementById('liveDiagnosticResults'),save=document.getElementById('saveLiveDiagnoses'),btn=document.getElementById('runLiveDiagnostics');
+ if(!status||!box)return;
+ save.style.display='none';arabskLiveDiagnosticRows=[];
+ try{
+  if(!navigator.onLine)throw new Error('Tiada internet. Sambungan rekod Supabase memerlukan talian.');
+  const client=arabskCloudClient();
+  let session=arabskSession;
+  if(!session?.access_token){const got=await client.auth.getSession();if(got.error)throw got.error;session=got.data.session;arabskSession=session||null;}
+  if(!session?.access_token)throw new Error('Sesi guru belum aktif. Log masuk dahulu.');
+  btn.disabled=true;btn.textContent='Sedang membaca rekod…';status.textContent='Mengesahkan kelas guru dan membaca rekod percubaan melalui RLS…';
+  const {data:classes,error:ce}=await client.from('classes').select('id').eq('teacher_id',session.user.id);
+  if(ce)throw ce;
+  const classIds=(classes||[]).map(x=>x.id);
+  if(!classIds.length){status.textContent='Tiada kelas ditemui di bawah akaun guru ini.';box.innerHTML='';return;}
+  const {data:members,error:me}=await client.from('class_members').select('student_id,class_id').in('class_id',classIds);
+  if(me)throw me;
+  const studentIds=[...new Set((members||[]).map(x=>x.student_id))];
+  if(!studentIds.length){status.textContent='Kelas ditemui tetapi belum ada murid dipautkan dalam class_members.';box.innerHTML='';return;}
+  const rows=[];let reachedSafetyCap=false;
+  // Ambil berhalaman; had keselamatan 5,000 rekod dilaporkan secara jelas.
+  for(let from=0;from<5000;from+=1000){
+   const {data:page,error:ae}=await client.from('learning_attempts')
+    .select('id,student_id,assignment_id,activity_key,question_data,answer_data,is_correct,score,attempted_at')
+    .in('student_id',studentIds).order('attempted_at',{ascending:false})
+    .range(from,from+999);
+   if(ae)throw ae;
+   rows.push(...(page||[]));
+   if(!page||page.length<1000)break;
+   if(from===4000&&page.length===1000)reachedSafetyCap=true;
+  }
+  // Ambil katalog aktiviti supaya activity_key generik masih boleh dipetakan
+  // menggunakan nama/penerangan rasmi aktiviti, tanpa membaca teks jawapan murid.
+  const {data:activityCatalog,error:activityError}=await client.from('activities')
+   .select('activity_key,activity_name,description');
+  if(activityError)throw activityError;
+  const activityByKey=new Map((activityCatalog||[]).map(x=>[String(x.activity_key||'').toLowerCase(),x]));
+  const groups=new Map();
+  for(const a of rows){
+   const mapping=arabskClassifyAttempt(a,activityByKey.get(String(a.activity_key||'').toLowerCase()));if(!mapping)continue;
+   const k=a.student_id+'|'+mapping.skill+'|'+mapping.subskill;
+   if(!groups.has(k))groups.set(k,{student_id:a.student_id,skill:mapping.skill,subskill:mapping.subskill,total:0,correct:0,unknown:0,evidence:[],attemptIds:[],latest:a.attempted_at});
+   const g=groups.get(k);g.total++;g.attemptIds.push(a.id);if(a.is_correct===true)g.correct++;else if(a.is_correct==null)g.unknown++;
+   if(g.evidence.length<5)g.evidence.push({attempt_id:a.id,activity_key:a.activity_key,is_correct:a.is_correct,score:a.score,attempted_at:a.attempted_at,question_data:a.question_data,answer_data:a.answer_data});
+  }
+  arabskLiveDiagnosticRows=[...groups.values()].map(g=>{
+   const evaluated=g.total-g.unknown;
+   const accuracy=evaluated?Number((g.correct/evaluated*100).toFixed(2)):null;
+   return {...g,evaluated,accuracy,level:accuracy===null?null:accuracy>=85?4:accuracy>=70?3:accuracy>=50?2:1,severity:accuracy===null?'review':accuracy<50?'high':accuracy<70?'moderate':'low'};
+  });
+  const names=new Map();
+  const byStudent=new Map();
+  for(const g of arabskLiveDiagnosticRows){if(!byStudent.has(g.student_id))byStudent.set(g.student_id,[]);byStudent.get(g.student_id).push(g);}
+  const unclassified=rows.length-arabskLiveDiagnosticRows.reduce((n,g)=>n+g.total,0);
+  box.innerHTML=arabskLiveDiagnosticRows.length?[...byStudent.entries()].map(([sid,items])=>`<div class="schoolList"><b>Murid · ${escSchool(sid.slice(0,8))}…</b><p class="small">${items.reduce((n,x)=>n+x.total,0)} percubaan yang berjaya dipetakan · ID penuh disembunyikan</p>${items.map(g=>`<div class="schoolItem"><span><b>${escSchool(g.subskill)}</b><br><small>${escSchool(g.skill)} · ${g.correct}/${g.evaluated} betul daripada rekod dinilai · ${g.unknown} tanpa status betul/salah</small></span><b>${g.accuracy===null?'Belum cukup bukti':g.accuracy+'%'}</b></div><p class="small">Dinilai: ${g.evaluated}/${g.total} · Tahap cadangan: ${g.level===null?'Belum ditentukan':g.level+'/4'} · ${g.severity==='high'?'Perlu intervensi segera':g.severity==='moderate'?'Perlu pengukuhan':g.severity==='review'?'Semakan guru diperlukan':'Pemantauan'} · ${g.evidence.length} bukti contoh</p>`).join('')}</div>`).join(''):'<p class="small">Rekod berjaya dibaca, tetapi belum ada aktiviti yang dapat dipetakan dengan yakin kepada kemahiran. Tiada diagnosis direka.</p>';
+  status.textContent=`Sambungan berjaya · ${rows.length} rekod dibaca${reachedSafetyCap?' (had bacaan 5,000 dicapai; rekod lebih lama mungkin belum dibaca)':''} · ${studentIds.length} murid · ${activityCatalog?.length||0} aktiviti dalam katalog · ${arabskLiveDiagnosticRows.length} kumpulan kemahiran dikenal pasti · ${unclassified} rekod belum dapat dipetakan.`;
+  if(arabskLiveDiagnosticRows.length){save.style.display='block';}
+ }catch(e){status.textContent='Gagal membaca rekod: '+(e.message||String(e));box.innerHTML='<p class="small">Semak sesi guru dan polisi SELECT RLS untuk classes, class_members serta learning_attempts. Tiada data diubah.</p>';}
+ finally{btn.disabled=false;btn.textContent='↻ Baca rekod awan & analisis';}
+}
+async function saveArabSKLiveDiagnoses(){
+ const status=document.getElementById('liveDiagnosticStatus'),save=document.getElementById('saveLiveDiagnoses');
+ if(!arabskLiveDiagnosticRows.length)return;
+ if(!confirm('Simpan ringkasan kemahiran dan diagnosis ini ke Supabase? Data hanya daripada rekod yang berjaya dipetakan.'))return;
+ save.disabled=true;status.textContent='Menyimpan sejarah kemahiran dan diagnosis…';
+ try{
+  const client=arabskCloudClient(),session=arabskSession;
+  if(!session?.access_token)throw new Error('Sesi guru telah tamat. Log masuk semula.');
+  const eligible=arabskLiveDiagnosticRows.filter(g=>g.accuracy!==null&&g.level!==null);
+  if(!eligible.length)throw new Error('Belum ada rekod yang mempunyai keputusan betul/salah. Tiada data disimpan.');
+  // Semak snapshot terdahulu supaya butang simpan berulang tidak menggandakan sejarah yang sama.
+  const {data:oldHistory,error:oh}=await client.from('student_skill_history')
+   .select('student_id,skill,subskill,evidence')
+   .eq('teacher_id',session.user.id)
+   .in('student_id',[...new Set(eligible.map(g=>g.student_id))])
+   .order('assessed_at',{ascending:false}).limit(5000);
+  if(oh)throw oh;
+  const historyPayload=eligible.filter(g=>{
+   const ids=[...g.attemptIds].sort();
+   return !(oldHistory||[]).some(h=>{
+    if(h.student_id!==g.student_id||h.skill!==g.skill||h.subskill!==g.subskill)return false;
+    const oldIds=h.evidence&&Array.isArray(h.evidence.attempt_ids)?[...h.evidence.attempt_ids].sort():null;
+    return oldIds&&oldIds.length===ids.length&&oldIds.every((id,i)=>id===ids[i]);
+   });
+  }).map(g=>({student_id:g.student_id,teacher_id:session.user.id,skill:g.skill,subskill:g.subskill,level:g.level,accuracy:g.accuracy,attempt_count:g.evaluated,evidence:{source:'learning_attempts',attempt_ids:g.attemptIds,sample:g.evidence}}));
+  // Diagnosis hanya dicadangkan selepas sekurang-kurangnya 5 jawapan yang dinilai.
+  const MIN_ATTEMPTS_FOR_DIAGNOSIS=5;
+  const candidates=eligible.filter(g=>g.accuracy<70&&g.evaluated>=MIN_ATTEMPTS_FOR_DIAGNOSIS);
+  let existing=[];
+  if(candidates.length){
+   const {data:oldRows,error:oe}=await client.from('student_diagnoses').select('student_id,skill,subskill,status').eq('teacher_id',session.user.id).in('status',['open','in_progress']);
+   if(oe)throw oe;
+   existing=oldRows||[];
+  }
+  const diagnoses=candidates.filter(g=>!existing.some(x=>x.student_id===g.student_id&&x.skill===g.skill&&x.subskill===g.subskill)).map(g=>({student_id:g.student_id,teacher_id:session.user.id,skill:g.skill,subskill:g.subskill,diagnosis:`Ketepatan ${g.accuracy}% berdasarkan ${g.evaluated} percubaan yang mempunyai keputusan betul/salah.`,severity:g.severity,accuracy:g.accuracy,evidence:{source:'learning_attempts',sample:g.evidence},status:'open'}));
+  // Simpan sejarah dahulu; snapshot dengan set attempt_id yang sama tidak dimasukkan semula.
+  if(historyPayload.length){const {error:he}=await client.from('student_skill_history').insert(historyPayload);if(he)throw he;}
+  if(diagnoses.length){const {error:de}=await client.from('student_diagnoses').insert(diagnoses);if(de){status.textContent='Sejarah kemahiran disimpan ('+historyPayload.length+'), tetapi diagnosis gagal disimpan: '+de.message+'. Cuba semula selepas semak RLS.';return;}}
+  const pendingReview=eligible.filter(g=>g.accuracy<70&&g.evaluated<MIN_ATTEMPTS_FOR_DIAGNOSIS).length;
+  status.textContent=`Selesai: ${historyPayload.length} snapshot sejarah baharu, ${eligible.length-historyPayload.length} snapshot sama telah dielakkan, ${diagnoses.length} diagnosis baharu. ${pendingReview} kumpulan belum cukup 5 percubaan. Diagnosis terbuka sedia ada tidak digandakan. Tiada intervensi dicipta secara automatik.`;
+  save.style.display='none';
+ }catch(e){status.textContent='Simpanan tidak lengkap: '+(e.message||String(e))+'. Semak jadual/polisi RLS sebelum cuba semula.';}
+ finally{save.disabled=false;}
+}
+
+
+// IDMI V1.10.71 — Dashboard prestasi berasaskan rekod Supabase sedia ada.
+async function loadIDMIAchievementDashboard(){
+ const btn=document.getElementById('loadAchievementDashboard'),box=document.getElementById('achievementDashboard');
+ if(!btn||!box)return;
+ btn.disabled=true;btn.textContent='Sedang memuatkan prestasi…';
+ box.innerHTML='<div class="schoolNote">Membaca kelas, nama murid, sejarah kemahiran, diagnosis dan intervensi daripada Supabase.</div>';
+ try{
+  const client=arabskCloudClient();let session=arabskSession;
+  if(!session?.access_token){const r=await client.auth.getSession();if(r.error)throw r.error;session=r.data.session;arabskSession=session||null;}
+  if(!session?.access_token)throw new Error('Log masuk sebagai guru dahulu.');
+  const {data:classes,error:ce}=await client.from('classes').select('id').eq('teacher_id',session.user.id);if(ce)throw ce;
+  const classIds=(classes||[]).map(x=>x.id);if(!classIds.length){box.innerHTML='<p class="small">Belum ada kelas di bawah akaun guru ini.</p>';return;}
+  const {data:members,error:me}=await client.from('class_members').select('student_id,class_id').in('class_id',classIds);if(me)throw me;
+  const memberRows=members||[],ids=[...new Set(memberRows.map(x=>x.student_id))];
+  if(!ids.length){box.innerHTML='<p class="small">Kelas ditemui tetapi belum ada murid.</p>';return;}
+  const batches=[];for(let i=0;i<ids.length;i+=100)batches.push(ids.slice(i,i+100));
+  async function fetchByStudents(table,select){
+   const all=[];for(const batch of batches){const {data,error}=await client.from(table).select(select).eq('teacher_id',session.user.id).in('student_id',batch).order(table==='student_skill_history'?'assessed_at':table==='student_diagnoses'?'diagnosed_at':'created_at',{ascending:false}).limit(1000);if(error)throw error;all.push(...(data||[]));}return all;
+  }
+  const [profiles,history,diagnoses,interventions]=await Promise.all([
+   (async()=>{const a=[];for(const batch of batches){const {data,error}=await client.from('profiles').select('id,full_name').in('id',batch);if(error)throw error;a.push(...(data||[]));}return a;})(),
+   fetchByStudents('student_skill_history','student_id,skill,subskill,level,accuracy,attempt_count,assessed_at'),
+   fetchByStudents('student_diagnoses','student_id,skill,subskill,diagnosis,severity,status,accuracy,diagnosed_at'),
+   fetchByStudents('intervention_records','student_id,skill,subskill,intervention_title,status,baseline_accuracy,outcome_accuracy,created_at')
+  ]);
+  const names=new Map(profiles.map(x=>[x.id,x.full_name||'Murid tanpa nama']));
+  const classMap=new Map();for(const m of memberRows){if(!classMap.has(m.student_id))classMap.set(m.student_id,[]);classMap.get(m.student_id).push(m.class_id);}
+  const latest=new Map();for(const h of history){const k=h.student_id+'|'+h.skill+'|'+h.subskill;if(!latest.has(k))latest.set(k,h);}
+  const students=ids.map(id=>{
+   const hs=[...latest.entries()].filter(([k])=>k.startsWith(id+'|')).map(([,v])=>v);
+   const ds=diagnoses.filter(x=>x.student_id===id),ins=interventions.filter(x=>x.student_id===id);
+   const open=ds.filter(x=>['open','in_progress'].includes(String(x.status||'').toLowerCase())).length;
+   const completed=ins.filter(x=>String(x.status||'').toLowerCase()==='completed').length;
+   const avg=hs.length?Math.round(hs.reduce((n,x)=>n+Number(x.accuracy||0),0)/hs.length):null;
+   return {id,name:names.get(id)||'Murid',history:hs,diagnoses:ds,interventions:ins,open,completed,avg};
+  }).sort((a,b)=>(a.avg??101)-(b.avg??101));
+  const classIdsOrdered=[...new Set(memberRows.map(x=>x.class_id))];
+  const classLabels=new Map(classIdsOrdered.map((id,i)=>[id,`Kelas ${i+1}`]));
+  students.forEach(st=>{st.classIds=classMap.get(st.id)||[];st.classLabel=st.classIds.map(id=>classLabels.get(id)||'Kelas').join(', ');});
+  const skillTotals=new Map();
+  for(const h of history){
+   const key=[h.skill,h.subskill||''].join('|');
+   if(!skillTotals.has(key))skillTotals.set(key,{skill:h.skill,subskill:h.subskill||'',n:0,total:0,low:0});
+   const a=skillTotals.get(key);a.n++;if(h.accuracy!==null&&h.accuracy!==undefined){a.total+=Number(h.accuracy);if(Number(h.accuracy)<70)a.low++;}
+  }
+  const skillSummary=[...skillTotals.values()].map(x=>({...x,avg:x.n?Math.round(x.total/x.n):null})).sort((a,b)=>(a.avg??101)-(b.avg??101));
+  const classSummary=classIdsOrdered.map(id=>{const members=students.filter(st=>st.classIds.includes(id));return {label:classLabels.get(id),count:members.length,withRecords:members.filter(st=>st.history.length).length,open:members.reduce((n,st)=>n+st.open,0)};});
+  const esc=x=>escSchool(String(x??''));
+  box.innerHTML=`<div class="teacherStats"><div><strong>${students.length}</strong><span>Murid dipantau</span></div><div><strong>${history.length}</strong><span>Rekod sejarah</span></div><div><strong>${diagnoses.length}</strong><span>Diagnosis</span></div></div><p class="schoolNote">Purata ialah purata mudah ketepatan rekod kemahiran terkini yang tersedia. Ia bukan TP PBD dan bukan keputusan automatik guru.</p><h4>📚 Gambaran keseluruhan kelas</h4>${classSummary.map(c=>`<div class="schoolItem"><span><b>${c.label}</b><br><small>${c.count} murid · ${c.withRecords} ada rekod · ${c.open} diagnosis terbuka</small></span><b>${c.count?Math.round(c.withRecords/c.count*100):0}%</b></div>`).join('')}<h4>🎯 Kemahiran yang perlu diberi perhatian</h4>${skillSummary.length?skillSummary.slice(0,8).map(x=>`<div class="schoolItem"><span><b>${esc(x.subskill||x.skill)}</b><br><small>${esc(x.skill)} · ${x.n} rekod murid · ${x.low} rekod bawah 70%</small></span><b>${x.avg===null?'—':x.avg+'%'}</b></div>`).join(''):'<p class="small">Belum ada rekod kemahiran untuk dirumuskan.</p>'}<p class="schoolNote">Senarai kemahiran disusun daripada purata ketepatan rekod terkini yang tersedia. Ia petunjuk untuk semakan guru, bukan keputusan muktamad.</p>${students.map(st=>`<div class="schoolList"><b>👤 ${esc(st.name)}</b><p class="small">${esc(st.classLabel||'Kelas belum dikenal pasti')} · ${st.avg===null?'Belum ada sejarah kemahiran tersimpan':`Purata ketepatan terkini: ${st.avg}%`} · ${st.history.length} kemahiran direkodkan</p>${st.history.length?st.history.map(h=>`<div class="schoolItem"><span><b>${esc(h.subskill||h.skill)}</b><br><small>${esc(h.skill)} · Tahap ${h.level??'—'}/4 · ${h.attempt_count??0} percubaan · ${h.assessed_at?new Date(h.assessed_at).toLocaleDateString('ms-MY'):''}</small></span><b>${h.accuracy==null?'—':Number(h.accuracy).toFixed(0)+'%'}</b></div>`).join(''):'<p class="small">Belum ada sejarah kemahiran.</p>'}<p class="small">Diagnosis terbuka: <b>${st.open}</b> · Intervensi direkodkan: <b>${st.interventions.length}</b> · Selesai: <b>${st.completed}</b></p>${st.diagnoses.slice(0,3).map(d=>`<div class="schoolNote">🔎 ${esc(d.subskill||d.skill)} · ${esc(d.status)} · ${d.accuracy==null?'':Number(d.accuracy).toFixed(0)+'%'} — ${esc(d.diagnosis||'')}</div>`).join('')}${st.interventions.slice(0,3).map(i=>`<div class="schoolNote">🎯 ${esc(i.intervention_title||i.subskill||i.skill)} · ${esc(i.status)} · Asas ${i.baseline_accuracy??'—'}% → Hasil ${i.outcome_accuracy??'—'}%</div>`).join('')}</div>`).join('')}`;
+  const classCount=new Set(memberRows.map(x=>x.class_id)).size;
+  box.insertAdjacentHTML('afterbegin',`<div class="schoolNote">Berjaya dimuatkan · ${classCount} kelas · ${students.length} murid. Paparan hanya menggunakan rekod yang dibenarkan oleh RLS bagi akaun guru ini.</div>`);
+ }catch(e){box.innerHTML=`<div class="schoolNote">Tidak dapat memuatkan dashboard: ${escSchool(e.message||String(e))}. Semak sesi guru dan polisi SELECT RLS untuk profiles, student_skill_history, student_diagnoses serta intervention_records.</div>`;}
+ finally{btn.disabled=false;btn.textContent='↻ Muat semula Dashboard Prestasi Murid';}
+}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='loadAchievementDashboard')loadIDMIAchievementDashboard();});
+
 document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=await arabskCloudClient().auth.signOut();if(error)throw error;arabskSession=null;arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudSetStatus('telah log keluar');arabskCloudMessage('Log keluar berjaya. Data tempatan tidak dipadam.');}catch(e){arabskCloudMessage(e.message||String(e));}};
 // Pantau perubahan localStorage untuk kunci data sekolah sahaja; simpanan diselaraskan secara tertangguh.
 const arabskOriginalSetItem=Storage.prototype.setItem;
@@ -1927,4 +2152,423 @@ showIDMILanding();
 <script>
 (()=>{const drawer=document.getElementById('idmiSideDrawer'),tab=document.getElementById('idmiDrawerTab'),shade=document.getElementById('idmiDrawerShade');if(!drawer||!tab||!shade)return;const close=()=>{drawer.classList.remove('open');shade.classList.remove('show');tab.setAttribute('aria-expanded','false')};const open=()=>{drawer.classList.add('open');shade.classList.add('show');tab.setAttribute('aria-expanded','true')};tab.addEventListener('click',()=>drawer.classList.contains('open')?close():open());shade.addEventListener('click',close);drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));drawer.querySelector('[data-home]').addEventListener('click',()=>{close();if(typeof returnToMainMenu==='function')returnToMainMenu();else{const p=document.getElementById('schoolPanel');if(p){p.classList.remove('idmiRoleView');p.classList.add('idmiLanding')}}});let sx=0,sy=0;drawer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});drawer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dx< -55&&Math.abs(dx)>Math.abs(dy))close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 </script>
+<style>
+#idmiHijaiyah{display:none;position:fixed;inset:0;z-index:8500;background:linear-gradient(145deg,#eff7f3,#e4eef8);color:#183448;overflow:auto;padding:14px;font-family:inherit}
+#idmiHijaiyah .ih-wrap{max-width:850px;margin:auto}#idmiHijaiyah .ih-head{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#eff7f3ed;padding:8px 0;z-index:2}
+#idmiHijaiyah h2{margin:8px 0;color:#075e68}#idmiHijaiyah .ih-card{background:#fff;border:1px solid #d5e4e4;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 5px 16px #153c5010}
+#idmiHijaiyah button{border:0;border-radius:12px;padding:11px 14px;font-weight:800;background:#087f86;color:white;margin:4px;cursor:pointer}#idmiHijaiyah button:disabled{opacity:.4}
+#idmiHijaiyah .ih-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;direction:rtl;}#idmiHijaiyah .ih-letter{font-size:29px;background:#f2f8fb;color:#163d50;border:1px solid #cbdde8;min-height:65px;direction:rtl}
+#idmiHijaiyah .ih-ar{font-size:clamp(42px,10vw,76px);text-align:center;line-height:1.6;direction:rtl;color:#173c58}#idmiHijaiyah .ih-ms{text-align:center;font-weight:800;font-size:18px}
+#idmiHijaiyah .ih-progress{height:12px;background:#e2e9e9;border-radius:20px;overflow:hidden}.ih-progress>span{display:block;height:100%;background:#12a078;width:0}
+#idmiHijaiyah .ih-choice{display:block;width:100%;margin:7px 0;text-align:center;background:#e9f2f6;color:#15384b;border:1px solid #c7dce5;font-size:18px}
+#idmiHijaiyah canvas{width:100%;height:220px;border:2px dashed #8baebc;border-radius:14px;background:#fff;touch-action:none}
+#idmiHijaiyah .ih-muted{font-size:13px;color:#526c79;line-height:1.5}#idmiHijaiyah .ih-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:600px){#idmiHijaiyah{padding:9px}#idmiHijaiyah .ih-card{padding:12px}}
+</style>
+<div id="idmiHijaiyah" aria-label="Intervensi literasi huruf hijaiyah"><div class="ih-wrap">
+<div class="ih-head"><div><b>📚 IDMI · AKADEMI HIJAIYAH</b><div class="ih-muted">Belajar daripada asas hingga membaca</div></div><button id="ihClose">TUTUP ✕</button></div>
+<div class="ih-card"><div class="ih-row" style="justify-content:space-between"><b id="ihStudent">Mod pembelajaran kendiri</b><span id="ihLevel" class="ih-muted">Tahap 1 daripada 7</span></div><div class="ih-progress"><span id="ihBar"></span></div><p class="ih-muted" id="ihSummary">Semua tahap boleh dibuka untuk semakan. Dengar, lihat, sebut, tulis dan jawab.</p></div>
+<div id="ihHome"></div><div id="ihLesson" style="display:none"></div>
+</div></div>
+
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('idmiHijaiyah');if(!root)return;
+const $=id=>document.getElementById(id);
+const letters=[
+ ['ا','Alif','a'],['ب','Ba','b'],['ت','Ta','t'],['ث','Tsa','th'],['ج','Jim','j'],['ح','Ha (tebal)','ḥ'],['خ','Kho','kh'],['د','Dal','d'],['ذ','Dzal','dh'],['ر','Ra','r'],['ز','Zai','z'],['س','Sin','s'],['ش','Syin','sy'],['ص','Sad','ṣ'],['ض','Dad','ḍ'],['ط','To','ṭ'],['ظ','Zo','ẓ'],['ع','Ain','‘'],['غ','Ghain','gh'],['ف','Fa','f'],['ق','Qaf','q'],['ك','Kaf','k'],['ل','Lam','l'],['م','Mim','m'],['ن','Nun','n'],['ه','Ha','h'],['و','Wau','w'],['ي','Ya','y']
+];
+const harakat=[['َ','Fathah','a'],['ِ','Kasrah','i'],['ُ','Dammah','u']];
+const tanwin=[['ً','Fathatain','an'],['ٍ','Kasratain','in'],['ٌ','Dammatain','un']];
+const forms=[['بَ','ba'],['بِ','bi'],['بُ','bu'],['تَ','ta'],['تِ','ti'],['تُ','tu'],['مَ','ma'],['مِ','mi'],['مُ','mu'],['نَ','na'],['نِ','ni'],['نُ','nu'],['سَ','sa'],['سِ','si'],['سُ','su']];
+const reading=[['بَابٌ','baabun','pintu'],['بَيْتٌ','baitun','rumah'],['قَلَمٌ','qalamun','pen'],['كِتَابٌ','kitaabun','buku'],['مَدْرَسَةٌ','madrasatun','sekolah'],['مَاءٌ','maa’un','air'],['نُورٌ','nuurun','cahaya'],['سَلَامٌ','salaamun','sejahtera']];
+const stages=['Kenal 28 huruf','Kenal baris asas','Bunyi huruf + baris','Tanwin','Sukun dan tasydid','Cantum dan baca perkataan','Baca frasa dan ayat mudah'];
+const key='idmi_hijaiyah_progress_v1';let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{};
+const student=()=>window.activeStudentCode||window.activeTaskContext?.studentCode||'peranti';
+const get=()=>{data[student()]=data[student()]||{scores:{},attempts:0,completed:[]};return data[student()]};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch(e){alert('Storan peranti penuh. Sila buat sandaran dan kosongkan ruang.')}};
+let stage=0,index=0,score=0,items=[],writing=false;
+function say(ar,ms){$('ihSummary').textContent=ms;if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(ar);u.lang='ar-SA';u.rate=.78;window.speechSynthesis.speak(u)}
+function update(){let p=get(),done=p.completed.length;$('ihLevel').textContent='Tahap '+(Math.min(7,done+1))+' daripada 7';$('ihBar').style.width=(done/7*100)+'%';$('ihStudent').textContent=student()==='peranti'?'Mod pembelajaran kendiri':'Murid: '+student()}
+function open(){root.style.display='block';$('ihLesson').style.display='none';$('ihHome').style.display='block';renderHome();update()}
+function close(){root.style.display='none';if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+$('ihClose').onclick=close;
+function renderHome(){let p=get();$('ihHome').innerHTML=`<div class="ih-card"><h2>Mulakan dari tahap yang sesuai</h2><p class="ih-muted">MOD SEMAKAN GURU: Semua tujuh tahap dibuka untuk diperiksa. Markah dan rekod penguasaan tetap direkodkan; tiada tahap dikunci.</p>${stages.map((x,i)=>`<button data-stage="${i}" style="width:100%;text-align:left;background:${p.completed.includes(i)?'#d9f4e7':'#087f86'};color:${p.completed.includes(i)?'#174735':'white'}">${p.completed.includes(i)?'✓ ':''}Tahap ${i+1} · ${x}</button>`).join('')}</div><div class="ih-card"><h3>Kenali semua huruf</h3><div class="ih-grid">${letters.map((l,i)=>`<button class="ih-letter" data-hear="${i}">${l[0]}</button>`).join('')}</div><p class="ih-muted">Susunan bermula dari kanan ke kiri mengikut tertib hijaiyah. Tekan huruf untuk mendengar namanya. Bentuk awal, tengah dan akhir dipelajari dalam Tahap 6.</p></div><div class="ih-card"><b>Rekod kemajuan peranti ini</b><p>${p.completed.length}/7 tahap diselesaikan · ${p.attempts} jawapan direkodkan</p><button id="ihReset" style="background:#a84a43">Set semula kemajuan murid ini</button></div>`;
+$('ihHome').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>start(Number(b.dataset.stage)));
+$('ihHome').querySelectorAll('[data-hear]').forEach(b=>b.onclick=()=>{let l=letters[Number(b.dataset.hear)];say(l[0],l[1]+' · bunyi asas '+l[2])});
+$('ihReset').onclick=()=>{if(confirm('Set semula rekod Akademi Hijaiyah untuk murid ini sahaja?')){delete data[student()];save();renderHome();update()}};
+}
+function begin(itemsIn,title,teach){items=itemsIn;index=0;score=0;$('ihHome').style.display='none';$('ihLesson').style.display='block';renderQuestion(title,teach)}
+function renderQuestion(title,teach){let area=$('ihLesson');if(index>=items.length){let pct=Math.round(score/items.length*100);let p=get();p.attempts+=items.length;p.scores[stage]={score,total:items.length,pct,at:new Date().toISOString()};if(pct>=80&&!p.completed.includes(stage))p.completed.push(stage);save();area.innerHTML=`<div class="ih-card"><h2>${pct>=80?'Alhamdulillah! Tahap selesai':'Teruskan latihan'}</h2><div class="ih-ar">${score}/${items.length}</div><p class="ih-ms">${pct}% betul</p><p class="ih-muted">${pct>=80?'Rekod tahap dikemas kini.':'Belum mencapai 80%. Tahap lain tetap boleh dibuka untuk semakan; ulang latihan ini untuk pengukuhan.'}</p><button id="ihRetry">Ulang tahap</button><button id="ihBack">Kembali ke menu</button></div>`;$('ihRetry').onclick=()=>start(stage);$('ihBack').onclick=()=>{area.style.display='none';$('ihHome').style.display='block';renderHome();update()};update();return}
+let q=items[index];area.innerHTML=`<div class="ih-card"><div class="ih-muted">${title} · Soalan ${index+1}/${items.length}</div><h2>${teach}</h2><div class="ih-ar">${q.show}</div><p class="ih-ms">${q.prompt}</p><div id="ihChoices"></div><div id="ihFeedback" class="ih-muted" aria-live="polite">Dengar dahulu, kemudian jawab.</div><div class="ih-row"><button id="ihHear">🔊 Dengar</button><button id="ihNext" disabled>Seterusnya →</button></div></div>`;
+$('ihHear').onclick=()=>say(q.audio||q.show,q.hear||'Dengar dan ikut sebutan.');if(q.audio)say(q.audio,q.hear||'Dengar sebutan.');
+let choices=q.choices||[];$('ihChoices').innerHTML=choices.map((c,i)=>`<button class="ih-choice" data-answer="${i}">${c}</button>`).join('');let done=false;
+$('ihChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;done=true;let ok=Number(b.dataset.answer)===q.correct;if(ok)score++;get().attempts++;save();$('ihFeedback').textContent=ok?'✓ Betul. Bagus!':'Belum tepat. Jawapan yang betul: '+choices[q.correct]+'. Dengar sekali lagi dan cuba ingat.';b.style.background=ok?'#c9f0d9':'#ffd9d5';$('ihChoices').querySelectorAll('button').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q.correct)x.style.border='2px solid #159765'});$('ihNext').disabled=false});$('ihNext').onclick=()=>{index++;renderQuestion(title,teach)}}
+function start(s){
+stage=s;let qs=[];
+const make=(show,prompt,audio,hear,choices,correct)=>({show,prompt,audio,hear,choices,correct});
+const pick=(correct,others)=>shuffle([correct,...others.filter(x=>x!==correct).slice(0,3)]);
+if(s===0){
+ qs=letters.map((l,i)=>{let opts=pick(l[1],[letters[(i+1)%28][1],letters[(i+5)%28][1],letters[(i+11)%28][1]]);return make(l[0],'Pilih nama huruf yang betul.',l[0],'Nama huruf: '+l[1],opts,opts.indexOf(l[1]))});
+}
+if(s===1){
+ // Three short-vowel forms for every letter (84 items): learn the mark, then recognise it on letters.
+ qs=letters.flatMap((l,i)=>harakat.map(h=>{let label=h[1];let opts=pick(label,harakat.map(x=>x[1]));return make(l[0]+h[0],'Apakah nama baris pada huruf ini?',l[0]+h[0],l[1]+' dengan '+label,opts,opts.indexOf(label))}));
+}
+if(s===2){
+ // Sound blending across all letters and short vowels.
+ qs=letters.flatMap((l,i)=>harakat.map(h=>{let sound=l[2]+h[2];let opts=pick(sound,[letters[(i+1)%28][2]+h[2],letters[(i+4)%28][2]+h[2],letters[(i+8)%28][2]+h[2]]);return make(l[0]+h[0],'Pilih bunyi gabungan huruf dan baris.',l[0]+h[0],'Bunyi: '+sound,opts,opts.indexOf(sound))}));
+}
+if(s===3){
+ qs=letters.slice(1).flatMap((l,i)=>tanwin.map(t=>{let label=t[1],opts=pick(label,tanwin.map(x=>x[1]));return make(l[0]+t[0],'Kenal pasti tanda tanwin.',l[0]+t[0],l[1]+' dengan '+label,opts,opts.indexOf(label))}));
+}
+if(s===4){
+ const marks=[['بْ','Sukun'],['مّ','Tasydid'],['يْ','Sukun'],['رّ','Tasydid'],['نْ','Sukun'],['لّ','Tasydid'],['سْ','Sukun'],['دّ','Tasydid'],['قْ','Sukun'],['تّ','Tasydid'],['فْ','Sukun'],['كّ','Tasydid']];
+ qs=marks.map(([ar,n])=>{let opts=pick(n,['Sukun','Tasydid','Fathah','Kasrah']);return make(ar,'Apakah tanda pada huruf ini?',ar,'Tanda: '+n,opts,opts.indexOf(n))});
+ // Add sound awareness for sukun and doubled consonants.
+ marks.forEach(([ar,n])=>{let ans=n==='Sukun'?'Huruf mati tanpa bunyi baris':'Huruf disebut dengan tekanan/gandaan';let other=n==='Sukun'?'Huruf disebut dengan tekanan/gandaan':'Huruf mati tanpa bunyi baris';let opts=pick(ans,[other,'Bunyi panjang','Tanwin']);qs.push(make(ar,'Pilih penerangan yang tepat.',ar,'Dengar penerangan: '+ans,opts,opts.indexOf(ans)));});
+}
+if(s===5){
+ // Letter joining and word reading. Show words in Arabic RTL, ask for meaning and letter position.
+ const words=[
+ ['بَابٌ','baabun','pintu'],['بَيْتٌ','baitun','rumah'],['قَلَمٌ','qalamun','pen'],['كِتَابٌ','kitaabun','buku'],['مَدْرَسَةٌ','madrasatun','sekolah'],['مَاءٌ','maa’un','air'],['نُورٌ','nuurun','cahaya'],['سَلَامٌ','salaamun','sejahtera'],['جَمَلٌ','jamalun','unta'],['وَلَدٌ','waladun','budak lelaki'],['بِنْتٌ','bintun','budak perempuan'],['مَسْجِدٌ','masjidun','masjid'],['مُعَلِّمٌ','muallimun','guru lelaki'],['كُرْسِيٌّ','kursiyyun','kerusi'],['مِفْتَاحٌ','miftaahun','kunci'],['نَجْمٌ','najmun','bintang'],['شَمْسٌ','syamsun','matahari'],['قَمَرٌ','qamarun','bulan'],['يَدٌ','yadun','tangan'],['عَيْنٌ','ainun','mata']
+ ];
+ qs=words.map(([ar,lat,ms],i)=>{let opts=pick(ms,words.filter(x=>x[2]!==ms).filter((x,j)=>j%3===i%3).map(x=>x[2]).concat(words.filter(x=>x[2]!==ms).map(x=>x[2])));return make(ar,'Baca perkataan dan pilih maksudnya.',ar,'Bacaan: '+lat,opts,opts.indexOf(ms))});
+ const pos=[['بَابٌ','ب','awal'],['كِتَابٌ','ت','tengah'],['بَيْتٌ','ت','akhir'],['مَدْرَسَةٌ','س','tengah'],['قَلَمٌ','م','akhir'],['مِفْتَاحٌ','م','awal']];
+ pos.forEach(([word,letter,where])=>{let opts=pick(where,['awal','tengah','akhir']);qs.push(make(word,'Di manakah kedudukan huruf '+letter+' dalam perkataan?',word,'Cari huruf '+letter,opts,opts.indexOf(where)))});
+}
+if(s===6){
+ const phrases=[
+ ['هَذَا كِتَابٌ','haazaa kitaabun','Ini sebuah buku'],['هَذَا قَلَمٌ','haazaa qalamun','Ini sebatang pen'],['هَذِهِ مَدْرَسَةٌ','haazihi madrasatun','Ini sebuah sekolah'],['هَذَا بَيْتٌ','haazaa baitun','Ini sebuah rumah'],['هَذِهِ يَدٌ','haazihi yadun','Ini tangan'],['هَذَا مَسْجِدٌ','haazaa masjidun','Ini sebuah masjid'],['أَنَا تِلْمِيذٌ','anaa tilmiizun','Saya seorang murid lelaki'],['أَنَا تِلْمِيذَةٌ','anaa tilmiizatun','Saya seorang murid perempuan'],['مَا هَذَا؟','maa haazaa','Apakah ini?'],['هَذَا بَابٌ','haazaa baabun','Ini sebuah pintu'],['السَّلَامُ عَلَيْكُمْ','assalaamu alaikum','Salam sejahtera'],['وَعَلَيْكُمُ السَّلَامُ','wa alaikumussalaam','Dan salam sejahtera juga'],['أَيْنَ الْكِتَابُ؟','aina al-kitaabu','Di manakah buku itu?'],['الْكِتَابُ عَلَى الْمَكْتَبِ','al-kitaabu alal-maktabi','Buku itu di atas meja'],['هَذَا مُعَلِّمٌ','haazaa muallimun','Ini seorang guru lelaki']
+ ];
+ qs=phrases.map(([ar,lat,ms])=>{let opts=pick(ms,phrases.filter(x=>x[2]!==ms).map(x=>x[2]));return make(ar,'Baca frasa atau ayat, kemudian pilih maksudnya.',ar,'Bacaan: '+lat,opts,opts.indexOf(ms))});
+}
+const titles=['Kenal 28 huruf','Kenal baris asas','Bunyi huruf + baris','Tanwin','Sukun dan tasydid','Cantum dan baca perkataan','Baca frasa dan ayat mudah'];
+const teach=['Lihat bentuk huruf, dengar namanya dan pilih nama yang betul. Sebut setiap huruf dengan kuat.','Kenal fathah (atas), kasrah (bawah) dan dammah (depan). Perhatikan tanda pada setiap huruf.','Cantumkan bunyi huruf dengan baris: ba, bi, bu dan seterusnya. Dengar, ikut sebut dan pilih bunyi.','Kenal fathatain (an), kasratain (in) dan dammatain (un). Perhatikan dua tanda di hujung huruf.','Kenal sukun (huruf mati) dan tasydid (bunyi huruf berganda). Dengar dan bezakan kedua-duanya.','Baca perkataan yang mempunyai huruf bersambung. Perhatikan bentuk huruf di awal, tengah dan akhir serta fahami maksud perkataan.','Baca frasa dan ayat mudah dari kanan ke kiri. Dengar bacaan, ikut sebut dan fahami maksudnya.'];
+$('ihSummary').textContent='Tahap ini mengandungi '+qs.length+' latihan. Dengar, ikut sebut dan jawab satu demi satu.';
+begin(qs,titles[s],teach[s]);
+}
+function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
+// Modul latihan menulis huruf: jejak huruf pada kanvas menggunakan jari atau tetikus.
+function writingLesson(){let area=$('ihLesson');$('ihHome').style.display='none';area.style.display='block';let i=0;function draw(){let l=letters[i];area.innerHTML=`<div class="ih-card"><h2>✍️ Latihan menulis huruf</h2><div class="ih-muted">Huruf ${i+1}/28 · Lihat contoh, kemudian jejak dengan jari atau tetikus.</div><div class="ih-ar">${l[0]}</div><p class="ih-ms">${l[1]}</p><canvas id="ihCanvas" width="700" height="300"></canvas><div class="ih-row"><button id="ihClear">Padam tulisan</button><button id="ihHearWrite">🔊 Dengar nama huruf</button><button id="ihDoneWrite">Saya sudah berlatih</button></div><button id="ihPrev" ${i===0?'disabled':''}>Sebelumnya</button><button id="ihNextWrite">${i===27?'Selesai':'Huruf seterusnya'}</button><button id="ihBackWrite">Kembali</button></div>`;let c=$('ihCanvas'),ctx=c.getContext('2d'),down=false,last=null;ctx.fillStyle='#eef5f8';ctx.font='190px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(l[0],350,150);ctx.strokeStyle='#087f86';ctx.lineWidth=8;ctx.lineCap='round';function pos(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.onpointerdown=e=>{down=true;last=pos(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!down)return;let p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};c.onpointerup=()=>{down=false};$('ihClear').onclick=draw;$('ihHearWrite').onclick=()=>say(l[0],l[1]);$('ihDoneWrite').onclick=()=>{let p=get();p.writing=p.writing||[];if(!p.writing.includes(i))p.writing.push(i);save();$('ihSummary').textContent='Latihan menulis '+l[1]+' direkodkan pada peranti.'};$('ihPrev').onclick=()=>{i--;draw()};$('ihNextWrite').onclick=()=>{if(i<27){i++;draw()}else{let p=get();p.completed=p.completed||[];if(!p.completed.includes(0))p.completed.push(0);save();area.style.display='none';$('ihHome').style.display='block';renderHome();update()}};$('ihBackWrite').onclick=()=>{area.style.display='none';$('ihHome').style.display='block';renderHome()}}draw()}
+// Add writing practice entry to home screen without changing existing portal.
+const oldRender=renderHome;renderHome=function(){oldRender();let card=document.createElement('div');card.className='ih-card';card.innerHTML='<b>✍️ Kemahiran menulis</b><p class="ih-muted">Jejak semua 28 huruf dengan jari atau tetikus. Rekod latihan disimpan pada peranti.</p><button id="ihWritingStart">Mula latihan menulis</button>'; $('ihHome').appendChild(card);$('ihWritingStart').onclick=writingLesson};
+window.IDMIHijaiyah={open,close};
+// Launch button integrated into the existing slide-out menu.
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='📚 AKADEMI HIJAIYAH · INTERVENSI';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');open()};drawer.insertBefore(b,drawer.children[2]||null)}
+})();
+</script>
+
+<style>
+#ihFull{position:fixed;inset:0;z-index:8600;background:#f2f7f1;color:#203b2b;display:none;overflow:auto;padding:14px;font-family:system-ui,sans-serif}
+#ihFull .fwrap{max-width:900px;margin:auto}#ihFull .fcard{background:white;border:1px solid #d7e5d5;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #173b2410}
+#ihFull button{border:0;border-radius:10px;padding:11px 14px;margin:4px;background:#287348;color:white;font-weight:650}#ihFull button:disabled{opacity:.45}#ihFull .fmuted{color:#637568;font-size:13px}#ihFull .far{font-size:48px;text-align:center;direction:rtl;padding:10px}#ihFull .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}#ihFull .fgrid button{font-size:25px;min-height:62px}#ihFull .fbar{height:9px;background:#e5eee5;border-radius:9px;overflow:hidden}#ihFull .fbar span{display:block;height:100%;background:#319b62;width:0}#ihFull canvas{width:100%;height:190px;border:1px dashed #73927c;border-radius:12px;touch-action:none;background:#fbfdf9}
+</style>
+<div id="ihFull"><div class="fwrap"><div class="fcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🎓 LALUAN LITERASI ARAB · INTERVENSI LENGKAP</b><button id="ifClose">Tutup ✕</button></div><p class="fmuted">Belajar, dengar, sebut, kenal bentuk, bina, baca dan tulis. Kemajuan disimpan mengikut kod murid/peranti.</p><div class="fbar"><span id="ifProgress"></span></div><p id="ifStatus" class="fmuted"></p></div><div id="ifHome"></div><div id="ifWork" style="display:none"></div></div></div>
+<script>
+(()=>{'use strict';
+const root=document.getElementById('ihFull'),$=id=>document.getElementById(id),KEY='idmi_literasi_lengkap_v1';
+const letters=[
+['ا','Alif','ا','ـا','ـا'],['ب','Ba','بـ','ـبـ','ـب'],['ت','Ta','تـ','ـتـ','ـت'],['ث','Tsa','ثـ','ـثـ','ـث'],['ج','Jim','جـ','ـجـ','ـج'],['ح','Ha','حـ','ـحـ','ـح'],['خ','Kho','خـ','ـخـ','ـخ'],['د','Dal','د','ـد','ـد'],['ذ','Dzal','ذ','ـذ','ـذ'],['ر','Ra','ر','ـر','ـر'],['ز','Zai','ز','ـز','ـز'],['س','Sin','سـ','ـسـ','ـس'],['ش','Syin','شـ','ـشـ','ـش'],['ص','Sad','صـ','ـصـ','ـص'],['ض','Dad','ضـ','ـضـ','ـض'],['ط','To','طـ','ـطـ','ـط'],['ظ','Zo','ظـ','ـظـ','ـظ'],['ع','Ain','عـ','ـعـ','ـع'],['غ','Ghain','غـ','ـغـ','ـغ'],['ف','Fa','فـ','ـفـ','ـف'],['ق','Qaf','قـ','ـقـ','ـق'],['ك','Kaf','كـ','ـكـ','ـك'],['ل','Lam','لـ','ـلـ','ـل'],['م','Mim','مـ','ـمـ','ـم'],['ن','Nun','نـ','ـنـ','ـن'],['ه','Ha','هـ','ـهـ','ـه'],['و','Wau','و','ـو','ـو'],['ي','Ya','يـ','ـيـ','ـي']];
+const units=[
+['Diagnostik awal','Saringan huruf, baris, bunyi suku kata dan bacaan perkataan; hasil mencadangkan fokus latihan.'],['Kenal 28 huruf','Nama, rupa, bunyi asas dan pengecaman huruf satu demi satu.'],['Bentuk huruf bersambung','Bentuk tunggal, awal, tengah dan akhir; kenal enam huruf yang tidak menyambung ke kiri.'],['Baris pendek','Fathah, kasrah dan dammah pada pelbagai huruf.'],['Bunyi dan makhraj','Bezakan bunyi huruf yang hampir sama; dengar audio contoh dan ulang sebut.'],['Baris panjang','Alif, wau dan ya sebagai huruf mad; baca bunyi panjang.'],['Sukun dan tasydid','Baca huruf mati dan huruf bersabdu dalam gabungan mudah.'],['Tanwin','Fathatain, kasratain dan dammatain dalam suku kata/perkataan.'],['Cantum dan baca perkataan','Gabung bunyi, eja, baca perkataan berbaris dan faham maksud.'],['Baca frasa dan ayat','Baca frasa dan ayat pendek dengan bimbingan dan latihan kefahaman.'],['Menulis dan menyalin','Jejak, salin huruf tunggal/bersambung, suku kata, perkataan dan ayat.'],['Penilaian penguasaan','Ujian akhir dan cadangan pemulihan berdasarkan kemahiran yang belum dikuasai.'],['Gabung bunyi suku kata','Cantum konsonan dan baris menjadi bunyi ba, bi, bu dan gabungan mudah yang lain.'],['Baca perkataan berperingkat','Baca perkataan pendek dengan baris, sukun, mad dan tanwin serta padankan dengan makna.']];
+let db={};try{db=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{};const who=()=>window.activeStudentCode||window.activeTaskContext?.studentCode||'peranti';const rec=()=>db[who()]||(db[who()]={done:{},attempts:{},writing:{}});const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{alert('Storan peranti penuh. Buat sandaran data dahulu.')}};
+const speak=t=>{if(!('speechSynthesis'in window)){alert('Audio sebutan tidak disokong oleh pelayar ini.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.78;speechSynthesis.speak(u)};
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);let current=0;
+function render(){let r=rec(),done=Object.keys(r.done).filter(k=>r.done[k]).length;$('ifProgress').style.width=(done/units.length*100)+'%';$('ifStatus').textContent=`Murid: ${who()} · ${done}/${units.length} modul lulus · Latihan direkod: ${Object.values(r.attempts).reduce((a,b)=>a+b,0)}${r.diagnostic?' · Diagnostik terakhir: '+new Date(r.diagnostic.date).toLocaleDateString('ms-MY'):''}`;
+$('ifHome').innerHTML=units.map((u,i)=>`<div class="fcard"><b>${i+1}. ${u[0]} ${r.done[i]?'✓':''}</b><p class="fmuted">${u[1]}</p><button data-unit="${i}">${r.done[i]?'Ulang latihan':'Mula modul'}</button></div>`).join('')+`<div class="fcard"><b>Rujukan bentuk 28 huruf</b><div class="fgrid">${letters.map((l,i)=>`<button data-letter="${i}" title="${l[1]}">${l[0]}</button>`).join('')}</div></div>`;
+$('ifHome').querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>start(+b.dataset.unit));$('ifHome').querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{let l=letters[+b.dataset.letter];speak(l[0]);alert(`${l[1]}\nTunggal: ${l[0]}\nAwal: ${l[2]}\nTengah: ${l[3]}\nAkhir: ${l[4]}`)});
+}
+function back(){ $('ifWork').style.display='none';$('ifHome').style.display='block';render()}
+function quiz(title,items,teach){let i=0,score=0;const area=$('ifWork');$('ifHome').style.display='none';area.style.display='block';function draw(){if(i>=items.length){let pct=Math.round(score/items.length*100),r=rec();r.attempts[current]=(r.attempts[current]||0)+items.length;if(pct>=80)r.done[current]=true;save();area.innerHTML=`<div class="fcard"><h2>${pct>=80?'Alhamdulillah, sasaran dicapai':'Perlu pengukuhan lagi'}</h2><div class="far">${score}/${items.length}</div><b>${pct}%</b><p class="fmuted">Sasaran lulus 80%. ${pct>=80?'Modul ditandakan lulus.':'Ulang pengajaran dan latihan sehingga mencapai sasaran.'}</p><button id="ifAgain">Ulang modul</button><button id="ifBack">Kembali</button></div>`;$('ifAgain').onclick=()=>quiz(title,items,teach);$('ifBack').onclick=back;return}
+let q=items[i];area.innerHTML=`<div class="fcard"><span class="fmuted">${title} · ${i+1}/${items.length}</span><h3>${teach}</h3><div class="far">${q.ar}</div><p>${q.prompt}</p><button id="ifHear">🔊 Dengar</button><div id="ifChoices" class="fgrid">${q.opts.map((o,n)=>`<button data-choice="${n}">${o}</button>`).join('')}</div><p id="ifFeed" class="fmuted">Pilih jawapan.</p><button id="ifNext" disabled>Seterusnya</button></div>`;$('ifHear').onclick=()=>speak(q.audio||q.ar);$('ifHear').click();let answered=false;$('ifChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=+b.dataset.choice===q.correct;if(ok)score++;$('ifFeed').textContent=ok?'Betul. Bagus!':'Belum tepat. Jawapan: '+q.opts[q.correct];$('ifChoices').querySelectorAll('button').forEach(x=>x.disabled=true);$('ifNext').disabled=false});$('ifNext').onclick=()=>{i++;draw()}}
+draw()}
+function diagnostic(){
+ let groups=[
+  {name:'Kenal huruf',items:shuffle(letters).slice(0,5).map(l=>{let opts=shuffle([l[1],...shuffle(letters.filter(x=>x!==l)).slice(0,3).map(x=>x[1])]);return {ar:l[0],prompt:'Pilih nama huruf ini.',opts,correct:opts.indexOf(l[1])}})},
+  {name:'Kenal baris',items:[['بَ','Fathah'],['بِ','Kasrah'],['بُ','Dammah'],['مِ','Kasrah']].map(x=>{let opts=shuffle(['Fathah','Kasrah','Dammah']);return {ar:x[0],prompt:'Namakan baris.',opts,correct:opts.indexOf(x[1])}})},
+  {name:'Bunyi suku kata',items:[['بَ','ba'],['مِ','mi'],['تُ','tu'],['سَ','sa']].map(x=>{let opts=shuffle(['ba','bi','bu','ma','mi','mu','ta','ti','tu','sa']);return {ar:x[0],prompt:'Pilih bunyi yang sepadan.',opts,correct:opts.indexOf(x[1])}})},
+  {name:'Bacaan perkataan',items:[['بَيْتٌ','rumah'],['قَلَمٌ','pen'],['كِتَابٌ','buku'],['بَابٌ','pintu']].map(x=>{let opts=shuffle(['rumah','pen','buku','pintu','sekolah','air']);return {ar:x[0],prompt:'Pilih maksud perkataan yang dibaca.',opts,correct:opts.indexOf(x[1])}})}
+ ];let flat=groups.flatMap(g=>g.items.map(q=>({...q,group:g.name}))),i=0,answers=[];const area=$('ifWork');$('ifHome').style.display='none';area.style.display='block';function draw(){if(i>=flat.length){let summary=groups.map(g=>{let a=answers.filter(x=>x.group===g.name),c=a.filter(x=>x.ok).length;return {name:g.name,correct:c,total:a.length,pct:Math.round(c/a.length*100)}});let weak=summary.filter(x=>x.pct<80);let r=rec();r.diagnostic={date:new Date().toISOString(),summary,recommended:weak.length?weak.map(x=>x.name):['Pengukuhan bacaan dan penulisan']};save();area.innerHTML=`<div class="fcard"><h2>Keputusan diagnostik awal</h2><p class="fmuted">Keputusan ini ialah saringan awal pilihan jawapan, bukan pengesahan kemahiran lisan atau tulisan.</p>${summary.map(x=>`<div style="padding:9px 0;border-bottom:1px solid #e5eee5"><b>${x.name}</b><div>${x.correct}/${x.total} betul · ${x.pct}%</div><div class="fbar"><span style="width:${x.pct}%"></span></div></div>`).join('')}<h3>Fokus pembelajaran dicadangkan</h3><ul>${(weak.length?weak.map(x=>x.name):['Pengukuhan bacaan dan penulisan']).map(x=>`<li>${x}</li>`).join('')}</ul><p class="fmuted">Guru perlu menyemak sebutan dan tulisan secara langsung sebelum menetapkan tahap penguasaan.</p><button id="ifBackDiag">Kembali ke modul</button></div>`;$('ifBackDiag').onclick=back;return}let q=flat[i];area.innerHTML=`<div class="fcard"><span class="fmuted">Diagnostik · ${i+1}/${flat.length} · ${q.group}</span><div class="far">${q.ar}</div><p>${q.prompt}</p><button id="ifHearDiag">🔊 Dengar</button><div class="fgrid" id="ifDiagChoices">${q.opts.map((o,n)=>`<button data-n="${n}">${o}</button>`).join('')}</div><p id="ifDiagFeedback" class="fmuted">Pilih jawapan.</p><button id="ifDiagNext" disabled>Seterusnya</button></div>`;$('ifHearDiag').onclick=()=>speak(q.ar);$('ifDiagChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{if($('ifDiagNext').disabled===false)return;let ok=+b.dataset.n===q.correct;answers.push({group:q.group,ok});$('ifDiagFeedback').textContent=ok?'Betul.':'Belum tepat.';$('ifDiagChoices').querySelectorAll('button').forEach(x=>x.disabled=true);$('ifDiagNext').disabled=false});$('ifDiagNext').onclick=()=>{i++;draw()}}draw()
+}
+function start(n){current=n;let q=[];if(n===0){diagnostic();return}
+if(n===1){q=shuffle(letters).slice(0,20).map(l=>{let opts=shuffle([l[1],...shuffle(letters.filter(x=>x!==l)).slice(0,3).map(x=>x[1])]);return {ar:l[0],prompt:'Pilih nama huruf ini.',opts,correct:opts.indexOf(l[1])}})}
+if(n===2){q=shuffle(letters).slice(0,20).map(l=>{let opts=shuffle(['Tunggal','Awal','Tengah','Akhir']);let pos=Math.floor(Math.random()*4);return {ar:[l[0],l[2],l[3],l[4]][pos],prompt:'Bentuk huruf ini berada di kedudukan mana?',opts,correct:opts.indexOf(['Tunggal','Awal','Tengah','Akhir'][pos])}})}
+if(n===3){let marks=[['َ','Fathah','a'],['ِ','Kasrah','i'],['ُ','Dammah','u']];q=shuffle(letters.slice(1)).slice(0,18).map(l=>{let m=marks[Math.floor(Math.random()*3)],opts=shuffle(marks.map(x=>x[1]));return {ar:l[0]+m[0],prompt:'Namakan baris pada huruf.',opts,correct:opts.indexOf(m[1])}})}
+if(n===4){let pairs=[['س','ص'],['ت','ط'],['ذ','ز'],['ح','ه'],['ع','ء'],['ق','ك'],['ث','س'],['ض','د']];q=pairs.map(pair=>{let target=pair[Math.floor(Math.random()*2)],opts=shuffle(pair.concat(letters.filter(l=>!pair.includes(l[0])).slice(0,2).map(l=>l[0])));return {ar:target,prompt:'Pilih huruf yang sama dengan contoh.',opts,correct:opts.indexOf(target)}})}
+if(n===5){let arr=[['بَا','baa'],['بُو','buu'],['بِي','bii'],['سَا','saa'],['نُو','nuu'],['فِي','fii']];q=arr.map(x=>({ar:x[0],prompt:'Pilih bunyi panjang yang sepadan.',opts:shuffle([x[1],'ba','bi','bu']),correct:0}));q.forEach(x=>x.correct=x.opts.indexOf(arr.find(a=>a[0]===x.ar)[1]))}
+if(n===6){let arr=[['بْ','Sukun'],['مّ','Tasydid'],['يْ','Sukun'],['رّ','Tasydid'],['نْ','Sukun'],['لّ','Tasydid']];q=arr.map(x=>{let opts=shuffle(['Sukun','Tasydid','Fathah','Kasrah']);return {ar:x[0],prompt:'Kenal pasti tanda.',opts,correct:opts.indexOf(x[1])}})}
+if(n===7){let arr=[['بً','Fathatain'],['مٍ','Kasratain'],['نٌ','Dammatain'],['تً','Fathatain'],['سٍ','Kasratain'],['قٌ','Dammatain']];q=arr.map(x=>{let opts=shuffle(['Fathatain','Kasratain','Dammatain']);return {ar:x[0],prompt:'Namakan tanwin.',opts,correct:opts.indexOf(x[1])}})}
+if(n===8||n===9||n===11){let arr=[['بَابٌ','baabun','pintu'],['بَيْتٌ','baitun','rumah'],['قَلَمٌ','qalamun','pen'],['كِتَابٌ','kitaabun','buku'],['نُورٌ','nuurun','cahaya'],['سَلَامٌ','salaamun','sejahtera'],['هَذَا كِتَابٌ','haazaa kitaabun','Ini sebuah buku'],['هَذَا قَلَمٌ','haazaa qalamun','Ini sebatang pen']];q=arr.map(x=>{let opts=shuffle([x[2],...arr.filter(y=>y[2]!==x[2]).slice(0,3).map(y=>y[2])]);return {ar:x[0],audio:x[0],prompt:'Pilih maksud bacaan.',opts,correct:opts.indexOf(x[2])}})}
+if(n===10){writing();return}
+if(n===12){let syll=[['بَ','ba'],['بِ','bi'],['بُ','bu'],['تَ','ta'],['تِ','ti'],['تُ','tu'],['مَ','ma'],['مِ','mi'],['مُ','mu'],['سَ','sa'],['سِ','si'],['سُ','su'],['نَ','na'],['نِ','ni'],['نُ','nu']];q=shuffle(syll).map(x=>{let opts=shuffle([x[1],...shuffle(['ba','bi','bu','ta','ti','tu','ma','mi','mu','sa','si','su','na','ni','nu'].filter(v=>v!==x[1])).slice(0,3)]);return {ar:x[0],prompt:'Pilih bunyi suku kata yang betul.',opts,correct:opts.indexOf(x[1])}})}
+if(n===13){let words=[['بَابٌ','baabun','pintu'],['بَيْتٌ','baitun','rumah'],['قَلَمٌ','qalamun','pen'],['كِتَابٌ','kitaabun','buku'],['نُورٌ','nuurun','cahaya'],['سَلَامٌ','salaamun','sejahtera'],['مَدْرَسَةٌ','madrasatun','sekolah'],['مَاءٌ','maa-un','air'],['وَلَدٌ','waladun','budak lelaki'],['بِنْتٌ','bintun','budak perempuan']];q=shuffle(words).map(x=>{let opts=shuffle([x[2],...shuffle(words.filter(y=>y[2]!==x[2])).slice(0,3).map(y=>y[2])]);return {ar:x[0],prompt:'Baca perkataan dan pilih maksudnya.',opts,correct:opts.indexOf(x[2])}})}
+quiz(units[n][0],q,units[n][1]);}
+function writing(){let area=$('ifWork'),idx=0;$('ifHome').style.display='none';area.style.display='block';function draw(){let l=letters[idx];area.innerHTML=`<div class="fcard"><h3>✍️ Menulis huruf · ${idx+1}/28</h3><div class="far">${l[0]}</div><p>${l[1]} · Awal: ${l[2]} · Tengah: ${l[3]} · Akhir: ${l[4]}</p><p class="fmuted">Jejak contoh dengan jari. Ini latihan motor tulisan, bukan pengesahan automatik ketepatan khat.</p><canvas id="ifCanvas" width="800" height="300"></canvas><button id="ifClear">Padam</button><button id="ifSound">Dengar</button><button id="ifPrev" ${idx===0?'disabled':''}>Sebelumnya</button><button id="ifNextW">${idx===27?'Selesai':'Seterusnya'}</button><button id="ifBackW">Kembali</button></div>`;let c=$('ifCanvas'),ctx=c.getContext('2d');ctx.font='190px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#d7e5d5';ctx.fillText(l[0],400,150);ctx.strokeStyle='#287348';ctx.lineWidth=9;ctx.lineCap='round';let down=false,last;function xy(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.onpointerdown=e=>{down=true;last=xy(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!down)return;let p=xy(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};c.onpointerup=()=>down=false;$('ifClear').onclick=draw;$('ifSound').onclick=()=>speak(l[0]);$('ifPrev').onclick=()=>{idx--;draw()};$('ifNextW').onclick=()=>{rec().writing[idx]=true;save();if(idx<27){idx++;draw()}else{save();alert('Latihan jejak 28 huruf direkodkan. Guru masih perlu menyemak bentuk tulisan sebelum mengesahkan penguasaan.');back()}};$('ifBackW').onclick=back}draw()}
+$('ifClose').onclick=()=>{root.style.display='none';if('speechSynthesis'in window)speechSynthesis.cancel()};window.IDMIFullIntervention={open(){root.style.display='block';$('ifWork').style.display='none';$('ifHome').style.display='block';render()},close(){root.style.display='none'}};
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='🎓 LALUAN LITERASI ARAB LENGKAP';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');window.IDMIFullIntervention.open()};drawer.insertBefore(b,drawer.children[3]||null)}
+})();
+</script>
+
+
+<style>
+#idmiTeacherCheck{position:fixed;inset:0;z-index:8700;background:#f2f7f1;color:#203b2b;display:none;overflow:auto;padding:14px;font-family:system-ui,sans-serif}
+#idmiTeacherCheck .tc-wrap{max-width:850px;margin:auto}#idmiTeacherCheck .tc-card{background:#fff;border:1px solid #d7e5d5;border-radius:15px;padding:14px;margin:10px 0}
+#idmiTeacherCheck label{display:block;font-weight:650;margin:12px 0 5px}#idmiTeacherCheck select,#idmiTeacherCheck textarea,#idmiTeacherCheck input{width:100%;padding:10px;border:1px solid #b9cbb9;border-radius:9px;font:inherit;color:#203b2b;background:#fff}
+#idmiTeacherCheck button{border:0;border-radius:10px;padding:11px 14px;margin:4px;background:#287348;color:white;font-weight:650}
+#idmiTeacherCheck .tc-muted{color:#637568;font-size:13px}
+</style>
+<div id="idmiTeacherCheck"><div class="tc-wrap"><div class="tc-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>🧑‍🏫 PENILAIAN GURU · BACAAN & TULISAN</b><button id="tcClose">Tutup ✕</button></div><p class="tc-muted">Penilaian ini melengkapkan latihan kendiri. Guru mendengar bacaan dan melihat tulisan murid sebelum mengesahkan penguasaan.</p><p id="tcStudent" class="tc-muted"></p></div><div class="tc-card"><label for="tcSkill">Kemahiran dinilai</label><select id="tcSkill"><option>Kenal dan bezakan huruf</option><option>Sebut bunyi huruf dan makhraj</option><option>Kenal dan sebut baris</option><option>Cantum bunyi dan suku kata</option><option>Baca perkataan</option><option>Baca frasa dan ayat</option><option>Tulis huruf tunggal</option><option>Tulis bentuk awal, tengah dan akhir</option><option>Sambung dan salin perkataan</option><option>Salin ayat mudah</option></select>
+<label for="tcResult">Keputusan pemerhatian guru</label><select id="tcResult"><option value="belum">Belum dinilai</option><option value="bimbing">Belum menguasai – perlu bimbingan</option><option value="berkembang">Sedang berkembang – perlu latihan</option><option value="kuasai">Menguasai – boleh teruskan</option></select>
+<label for="tcEvidence">Bukti / catatan pemerhatian</label><textarea id="tcEvidence" rows="3" placeholder="Contoh: Keliru antara س dan ص; perlu latihan dengar dan sebut."></textarea>
+<label for="tcNext">Tindakan susulan</label><textarea id="tcNext" rows="2" placeholder="Contoh: Ulang latihan beza bunyi س / ص selama 5 minit."></textarea>
+<button id="tcSave">Simpan penilaian</button><span id="tcMsg" class="tc-muted" aria-live="polite"></span></div><div class="tc-card"><b>Rekod penilaian murid ini</b><div id="tcRecords" class="tc-muted">Belum ada penilaian guru.</div><button id="tcExport">Muat turun rekod CSV</button></div></div></div>
+<script>
+(()=>{'use strict';
+const root=document.getElementById('idmiTeacherCheck');if(!root)return;
+const $=id=>document.getElementById(id),KEY='idmi_teacher_assessment_v1';
+const student=()=>window.activeStudentCode||window.activeTaskContext?.studentCode||'peranti';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+const records=()=>store[student()]||(store[student()]=[]);
+function render(){ $('tcStudent').textContent='Kod murid/peranti: '+student();let a=records();$('tcRecords').innerHTML=a.length?a.slice().reverse().map((r,i)=>`<div style="border-top:1px solid #e5eee5;padding:9px 0"><b>${r.skill}</b><br>${r.result}<br><span>${r.date}</span><p>${r.evidence||'Tiada catatan'}</p><p><b>Susulan:</b> ${r.next||'Belum ditetapkan'}</p></div>`).join(''):'Belum ada penilaian guru.';}
+function open(){root.style.display='block';render();planLoad()}
+$('tcClose').onclick=()=>root.style.display='none';
+$('tcSave').onclick=()=>{let rec={skill:$('tcSkill').value,result:$('tcResult').selectedOptions[0].textContent,date:new Date().toLocaleString('ms-MY'),evidence:$('tcEvidence').value.trim(),next:$('tcNext').value.trim()};records().push(rec);try{localStorage.setItem(KEY,JSON.stringify(store));$('tcMsg').textContent='Penilaian disimpan pada peranti.';$('tcEvidence').value='';$('tcNext').value='';render()}catch(e){$('tcMsg').textContent='Storan penuh. Eksport atau buat sandaran dahulu.'}};
+$('tcExport').onclick=()=>{let rows=[['Kod murid','Kemahiran','Keputusan','Tarikh','Bukti','Tindakan susulan'],...records().map(r=>[student(),r.skill,r.result,r.date,r.evidence,r.next])];let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='penilaian_guru_'+student()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+window.IDMITeacherAssessment={open,close(){root.style.display='none'}};
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='🧑‍🏫 PENILAIAN GURU BACAAN & TULISAN';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');open()};drawer.insertBefore(b,drawer.children[4]||null)}
+})();
+</script>
+
+
+<style>
+#idmiLiteracyReport{position:fixed;inset:0;z-index:8800;background:#f2f7f1;color:#203b2b;display:none;overflow:auto;padding:14px;font-family:system-ui,sans-serif}
+#idmiLiteracyReport .lr-wrap{max-width:980px;margin:auto}#idmiLiteracyReport .lr-card{background:#fff;border:1px solid #d7e5d5;border-radius:15px;padding:14px;margin:10px 0}
+#idmiLiteracyReport button,#idmiLiteracyReport select{border:0;border-radius:9px;padding:10px 13px;margin:4px;background:#287348;color:white;font-weight:650}#idmiLiteracyReport select{background:#fff;color:#203b2b;border:1px solid #b9cbb9}#idmiLiteracyReport .lr-muted{color:#637568;font-size:13px}#idmiLiteracyReport .lr-row{border-top:1px solid #e5eee5;padding:10px 0}#idmiLiteracyReport .lr-pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e7f2e7;margin:2px;font-size:12px}
+</style>
+<div id="idmiLiteracyReport"><div class="lr-wrap">
+ <div class="lr-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>📊 LAPORAN INTERVENSI LITERASI ARAB</b><button id="lrClose">Tutup ✕</button></div><p class="lr-muted">Gabungan rekod latihan Akademi Hijaiyah dan penilaian guru pada peranti ini. Pilih murid untuk melihat kemajuan dan tindakan susulan.</p><label for="lrStudent">Pilih kod murid</label><select id="lrStudent"></select><button id="lrRefresh">Kemas kini</button><button id="lrExport">Eksport laporan CSV</button><p id="lrScope" class="lr-muted"></p></div>
+ <div class="lr-card"><b>Ringkasan kemajuan</b><div id="lrSummary"></div></div>
+ <div class="lr-card"><b>Diagnostik dan modul latihan</b><div id="lrLearning"></div></div>
+ <div class="lr-card"><b>Penilaian guru dan intervensi susulan</b><div id="lrTeacher"></div></div>
+ <div class="lr-card"><b>Cadangan tindakan seterusnya</b><div id="lrNext"></div></div>
+ <div class="lr-card" id="lrPlanCard"><b>🧭 Pelan Intervensi Individu (PII)</b><p class="lr-muted">Guru tetapkan sasaran berdasarkan pemerhatian dan diagnostik. Cadangan sistem ialah panduan, bukan pengesahan automatik.</p><label>Kemahiran sasaran</label><select id="lrPlanSkill"><option>Kenal dan bezakan huruf hijaiyah</option><option>Bentuk huruf awal, tengah dan akhir</option><option>Baris fathah, kasrah dan dammah</option><option>Bunyi huruf dan makhraj</option><option>Cantum bunyi dan suku kata</option><option>Baca perkataan</option><option>Baca frasa dan ayat</option><option>Tulis dan sambung huruf</option></select><label>Tahap semasa / bukti awal</label><textarea id="lrPlanBaseline" rows="2" style="display:block;width:100%;padding:9px;border:1px solid #b9cbb9;border-radius:8px" placeholder="Contoh: Kenal 9/28 huruf; keliru ب ت ث"></textarea><label>Sasaran boleh ukur</label><textarea id="lrPlanTarget" rows="2" style="display:block;width:100%;padding:9px;border:1px solid #b9cbb9;border-radius:8px" placeholder="Contoh: Kenal dan sebut sekurang-kurangnya 24/28 huruf dengan betul"></textarea><label>Tempoh</label><select id="lrPlanDuration"><option>1 minggu</option><option selected>2 minggu</option><option>3 minggu</option><option>4 minggu</option></select><label>Kekerapan</label><select id="lrPlanFrequency"><option>10 minit setiap hari</option><option selected>15 minit · 3 kali seminggu</option><option>20 minit · 2 kali seminggu</option><option>30 minit · 1 kali seminggu</option></select><label>Aktiviti / bahan intervensi</label><textarea id="lrPlanActivity" rows="3" style="display:block;width:100%;padding:9px;border:1px solid #b9cbb9;border-radius:8px" placeholder="Kad imbas huruf, audio model sebutan, padanan huruf-bunyi, latihan menulis..."></textarea><label>Kaedah penilaian semula</label><textarea id="lrPlanMeasure" rows="2" style="display:block;width:100%;padding:9px;border:1px solid #b9cbb9;border-radius:8px" placeholder="Ujian individu: tunjuk huruf rawak, murid sebut bunyi dan tulis semula"></textarea><button id="lrPlanSave" type="button">Simpan PII</button><button id="lrPlanPrint" type="button">Cetak / Simpan PDF</button><div id="lrPlanStatus" class="lr-muted" aria-live="polite"></div><div id="lrPlanSaved"></div></div>
+ </div></div>
+<script>
+(()=>{'use strict';
+const root=document.getElementById('idmiLiteracyReport');if(!root)return;const $=id=>document.getElementById(id);
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
+const getStudents=()=>{let a=[];try{let d=JSON.parse(localStorage.getItem('ma_school_demo')||'{}');a=(d.users||[]).filter(x=>x.role==='student'||x.type==='student'||x.code).map(x=>({code:x.code,name:x.name||x.full_name||x.code}));}catch{};let l=read('idmi_literasi_lengkap_v1'),t=read('idmi_teacher_assessment_v1');[...Object.keys(l),...Object.keys(t)].forEach(code=>{if(code!=='peranti'&&!a.some(x=>x.code===code))a.push({code,name:code})});if(!a.length)a.push({code:window.activeStudentCode||'peranti',name:window.activeStudentCode||'Peranti ini'});return a};
+const selected=()=> $('lrStudent').value||'peranti';
+function render(){let code=selected(),l=read('idmi_literasi_lengkap_v1')[code]||{},t=read('idmi_teacher_assessment_v1')[code]||[],units=['Diagnostik awal','Kenal 28 huruf','Bentuk huruf bersambung','Baris pendek','Bunyi dan makhraj','Baris panjang','Sukun dan tasydid','Tanwin','Cantum dan baca perkataan','Baca frasa dan ayat','Menulis dan menyalin','Penilaian penguasaan','Gabung bunyi suku kata','Baca perkataan berperingkat'];
+let done=Object.keys(l.done||{}).filter(k=>l.done[k]).length,attempts=Object.values(l.attempts||{}).reduce((a,b)=>a+(Number(b)||0),0),diag=l.diagnostic;
+$('lrScope').textContent='Kod: '+code+' · Sumber: storan tempatan peranti ini. Rekod pada telefon lain tidak dipaparkan jika belum disegerakkan.';
+$('lrSummary').innerHTML=`<div class="lr-row"><b>${done}/${units.length}</b> modul ditandakan lulus · <b>${attempts}</b> item latihan direkod · <b>${t.length}</b> penilaian guru</div><div class="lr-row">${diag?'Diagnostik terakhir: '+safe(new Date(diag.date).toLocaleString('ms-MY')):'Belum ada diagnostik'}</div>`;
+let learning=units.map((u,i)=>`<div class="lr-row"><b>${i+1}. ${safe(u)}</b> <span class="lr-pill">${l.done?.[i]?'Lulus':'Belum lulus'}</span><span class="lr-muted">Percubaan direkod: ${Number(l.attempts?.[i]||0)}</span></div>`).join('');
+if(diag?.summary?.length)learning+='<div class="lr-row"><b>Keputusan diagnostik</b>'+diag.summary.map(x=>`<div>${safe(x.name)}: ${x.correct}/${x.total} (${x.pct}%)</div>`).join('')+'</div>';
+$('lrLearning').innerHTML=learning;
+$('lrTeacher').innerHTML=t.length?t.slice().reverse().map(r=>`<div class="lr-row"><b>${safe(r.skill)}</b><br><span class="lr-pill">${safe(r.result)}</span><div class="lr-muted">${safe(r.date)}</div><div>Bukti: ${safe(r.evidence||'Tiada catatan')}</div><div><b>Susulan:</b> ${safe(r.next||'Belum ditetapkan')}</div></div>`).join(''):'Belum ada penilaian guru untuk murid ini.';
+let weak=(diag?.summary||[]).filter(x=>Number(x.pct)<80).map(x=>x.name),pending=t.filter(x=>String(x.result||'').toLowerCase().includes('belum')||String(x.result||'').toLowerCase().includes('bimbing'));
+let next=[];if(!diag)next.push('Jalankan diagnostik awal.');if(weak.length)next.push('Ulang ajar dan beri latihan khusus: '+weak.join(', ')+'.');if(pending.length)next.push('Laksanakan tindakan susulan yang dicatat guru dan buat penilaian semula.');if(!l.done||done<units.length)next.push('Teruskan modul yang belum lulus; jangan anggap latihan jejak sebagai pengesahan tulisan.');if(!next.length)next.push('Teruskan bacaan dan penulisan aras seterusnya. Guru perlu sahkan bacaan lisan dan tulisan secara langsung.');$('lrNext').innerHTML='<ul>'+next.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>';
+}
+function open(){let a=getStudents(),sel=window.activeStudentCode||a[0]?.code||'peranti';$('lrStudent').innerHTML=a.map(x=>`<option value="${safe(x.code)}">${safe(x.name)} (${safe(x.code)})</option>`).join('');if(a.some(x=>x.code===sel))$('lrStudent').value=sel;root.style.display='block';render()}
+$('lrClose').onclick=()=>root.style.display='none';$('lrRefresh').onclick=render;$('lrStudent').onchange=()=>{render();planLoad()};
+$('lrExport').onclick=()=>{let c=selected(),l=read('idmi_literasi_lengkap_v1')[c]||{},t=read('idmi_teacher_assessment_v1')[c]||[],rows=[['Kod murid','Jenis rekod','Kemahiran/modul','Keputusan','Bukti/catatan','Tindakan susulan']];Object.entries(l.done||{}).forEach(([i,v])=>rows.push([c,'Latihan',`Modul ${Number(i)+1}`,v?'Lulus':'Belum lulus','','']));(l.diagnostic?.summary||[]).forEach(x=>rows.push([c,'Diagnostik',x.name,`${x.correct}/${x.total} (${x.pct}%)`,'','']));t.forEach(x=>rows.push([c,'Penilaian guru',x.skill,x.result,x.evidence,x.next]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='laporan_intervensi_'+c+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+const planKey='idmi_literacy_intervention_plans_v1';
+const planRead=()=>{try{return JSON.parse(localStorage.getItem(planKey)||'{}')}catch{return {}}};
+function planLoad(){let plan=planRead()[selected()];if(!plan){$('lrPlanBaseline').value='';$('lrPlanTarget').value='';$('lrPlanActivity').value='';$('lrPlanMeasure').value='';$('lrPlanSaved').textContent='Belum ada pelan disimpan untuk murid ini.';return} $('lrPlanSkill').value=plan.skill||$('lrPlanSkill').options[0].value;$('lrPlanBaseline').value=plan.baseline||'';$('lrPlanTarget').value=plan.target||'';$('lrPlanDuration').value=plan.duration||'2 minggu';$('lrPlanFrequency').value=plan.frequency||'15 minit · 3 kali seminggu';$('lrPlanActivity').value=plan.activity||'';$('lrPlanMeasure').value=plan.measure||'';$('lrPlanSaved').textContent='Pelan terakhir disimpan: '+(plan.savedAt||'');}
+$('lrPlanSave').onclick=()=>{let code=selected(),v={skill:$('lrPlanSkill').value,baseline:$('lrPlanBaseline').value.trim(),target:$('lrPlanTarget').value.trim(),duration:$('lrPlanDuration').value,frequency:$('lrPlanFrequency').value,activity:$('lrPlanActivity').value.trim(),measure:$('lrPlanMeasure').value.trim(),savedAt:new Date().toLocaleString('ms-MY')};if(!v.baseline||!v.target||!v.activity||!v.measure){$('lrPlanStatus').textContent='Lengkapkan bukti awal, sasaran, aktiviti dan penilaian semula dahulu.';return}let all=planRead();all[code]=v;localStorage.setItem(planKey,JSON.stringify(all));$('lrPlanStatus').textContent='PII berjaya disimpan pada peranti ini untuk '+code+'.';planLoad();};
+$('lrPlanPrint').onclick=()=>{let v=planRead()[selected()];if(!v){$('lrPlanStatus').textContent='Simpan PII sebelum cetak.';return}let w=window.open('','_blank');if(!w){$('lrPlanStatus').textContent='Pelayar menyekat tetingkap cetakan. Benarkan pop-up untuk cetak.';return}let esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));w.document.write('<!doctype html><html lang="ms"><meta charset="utf-8"><title>Pelan Intervensi Individu</title><style>body{font:15px Arial,sans-serif;max-width:800px;margin:30px auto;line-height:1.5;color:#17251c}h1{font-size:22px}section{border:1px solid #aaa;padding:12px;margin:10px 0}b{display:block;margin-bottom:4px}</style><h1>PELAN INTERVENSI INDIVIDU · LITERASI ARAB</h1><p>Kod murid: '+esc(selected())+' · Tarikh: '+esc(v.savedAt)+'</p>'+[['Kemahiran sasaran',v.skill],['Tahap semasa / bukti awal',v.baseline],['Sasaran',v.target],['Tempoh',v.duration],['Kekerapan',v.frequency],['Aktiviti / bahan',v.activity],['Penilaian semula',v.measure]].map(x=>'<section><b>'+esc(x[0])+'</b>'+esc(x[1])+'</section>').join('')+'<p>Disediakan oleh: ____________________　Tarikh semakan: ______________</p><script>window.onload=()=>window.print()<\/script></html>');w.document.close()};
+window.IDMILiteracyReport={open,close(){root.style.display='none'}};
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='📊 LAPORAN INTERVENSI LITERASI';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');open()};drawer.insertBefore(b,drawer.children[5]||null)}
+})();
+</script>
+
+
+<script>
+(()=>{'use strict';
+const KEY='idmi_auto_intervention_v1';
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const student=()=>window.activeStudentCode||window.activeTaskContext?.studentCode||'peranti';
+const root=document.createElement('section');root.id='idmiAutoIntervention';root.style.cssText='position:fixed;inset:0;z-index:9900;background:#f2f7f1;color:#183b2b;display:none;overflow:auto;padding:14px;font-family:system-ui,sans-serif';
+root.innerHTML=`<div style="max-width:900px;margin:auto"><header style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:14px;border-radius:14px"><div><b>🧠 IDMI · PENGESAN & INTERVENSI AUTOMATIK · V1.10.62</b><div style="font-size:13px;color:#627568">Analisis rekod diagnostik sebenar dan cadangan latihan pemulihan.</div></div><button id="iaClose">Tutup ✕</button></header><div id="iaBody"></div></div>`;
+document.body.appendChild(root);
+const css=document.createElement('style');css.textContent='#idmiAutoIntervention button{border:0;border-radius:9px;padding:10px 13px;margin:4px;background:#287348;color:white;font-weight:650}#idmiAutoIntervention .ia-card{background:white;border:1px solid #d7e5d5;border-radius:14px;padding:14px;margin:10px 0}#idmiAutoIntervention .ia-muted{color:#627568;font-size:13px}#idmiAutoIntervention .ia-bar{height:9px;background:#e6eee6;border-radius:9px;overflow:hidden}#idmiAutoIntervention .ia-bar span{display:block;height:100%;background:#299b62}#idmiAutoIntervention .ia-choice{display:block;width:100%;text-align:center;background:#edf5ee;color:#173c2a;border:1px solid #c9ddce}';document.head.appendChild(css);
+const body=()=>document.getElementById('iaBody');
+function getStudents(){let d=read('ma_school_demo'),a=(d.users||[]).filter(x=>x.role==='student').map(x=>({code:x.code,name:x.name||x.code}));let l=read('idmi_literasi_lengkap_v1'),h=read('idmi_hijaiyah_progress_v1');[...Object.keys(l),...Object.keys(h)].forEach(c=>{if(c!=='peranti'&&!a.some(x=>x.code===c))a.push({code:c,name:c})});if(!a.length)a=[{code:student(),name:student()}];return a}
+let selected=student(),activeQuestion=null;
+function analyse(code){let literacy=read('idmi_literasi_lengkap_v1')[code]||{},hij=read('idmi_hijaiyah_progress_v1')[code]||{},lab=read('idmi_letter_mastery_v1')[code]||{},diag=literacy.diagnostic,signals=[];
+if(!diag && !Object.keys(hij.scores||{}).length && !Object.keys(lab.items||{}).length){signals.push({id:'diagnostic',name:'Ujian diagnostik belum dibuat',why:'Belum ada bukti asas untuk menentukan tahap murid.',priority:1,activities:['Jalankan saringan kenal huruf, baris, bunyi dan bacaan.']});}
+// V1.10.62: sambungkan rekod sebenar Makmal Diagnostik (KEY idmi_letter_mastery_v1)
+// kepada pengesan intervensi. Kadar di bawah 80% selepas sekurang-kurangnya 2 cubaan menjadi sasaran.
+const labGroups={letters:{id:'letters',name:'Pengecaman huruf'},harakat:{id:'harakat',name:'Pengecaman baris'},forms:{id:'letters',name:'Bentuk huruf'}};
+const labWeak={};Object.entries(lab.items||{}).forEach(([key,v])=>{let [kind,...rest]=key.split(':'),g=labGroups[kind];if(!g||Number(v.total)<2)return;let pct=Math.round(Number(v.correct||0)/Number(v.total)*100);if(pct>=80)return;let k=g.id;if(!labWeak[k])labWeak[k]={id:k,name:g.name,items:[],priority:0};labWeak[k].items.push(rest.join(':')+' '+(v.correct||0)+'/'+v.total+' ('+pct+'%)');labWeak[k].priority=Math.max(labWeak[k].priority,100-pct)});
+Object.values(labWeak).forEach(x=>signals.push({...x,why:'Rekod Makmal Diagnostik: '+x.items.join('; '),activities:[]}));
+if((lab.oralHistory||[]).length){let recent=lab.oralHistory.slice(-20),bad=recent.filter(x=>x.matched===false).length;if(bad)signals.push({id:'sounds',name:'Semakan sebutan suara',why:`${bad} daripada ${recent.length} rekod suara terkini tidak sepadan dengan teks sasaran. Ini bukan skor makhraj.`,priority:Math.min(90,40+bad*3),activities:[]})}
+(diag?.summary||[]).forEach(x=>{if(Number(x.pct)<80){let n=String(x.name||'').toLowerCase(),id=n.includes('huruf')?'letters':n.includes('baris')?'harakat':n.includes('bunyi')||n.includes('suku')?'sounds':n.includes('baca')||n.includes('perkataan')?'reading':'foundation';signals.push({id,name:x.name,why:`Diagnostik ${x.correct}/${x.total} (${x.pct}%).`,priority:100-Number(x.pct),activities:[]})}});
+const stageNames=['Kenal 28 huruf','Kenal baris asas','Bunyi huruf + baris','Tanwin','Sukun dan tasydid','Cantum dan baca perkataan','Baca frasa dan ayat mudah'];
+Object.entries(hij.scores||{}).forEach(([i,v])=>{if(Number(v.pct)<80)signals.push({id:Number(i)===0?'letters':Number(i)===1?'harakat':Number(i)<=4?'sounds':Number(i)===5?'reading':'sentences',name:stageNames[Number(i)]||`Tahap ${Number(i)+1}`,why:`Latihan tahap mencatat ${v.score}/${v.total} (${v.pct}%).`,priority:100-Number(v.pct),activities:[]})});
+Object.entries(literacy.scores||{}).forEach(([i,v])=>{if(v&&Number(v.pct)<80)signals.push({id:'reading',name:`Modul literasi ${Number(i)+1}`,why:`Skor latihan ${v.pct}%.`,priority:100-Number(v.pct),activities:[]})});
+let merged=[];signals.forEach(s=>{let old=merged.find(x=>x.id===s.id);if(old){old.why+=' '+s.why;old.priority=Math.max(old.priority,s.priority);if(!old.name.includes(s.name))old.name+='; '+s.name}else merged.push({...s})});
+if(!merged.length)merged.push({id:'enrichment',name:'Pengukuhan dan pengayaan',why:'Tiada kelemahan di bawah 80% direkodkan. Ini bukan bukti automatik bahawa semua kemahiran lisan dan tulisan telah dikuasai.',priority:1,activities:[]});
+return {literacy,hij,signals:merged.sort((a,b)=>b.priority-a.priority)};
+}
+const drills={
+letters:[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kha'],['د','Dal'],['ذ','Dzal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sad'],['ض','Dad'],['ط','To'],['ظ','Zo'],['ع','Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['ه','Ha'],['و','Wau'],['ي','Ya']],
+harakat:[['بَ','Fathah'],['بِ','Kasrah'],['بُ','Dammah'],['تَ','Fathah'],['تِ','Kasrah'],['تُ','Dammah'],['مَ','Fathah'],['مِ','Kasrah'],['مُ','Dammah']],
+sounds:[['بَ','ba'],['بِ','bi'],['بُ','bu'],['تَ','ta'],['تِ','ti'],['تُ','tu'],['سَ','sa'],['سِ','si'],['سُ','su'],['مَ','ma'],['مِ','mi'],['مُ','mu']],
+reading:[['بَابٌ','baabun · pintu'],['بَيْتٌ','baitun · rumah'],['قَلَمٌ','qalamun · pen'],['كِتَابٌ','kitaabun · buku']],
+sentences:[['هَذَا كِتَابٌ','haazaa kitaabun · ini sebuah buku'],['هَذَا قَلَمٌ','haazaa qalamun · ini sebatang pen'],['هَذِهِ مَدْرَسَةٌ','haazihi madrasatun · ini sebuah sekolah']]
+};
+function shuffleCopy(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function buildQuestions(id){let bank=drills[id]||drills.letters;return shuffleCopy(bank).slice(0,Math.min(10,bank.length)).map(row=>{let ar=row[0],correct=row[1],distractors=shuffleCopy(bank.filter(x=>x[1]!==correct).map(x=>x[1])).slice(0,2);let opts=shuffleCopy([correct,...distractors]);return {ar,correct,opts}})}
+function draw(){let a=analyse(selected),plans=read(KEY),saved=plans[selected]||{},names={diagnostic:'Diagnostik asas',letters:'Pengecaman huruf',harakat:'Pengecaman baris',sounds:'Bunyi huruf dan suku kata',reading:'Bacaan perkataan',sentences:'Bacaan frasa dan ayat',enrichment:'Pengukuhan'};
+body().innerHTML=`<div class="ia-card"><b>Murid: ${esc(selected)}</b><p class="ia-muted">Pengesanan dibuat daripada rekod yang wujud pada peranti ini. Jika murid belum membuat latihan, sistem tidak mereka-reka kelemahan.</p><label>Pilih murid</label><select id="iaStudent" style="width:100%;padding:10px;border:1px solid #cbd9cd;border-radius:9px">${getStudents().map(s=>`<option value="${esc(s.code)}" ${s.code===selected?'selected':''}>${esc(s.name)} · ${esc(s.code)}</option>`).join('')}</select><button id="iaRefresh">Analisis semula</button></div>
+<div class="ia-card"><h3>Keputusan pengesanan automatik</h3>${a.signals.map((s,i)=>`<div style="padding:10px 0;border-bottom:1px solid #e6eee6"><b>${i+1}. ${esc(names[s.id]||s.name)}</b><div>${esc(s.name)}</div><div class="ia-muted">${esc(s.why)}</div></div>`).join('')}<p class="ia-muted">Ambang saringan: bawah 80% akan dicadangkan untuk pengukuhan. Sistem ini belum mengesahkan makhraj lisan atau mutu tulisan.</p></div>
+<div class="ia-card"><h3>Pelan intervensi yang dijana</h3>${a.signals.map(s=>`<p><b>${esc(names[s.id]||s.name)}</b><br><span class="ia-muted">${esc(s.id==='diagnostic'?'Langkah pertama: jalankan diagnostik asas.':s.id==='letters'?'Ulang pengecaman bentuk dan nama huruf secara rawak.':s.id==='harakat'?'Bezakan fathah, kasrah dan dammah pada huruf yang sama.':s.id==='sounds'?'Dengar model bunyi, padankan bunyi dan ulang sebut bersama guru.':s.id==='reading'?'Bina bacaan suku kata kepada perkataan mudah secara bertahap.':s.id==='sentences'?'Baca frasa pendek sebelum beralih kepada ayat.':'Teruskan latihan pengayaan dan penilaian lisan guru.')}</span></p>`).join('')}<button id="iaStart">Mulakan latihan pemulihan automatik</button><button id="iaSave">Simpan pelan automatik</button><div id="iaStatus" class="ia-muted"></div></div><div class="ia-card" id="iaDrill" style="display:none"></div>`;
+document.getElementById('iaStudent').onchange=e=>{selected=e.target.value;draw()};document.getElementById('iaRefresh').onclick=draw;
+document.getElementById('iaSave').onclick=()=>{let p=read(KEY);p[selected]={generatedAt:new Date().toISOString(),signals:a.signals,source:'rekod tempatan'};localStorage.setItem(KEY,JSON.stringify(p));document.getElementById('iaStatus').textContent='Pelan automatik disimpan untuk '+selected+'.'};
+document.getElementById('iaStart').onclick=()=>startDrill(a.signals.find(s=>s.id!=='diagnostic')?.id||'letters');
+}
+function startDrill(id){let qs=buildQuestions(id),i=0,score=0,box=document.getElementById('iaDrill');box.style.display='block';function show(){if(i>=qs.length){let pct=Math.round(score/qs.length*100),rec=read(KEY),p=rec[selected]||{};p.lastPractice={skill:id,score,total:qs.length,pct,at:new Date().toISOString()};p.history=p.history||[];p.history.push(p.lastPractice);p.history=p.history.slice(-50);rec[selected]=p;localStorage.setItem(KEY,JSON.stringify(rec));box.innerHTML=`<h3>Latihan selesai</h3><h2>${score}/${qs.length} · ${pct}%</h2><p>${pct>=80?'Bagus. Ulang semakan selepas latihan untuk mengesahkan kemajuan.':'Belum mencapai 80%. Ulang latihan dan minta bimbingan guru.'}</p><button id="iaAgain">Ulang latihan</button>`;document.getElementById('iaAgain').onclick=()=>startDrill(id);return}let q=qs[i];box.innerHTML=`<div class="ia-muted">Latihan ${i+1}/${qs.length} · ${esc(id)}</div><div style="font-size:46px;text-align:center;direction:rtl;padding:12px">${esc(q.ar)}</div><p>Pilih padanan yang betul. Sebut dahulu bunyi atau bacaan sebelum memilih.</p><button id="iaSpeak" type="button" style="background:#426b91">🔊 Dengar sebutan (jika suara Arab tersedia)</button>${q.opts.map((o,n)=>`<button class="ia-choice" data-i="${n}">${esc(o)}</button>`).join('')}<p id="iaFb" class="ia-muted">Jawab satu pilihan.</p><button id="iaNext" disabled>Seterusnya</button>`;let speak=document.getElementById('iaSpeak');if(speak)speak.onclick=()=>{if(!('speechSynthesis' in window)){document.getElementById('iaFb').textContent='Pelayar ini tidak menyediakan suara automatik.';return}let u=new SpeechSynthesisUtterance(q.ar);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u)};let answered=false;box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=q.opts[Number(b.dataset.i)]===q.correct;if(ok)score++;box.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);document.getElementById('iaFb').textContent=ok?'Betul.':'Belum tepat. Jawapan: '+q.correct;document.getElementById('iaNext').disabled=false});document.getElementById('iaNext').onclick=()=>{i++;show()}}show()}
+document.getElementById('iaClose').onclick=()=>root.style.display='none';
+function open(){selected=student();root.style.display='block';draw()}
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='🧠 PENGESAN INTERVENSI AUTOMATIK';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');open()};drawer.appendChild(b)}
+window.IDMIAutoIntervention={open,analyse,version:'1.10.62'};
+})();
+
+</script>
+<script>
+// V1.10.53 — butang sisi PdP dan Khidmat Guru berasingan
+(function(){
+ const drawer=document.getElementById('idmiSideDrawer');
+ const shade=document.getElementById('idmiDrawerShade');
+ const pdpButton=document.getElementById('idmiDrawerTab');
+ const serviceButton=document.getElementById('idmiTeacherServicesTab');
+ const panes=[...document.querySelectorAll('[data-drawer-pane]')];
+ function showPane(name){panes.forEach(p=>{const active=p.dataset.drawerPane===name;p.hidden=!active;p.classList.toggle('active',active);});}
+ function openPane(name){showPane(name);drawer?.classList.add('open');shade?.classList.add('show');pdpButton?.setAttribute('aria-expanded','true');}
+ pdpButton?.addEventListener('click',()=>showPane('pdp'));
+ serviceButton?.addEventListener('click',()=>openPane('khidmat'));
+ showPane('pdp');
+})();
+</script>
+
+<script>
+// V1.10.55 — asingkan kandungan PdP dan Khidmat Guru sepenuhnya.
+(function(){
+  const drawer=document.getElementById('idmiSideDrawer');
+  const pdpPane=drawer?.querySelector('[data-drawer-pane="pdp"]');
+  const khidmatPane=drawer?.querySelector('[data-drawer-pane="khidmat"]');
+  const pdpTab=document.getElementById('idmiDrawerTab');
+  const serviceTab=document.getElementById('idmiTeacherServicesTab');
+  const shade=document.getElementById('idmiDrawerShade');
+  if(!drawer||!pdpPane||!khidmatPane||!pdpTab||!serviceTab)return;
+
+  // Semua pautan/modul yang ditambah oleh skrip lama dipindahkan ke panel PdP.
+  const brand=drawer.querySelector('.idmiDrawerBrand');
+  const loose=[...drawer.children].filter(el=>el!==brand && !el.matches('[data-drawer-pane]'));
+  const hint=pdpPane.querySelector('.idmiDrawerHint');
+  loose.forEach(el=>pdpPane.insertBefore(el,hint||null));
+
+  function show(name){
+    pdpPane.hidden=name!=='pdp';
+    khidmatPane.hidden=name!=='khidmat';
+    pdpPane.classList.toggle('active',name==='pdp');
+    khidmatPane.classList.toggle('active',name==='khidmat');
+  }
+  function open(name){
+    show(name);drawer.classList.add('open');shade?.classList.add('show');
+    pdpTab.setAttribute('aria-expanded','true');
+  }
+  // Tangkap tab hijau lebih awal supaya ia sentiasa membuka PdP,
+  // termasuk ketika panel Khidmat Guru sedang terbuka.
+  pdpTab.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();open('pdp')},true);
+  serviceTab.addEventListener('click',function(){open('khidmat')},true);
+  show('pdp');
+})();
+</script>
+
+
+<style>
+#idmiLetterLab{position:fixed;inset:0;z-index:9900;display:none;overflow:auto;background:#f1f7f0;color:#173b2b;padding:14px;font-family:system-ui,sans-serif}
+#idmiLetterLab .ll-wrap{max-width:850px;margin:auto}#idmiLetterLab .ll-card{background:#fff;border:1px solid #d6e6d5;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #153a2410}
+#idmiLetterLab button,#idmiLetterLab select{border:0;border-radius:10px;padding:11px 14px;margin:4px;font-weight:650}#idmiLetterLab button{background:#287348;color:white}#idmiLetterLab button:disabled{opacity:.45}#idmiLetterLab .ll-muted{color:#627568;font-size:13px}#idmiLetterLab .ll-ar{font-size:48px;text-align:center;direction:rtl;padding:12px}#idmiLetterLab .ll-choice{display:block;width:100%;background:#edf5ee;color:#173b2b;border:1px solid #c9ddce;text-align:center;font-size:18px}#idmiLetterLab .ll-bar{height:9px;background:#e4eee4;border-radius:10px;overflow:hidden}#idmiLetterLab .ll-bar span{display:block;height:100%;background:#299b62}#idmiLetterLab .ll-mic{display:block;width:100%;font-size:17px;background:#145f75;color:#fff;border-radius:14px;padding:14px;margin:10px 0}#idmiLetterLab .ll-mic.listening{background:#b42332;box-shadow:0 0 0 4px #f8c9ce}#idmiLetterLab .ll-voice-status{background:#eef6fb;border-radius:10px;padding:10px;font-size:13px;min-height:42px;line-height:1.5}
+</style>
+<div id="idmiLetterLab"><div class="ll-wrap"><div class="ll-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🔎 MAKMAL DIAGNOSTIK HURUF & BARIS</b><button id="llClose">Tutup ✕</button></div><p class="ll-muted">Ujian terperinci mengikut huruf. Murid boleh menyebut sasaran melalui mikrofon; pelayar menukar suara kepada teks Arab untuk semakan awal. Percubaan dan teks dikesan direkod; keputusan tidak dianggap skor makhraj atau 90% fonetik. Sistem merekod keputusan dan memilih latihan sasaran.</p><label for="llStudent">Murid</label><select id="llStudent" style="width:100%;background:#f5f8f4;border:1px solid #cbd9cd"></select><div id="llSummary"></div></div><div id="llHome"></div><div id="llWork" style="display:none"></div></div></div>
+<script>
+(()=>{'use strict';
+const root=document.getElementById('idmiLetterLab'),$=id=>document.getElementById(id),KEY='idmi_letter_mastery_v1';
+const letters=[['ا','Alif','ا','ـا','ـا'],['ب','Ba','بـ','ـبـ','ـب'],['ت','Ta','تـ','ـتـ','ـت'],['ث','Tsa','ثـ','ـثـ','ـث'],['ج','Jim','جـ','ـجـ','ـج'],['ح','Ha','حـ','ـحـ','ـح'],['خ','Kha','خـ','ـخـ','ـخ'],['د','Dal','د','ـد','ـد'],['ذ','Dzal','ذ','ـذ','ـذ'],['ر','Ra','ر','ـر','ـر'],['ز','Zai','ز','ـز','ـز'],['س','Sin','سـ','ـسـ','ـس'],['ش','Syin','شـ','ـشـ','ـش'],['ص','Sad','صـ','ـصـ','ـص'],['ض','Dad','ضـ','ـضـ','ـض'],['ط','Ta tebal','طـ','ـطـ','ـط'],['ظ','Za tebal','ظـ','ـظـ','ـظ'],['ع','Ain','عـ','ـعـ','ـع'],['غ','Ghain','غـ','ـغـ','ـغ'],['ف','Fa','فـ','ـفـ','ـف'],['ق','Qaf','قـ','ـقـ','ـق'],['ك','Kaf','كـ','ـكـ','ـك'],['ل','Lam','لـ','ـلـ','ـل'],['م','Mim','مـ','ـمـ','ـم'],['ن','Nun','نـ','ـنـ','ـن'],['ه','Ha','هـ','ـهـ','ـه'],['و','Wau','و','ـو','ـو'],['ي','Ya','يـ','ـيـ','ـي']];
+const harakat=[['بَ','ba','Fathah'],['بِ','bi','Kasrah'],['بُ','bu','Dammah'],['تَ','ta','Fathah'],['تِ','ti','Kasrah'],['تُ','tu','Dammah'],['مَ','ma','Fathah'],['مِ','mi','Kasrah'],['مُ','mu','Dammah'],['سَ','sa','Fathah'],['سِ','si','Kasrah'],['سُ','su','Dammah']];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function students(){let d=read('ma_school_demo'),a=(d.users||[]).filter(x=>x.role==='student').map(x=>({code:x.code,name:x.name||x.code}));let keys=Object.keys(read(KEY));keys.forEach(code=>{if(code!=='peranti'&&!a.some(x=>x.code===code))a.push({code,name:code})});if(window.activeStudentCode&&!a.some(x=>x.code===window.activeStudentCode))a.unshift({code:window.activeStudentCode,name:window.activeStudentCode});return a.length?a:[{code:'peranti',name:'Peranti ini (rekod demo)'}]}
+let selected='';const data=()=>{let d=read(KEY);return d[selected]||(d[selected]={items:{},history:[]})};function save(){let d=read(KEY);d[selected]=data();write(KEY,d)}
+function speak(t){if(!('speechSynthesis'in window))return;let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.78;speechSynthesis.cancel();speechSynthesis.speak(u)}
+// Pengecaman sebutan menggunakan Web Speech API pelayar. Padanan teks sahaja; bukan pengesahan AI, skor fonetik atau makhraj.
+let activeRecognition=null,voiceIsOn=false;
+const arabicLetterNames={
+'Alif':['الف','ألف','اليف'],'Ba':['باء','با'],'Ta':['تاء','تا'],'Tsa':['ثاء','ثا'],'Jim':['جيم'],'Ha':['حاء'],'Kha':['خاء'],'Dal':['دال'],'Dzal':['ذال'],'Ra':['راء'],'Zai':['زاي','زاء'],'Sin':['سين'],'Syin':['شين'],'Sad':['صاد'],'Dad':['ضاد'],'Ta tebal':['طاء'],'Za tebal':['ظاء'],'Ain':['عين'],'Ghain':['غين'],'Fa':['فاء'],'Qaf':['قاف'],'Kaf':['كاف'],'Lam':['لام'],'Mim':['ميم'],'Nun':['نون'],'Wau':['واو'],'Ya':['ياء']};
+const normSpeech=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[^\p{L}\p{N}]/gu,'');
+function stopVoice(){if(activeRecognition){try{activeRecognition.stop()}catch(e){}}voiceIsOn=false;const b=$('llMic');if(b){b.classList.remove('listening');b.textContent='🎙️ MULA SEBUTAN'} }
+function startVoice(q,skill){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('llVoiceStatus').textContent='Pelayar ini tidak menyokong pengecaman suara. Cuba Chrome terkini dan benarkan akses mikrofon.';return}
+ if(voiceIsOn){stopVoice();$('llVoiceStatus').textContent='Mikrofon dimatikan.';return}
+ let rec;try{rec=new SR()}catch(e){$('llVoiceStatus').textContent='Tidak dapat memulakan mikrofon: '+e.message;return}
+ activeRecognition=rec;voiceIsOn=true;rec.lang='ar-SA';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=5;
+ const b=$('llMic');b.classList.add('listening');b.textContent='⏹️ MATIKAN MIKROFON';
+ $('llVoiceStatus').textContent='Mikrofon aktif. Sebut sasaran. Tekan sekali lagi untuk berhenti.';
+ rec.onresult=e=>{
+  let best=e.results[e.results.length-1],transcript=best[0]?.transcript||'',final=best.isFinal;if(!transcript)return;
+  $('llVoiceStatus').textContent='Bunyi dikesan: “'+transcript+'”'+(final?' · menyemak…':' · mendengar…');if(!final)return;
+  const got=normSpeech(transcript);let aliases=[];
+  if(skill==='letters')aliases=arabicLetterNames[q.answer]||[];
+  else if(skill==='harakat'){
+   const map={ba:['با','بَ','بَا','باء'],bi:['بي','بِ','بِي','باء'],bu:['بو','بُ','بُو','باء'],ta:['تا','تَ','تَا','تاء'],ti:['تي','تِ','تِي','تاء'],tu:['تو','تُ','تُو','تاء'],ma:['ما','مَ','مَا','ميم'],mi:['مي','مِ','مِي','ميم'],mu:['مو','مُ','مُو','ميم'],sa:['سا','سَ','سَا','سين'],si:['سي','سِ','سِي','سين'],su:['سو','سُ','سُو','سين']};aliases=map[q.answer]||[];
+  }
+  const alternatives=Array.from(best).map(x=>normSpeech(x.transcript||''));
+  q._oralAttempts=(q._oralAttempts||0)+1;const countEl=$('llOralCount');if(countEl)countEl.textContent='Percubaan sebutan: '+q._oralAttempts;
+  const matched=aliases.some(a=>{const n=normSpeech(a);return alternatives.some(g=>g===n)});
+  const d=data();d.oralHistory=d.oralHistory||[];d.oralHistory.push({skill,item:q.id,target:q.answer,transcript,matched,at:new Date().toISOString()});d.oralHistory=d.oralHistory.slice(-200);save();
+  if(matched){
+   $('llVoiceStatus').textContent='✅ Teks yang dikesan sepadan dengan sasaran. Bagus! Ini semakan teks suara, bukan ukuran ketepatan makhraj.';
+   const fb=$('llFeedback');if(fb)fb.textContent='Sebutan sasaran berjaya dikenal pasti oleh pengecaman suara. Ini bukan skor fonetik/makhraj 90%.';
+   stopVoice();
+  }else{
+   $('llVoiceStatus').textContent='Belum dapat dipastikan sepadan. Sistem mendengar “'+transcript+'”. Dengar contoh, kemudian tekan CUBA SEBUT LAGI.';
+   speak(q.show);
+   // Percubaan baharu dimulakan oleh murid; tiada skor fonetik direka.
+   stopVoice();
+  }
+ };
+ rec.onerror=e=>{$('llVoiceStatus').textContent=e.error==='not-allowed'?'Akses mikrofon ditolak. Benarkan mikrofon pada tetapan laman.':'Ralat mikrofon: '+e.error+'. Cuba sekali lagi.';stopVoice()};
+ rec.onend=()=>{voiceIsOn=false;activeRecognition=null;const btn=$('llMic');if(btn){btn.classList.remove('listening');btn.textContent='🎙️ CUBA SEBUT LAGI'}};
+ try{rec.start()}catch(e){voiceIsOn=false;$('llVoiceStatus').textContent='Mikrofon tidak dapat diaktifkan: '+e.message;stopVoice()}
+}
+
+function itemKey(skill,id){return skill+':'+id}function itemRec(skill,id){let d=data();return d.items[itemKey(skill,id)]||(d.items[itemKey(skill,id)]={correct:0,total:0,streak:0,lastAt:null})}
+function mastery(skill,id){let r=data().items[itemKey(skill,id)];return r&&r.total?Math.round(r.correct/r.total*100):null}
+function updateItem(skill,id,ok){let r=itemRec(skill,id);r.total++;if(ok){r.correct++;r.streak++}else r.streak=0;r.lastAt=new Date().toISOString();save()}
+function options(correct,all){let a=[correct,...all.filter(x=>x!==correct).sort(()=>Math.random()-.5).slice(0,3)];return a.sort(()=>Math.random()-.5)}
+function makeQ(skill,row){let [show,answer,id]=row;let all=skill==='letters'?letters.map(x=>x[1]):skill==='forms'?['Bentuk tunggal','Bentuk awal','Bentuk tengah','Bentuk akhir']:['ba','bi','bu','ta','ti','tu','ma','mi','mu','sa','si','su'];return {skill,show,answer,id,opts:options(answer,all)}}
+function render(){let list=students();if(!list.some(x=>x.code===selected))selected=list[0].code;$('llStudent').innerHTML=list.map(x=>`<option value="${esc(x.code)}" ${x.code===selected?'selected':''}>${esc(x.name)} · ${esc(x.code)}</option>`).join('');let d=data(),weak=Object.entries(d.items).filter(([k,v])=>v.total>=2&&v.correct/v.total<.8).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total);let covered=Object.keys(d.items).length;$('llSummary').innerHTML=`<p class="ll-muted">${covered} item kemahiran pernah diuji · ${weak.length} item memerlukan pemulihan.</p>`;
+$('llHome').innerHTML=`<div class="ll-card"><b>1. Diagnostik huruf</b><p class="ll-muted">28 huruf secara rawak. Murid pilih nama huruf. Keputusan disimpan bagi setiap huruf.</p><button id="llDiagLetters">Mula ujian 28 huruf</button></div><div class="ll-card"><b>2. Diagnostik baris dan bunyi</b><p class="ll-muted">Uji fathah, kasrah dan dammah pada beberapa huruf. Ini saringan pengecaman bunyi, bukan pengesahan sebutan lisan.</p><button id="llDiagHarakat">Mula ujian baris</button></div><div class="ll-card"><b>3. Kenal bentuk huruf</b><p class="ll-muted">Latihan mengenal bentuk tunggal, awal, tengah dan akhir bagi huruf yang boleh bersambung. Enam huruf (ا د ذ ر ز و) tidak bersambung ke huruf selepasnya.</p><button id="llForms">Latihan bentuk huruf</button></div><div class="ll-card"><b>4. Intervensi automatik</b><div id="llWeak">${weak.length?weak.slice(0,8).map(([k,v])=>`<p>${esc(k)} · ${v.correct}/${v.total} betul (${Math.round(v.correct/v.total*100)}%)</p>`).join(''):'<p class="ll-muted">Belum cukup data kesalahan. Jalankan diagnostik dahulu.</p>'}</div><button id="llTarget" ${weak.length?'':'disabled'}>Latih kelemahan paling ketara</button></div><div class="ll-card"><b>Nota penguasaan</b><p class="ll-muted">Sistem hanya menganggap item sebagai calon dikuasai selepas sekurang-kurangnya 5 percubaan dan ketepatan 80% atau lebih. Penguasaan makhraj, bacaan lisan dan tulisan sebenar masih perlu disahkan guru.</p></div>`;
+$('llDiagLetters').onclick=()=>run('letters',letters.map(x=>[x[0],x[1],x[1]]));$('llDiagHarakat').onclick=()=>run('harakat',harakat.map(x=>[x[0],x[1],x[0]]));$('llForms').onclick=()=>{let eligible=letters.filter(x=>!['ا','د','ذ','ر','ز','و'].includes(x[0]));let rows=eligible.flatMap(x=>[[x[2],'Bentuk awal',x[1]+':awal'],[x[3],'Bentuk tengah',x[1]+':tengah'],[x[4],'Bentuk akhir',x[1]+':akhir']]);run('forms',rows)};
+$('llTarget').onclick=()=>{let k=weak[0][0],parts=k.split(':'),skill=parts[0],id=parts.slice(1).join(':'),rows=[];if(skill==='letters'){rows=letters.filter(x=>x[1]===id).map(x=>[x[0],x[1],x[1]])}else if(skill==='harakat'){rows=harakat.filter(x=>x[0]===id).map(x=>[x[0],x[1],x[0]])}else if(skill==='forms'){let bits=id.split(':'),letterName=bits[0],position=bits[1],letter=letters.find(x=>x[1]===letterName),ix={awal:2,tengah:3,akhir:4}[position];if(letter&&ix!==undefined)rows=[[letter[ix],'Bentuk '+position,id]]}if(!rows.length){alert('Latihan sasaran untuk item ini belum tersedia. Jalankan semula diagnostik kategori berkaitan.');return}run(skill,rows.concat(rows,rows,rows,rows))};
+}
+function run(skill,rows){let work=$('llWork'),i=0,score=0,answered=false;let qs=rows.slice().sort(()=>Math.random()-.5);$('llHome').style.display='none';work.style.display='block';function show(){if(i>=qs.length){let pct=Math.round(score/qs.length*100),d=data();d.history.push({skill,score,total:qs.length,pct,at:new Date().toISOString()});d.history=d.history.slice(-100);save();work.innerHTML=`<div class="ll-card"><h3>Selesai: ${esc(skill)}</h3><h2>${score}/${qs.length} · ${pct}%</h2><p>${pct>=80?'Keputusan saringan memuaskan. Ulang pada hari lain untuk pastikan kekal.':'Belum mencapai 80%. Sistem akan kekalkan item lemah sebagai sasaran latihan.'}</p><button id="llAgain">Ulang latihan</button><button id="llReturn">Kembali ke analisis</button></div>`;$('llAgain').onclick=()=>run(skill,rows);$('llReturn').onclick=()=>{work.style.display='none';$('llHome').style.display='block';render()};return}let row=qs[i],q=makeQ(skill,row);q._oralAttempts=0;answered=false;work.innerHTML=`<div class="ll-card"><div class="ll-muted">${i+1}/${qs.length} · ${esc(skill)}</div><div class="ll-ar">${esc(q.show)}</div><button id="llHear" type="button">🔊 Dengar contoh sebutan</button><button id="llMic" class="ll-mic" type="button">🎙️ MULA SEBUTAN</button><div id="llVoiceStatus" class="ll-voice-status" aria-live="polite">Tekan sekali untuk mula. Sebut sasaran, kemudian tekan sekali lagi untuk tamatkan jika perlu.</div><div id="llOralCount" class="ll-muted">Percubaan sebutan: 0</div><p>Pilih jawapan yang betul.</p>${q.opts.map((o,n)=>`<button class="ll-choice" data-choice="${n}">${esc(o)}</button>`).join('')}<p id="llFeedback" class="ll-muted">Setiap jawapan direkod mengikut item.</p><button id="llNext" disabled>Seterusnya</button></div>`;$('llHear').onclick=()=>speak(q.show);$('llMic').onclick=()=>{if(voiceIsOn){stopVoice();$('llVoiceStatus').textContent='Mikrofon dimatikan.'}else startVoice(q,skill)};work.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=q.opts[+b.dataset.choice]===q.answer;if(ok)score++;updateItem(skill,q.id,ok);work.querySelectorAll('[data-choice]').forEach(x=>x.disabled=true);$('llFeedback').textContent=ok?'Betul.':'Belum tepat. Jawapan: '+q.answer;$('llNext').disabled=false});$('llNext').onclick=()=>{stopVoice();i++;show()}}
+show()}
+$('llStudent').onchange=e=>{selected=e.target.value;render()};$('llClose').onclick=()=>{stopVoice();root.style.display='none';if('speechSynthesis'in window)speechSynthesis.cancel()};
+function open(){selected=window.activeStudentCode||students()[0].code;root.style.display='block';$('llWork').style.display='none';$('llHome').style.display='block';render()}
+const drawer=document.getElementById('idmiSideDrawer');if(drawer){let b=document.createElement('button');b.className='idmiDrawerLink';b.type='button';b.textContent='🔎 DIAGNOSTIK HURUF & INTERVENSI KHUSUS';b.style.cssText='width:100%;text-align:left;border:0;cursor:pointer;margin:8px 0';b.onclick=()=>{drawer.classList.remove('open');document.getElementById('idmiDrawerShade')?.classList.remove('show');open()};let pane=drawer.querySelector('[data-drawer-pane="pdp"]');(pane||drawer).appendChild(b)}
+window.IDMIAutoLetterLab={open,version:'1.10.59'};
+})();
+</script>
+
 </body></html>
