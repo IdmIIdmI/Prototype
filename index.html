@@ -1986,11 +1986,19 @@ window.addEventListener('pagehide',()=>{if(arabskSession&&arabskCloudDirty)arabs
 async function arabskVerifyAccountRole(){
  if(!arabskSession?.user?.id)throw new Error('Sesi tidak sah.');
  const c=arabskCloudClient();
- const {data,error}=await c.from('profiles').select('id,role,full_name').eq('id',arabskSession.user.id).maybeSingle();
+ const {data,error}=await c.from('profiles').select('id,role,full_name,school_id,access_status').eq('id',arabskSession.user.id).maybeSingle();
  if(error)throw new Error('Tidak dapat mengesahkan peranan akaun melalui profiles: '+error.message);
  const role=String(data?.role||'').toLowerCase();
- if(!['teacher','admin','administrator','student'].includes(role))throw new Error('Peranan akaun ArabSK tidak sah. Hubungi pentadbir.');
- window.arabskVerifiedRole=role;
+ if(!['master_admin','school_admin','teacher','admin','administrator','student'].includes(role))throw new Error('Peranan akaun IDMI tidak sah. Hubungi Master Admin.');
+ if(String(data?.access_status||'active')!=='active')throw new Error('Akses akaun belum aktif atau telah disekat.');
+ if(role!=='master_admin'){
+  if(!data.school_id && role!=='student')throw new Error('Akaun ini belum dipautkan kepada sekolah. Hubungi Master Admin.');
+  if(data.school_id){
+   const {data:school,error:schoolError}=await c.from('schools').select('status').eq('id',data.school_id).maybeSingle();
+   if(schoolError||!school||school.status!=='approved')throw new Error('Sekolah belum diluluskan atau telah digantung.');
+  }
+ }
+ window.arabskVerifiedRole=role;window.idmiProfile=data;
  return role;
 }
 async function arabskCloudAfterLogin(){const row=await arabskCloudRead();if(row){arabskCloudPending=row;document.getElementById('arabskCloudChoice').style.display='block';arabskCloudMessage('Sandaran ditemui, dikemas kini: '+new Date(row.updated_at).toLocaleString('ms-MY')+'. Pilih pulih atau simpan data peranti.');}else{document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Akaun berjaya disambungkan. Belum ada sandaran awan; data peranti semasa boleh disimpan.');await arabskCloudWrite();}}
@@ -2014,6 +2022,7 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
   await arabskCloudGetSession();
   if(arabskSession){
    const verifiedRole=await arabskVerifyAccountRole();
+   if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
    arabskCloudSetStatus('akaun disambungkan');
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
@@ -2050,6 +2059,7 @@ document.getElementById('arabskSignIn').onclick=async()=>{
   arabskCloudSetStatus('akaun disambungkan');
   arabskCloudMessage('Log masuk berjaya. Mengesahkan peranan akaun…');
   const verifiedRole=await arabskVerifyAccountRole();
+  if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
   if(verifiedRole==='student'){
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun murid aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
@@ -2071,6 +2081,44 @@ arabskCloudClient().auth.onAuthStateChange((_event,session)=>{
 });
 document.getElementById('arabskRestore').onclick=()=>{if(!arabskCloudPending?.payload)return;if(!confirm('Gantikan semua data ArabSK pada peranti ini dengan sandaran awan? Data peranti yang belum disimpan akan hilang.'))return;localStorage.setItem('ma_school_demo',JSON.stringify(arabskCloudPending.payload));location.reload();};
 document.getElementById('arabskUpload').onclick=async()=>{if(!confirm('Gantikan sandaran awan akaun ini dengan data pada peranti sekarang?'))return;try{await arabskCloudWrite();arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Data peranti dihantar ke awan.');}catch(e){arabskCloudMessage(e.message||String(e));}};
+
+
+// IDMI LIVE ACCESS CONSOLE — hierarchy: Master Admin > School Admin > Teacher > Student.
+(function(){
+ if(window.idmiAccessConsoleInstalled)return;window.idmiAccessConsoleInstalled=true;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function call(action,extra={}){
+  if(!arabskSession?.access_token)throw new Error('Sesi tamat. Log masuk semula.');
+  const r=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+arabskSession.access_token},body:JSON.stringify({action,...extra})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d.message||('Ralat HTTP '+r.status));return d;
+ }
+ function panel(){let p=document.getElementById('idmiLiveAccessPanel');if(!p){p=document.createElement('section');p.id='idmiLiveAccessPanel';p.style.cssText='display:none;max-width:900px;margin:18px auto;padding:18px;border-radius:18px;background:#102b35;color:#f5f8f5;font:15px system-ui;box-shadow:0 8px 28px #0003';document.body.appendChild(p);}return p;}
+ function field(id,label,type='text',placeholder=''){return '<label style="display:block;margin:10px 0 4px">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #9aaeb2;background:#fff;color:#17252a">';}
+ function btn(id,label){return '<button id="'+id+'" type="button" style="margin:10px 6px 4px 0;padding:11px 15px;border:0;border-radius:9px;background:#f3c95c;color:#14252b;font-weight:700">'+label+'</button>';}
+ async function show(role){
+  const p=panel();if(!['master_admin','school_admin'].includes(role)){p.style.display='none';return;}
+  p.style.display='block';
+  if(role==='master_admin'){
+   p.innerHTML='<h2 style="margin:0 0 8px">IDMI · Master Admin</h2><p>Kelulusan sekolah dan penciptaan akaun School Admin.</p><div id="idmiAccessMsg" aria-live="polite">Memuatkan permohonan…</div><div id="idmiRequests"></div><hr style="border-color:#49616a;margin:18px 0"><h3>Cipta akaun School Admin</h3><label>Sekolah yang telah diluluskan</label><select id="idmiSchoolPick" style="width:100%;padding:12px;border-radius:9px"></select>'+field('idmiAdminName','Nama penuh')+field('idmiAdminEmail','Emel log masuk','email')+field('idmiAdminPass','Kata laluan sementara','password','Minimum 10 aksara')+btn('idmiCreateAdmin','CIPTA SCHOOL ADMIN')+'<p style="font-size:12px;opacity:.8">Akaun hanya boleh diwujudkan untuk sekolah berstatus approved. Serahkan kata laluan sementara secara selamat kepada penerima.</p>';
+   await loadRequests();p.querySelector('#idmiCreateAdmin').onclick=createAdmin;
+  }else{
+   p.innerHTML='<h2 style="margin:0 0 8px">IDMI · School Admin</h2><p>Daftar guru untuk sekolah yang telah diluluskan. School Admin tidak boleh mengurus sekolah lain.</p><div id="idmiAccessMsg" aria-live="polite"></div>'+field('idmiTeacherName','Nama penuh guru')+field('idmiTeacherEmail','Emel log masuk','email')+field('idmiTeacherPass','Kata laluan sementara','password','Minimum 10 aksara')+btn('idmiCreateTeacher','DAFTAR GURU');
+   p.querySelector('#idmiCreateTeacher').onclick=createTeacher;
+  }
+ }
+ async function loadRequests(){
+  const msg=document.getElementById('idmiAccessMsg'),box=document.getElementById('idmiRequests'),pick=document.getElementById('idmiSchoolPick');
+  try{const d=await call('list_school_requests');const rows=d.requests||[];const approved=[];
+   box.innerHTML=rows.length?rows.map(x=>{const sc=x.schools||{};if(sc.status==='approved')approved.push({id:x.school_id,name:sc.school_name,code:sc.school_code});return '<article style="padding:12px;margin:9px 0;border:1px solid #56717a;border-radius:12px"><b>'+esc(sc.school_name||'Sekolah')+'</b> · '+esc(sc.school_code||'')+'<div style="font-size:13px;margin:5px 0">Status: '+esc(x.status)+' | '+esc(sc.status)+'</div>'+(x.status==='pending'?'<button data-req="'+esc(x.id)+'" data-decision="approve">LULUSKAN</button> <button data-req="'+esc(x.id)+'" data-decision="reject">TOLAK</button>':'')+'</article>';}).join(''):'Tiada permohonan sekolah.';
+   pick.innerHTML='<option value="">Pilih sekolah diluluskan</option>'+approved.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' ('+esc(x.code)+')</option>').join('');
+   box.querySelectorAll('[data-req]').forEach(b=>b.onclick=async()=>{try{await call('review_school_request',{request_id:b.dataset.req,decision:b.dataset.decision});await loadRequests();msg.textContent='Keputusan berjaya direkodkan.';}catch(e){msg.textContent=e.message;}});
+   msg.textContent='Permohonan dimuatkan: '+rows.length;
+  }catch(e){msg.textContent='Gagal memuatkan permohonan: '+e.message;box.innerHTML='';}
+ }
+ async function createAdmin(){const msg=document.getElementById('idmiAccessMsg');try{const school_id=document.getElementById('idmiSchoolPick').value,full_name=document.getElementById('idmiAdminName').value.trim(),email=document.getElementById('idmiAdminEmail').value.trim(),password=document.getElementById('idmiAdminPass').value;if(!school_id||!full_name||!email||password.length<10)throw new Error('Lengkapkan semua medan. Kata laluan minimum 10 aksara.');await call('create_school_admin',{school_id,full_name,email,password});msg.textContent='Akaun School Admin berjaya dicipta.';document.getElementById('idmiAdminPass').value='';}catch(e){msg.textContent='Gagal: '+e.message;}}
+ async function createTeacher(){const msg=document.getElementById('idmiAccessMsg');try{const full_name=document.getElementById('idmiTeacherName').value.trim(),email=document.getElementById('idmiTeacherEmail').value.trim(),password=document.getElementById('idmiTeacherPass').value;if(!full_name||!email||password.length<10)throw new Error('Lengkapkan semua medan. Kata laluan minimum 10 aksara.');await call('create_teacher',{full_name,email,password});msg.textContent='Akaun guru berjaya didaftarkan untuk sekolah ini.';document.getElementById('idmiTeacherPass').value='';}catch(e){msg.textContent='Gagal: '+e.message;}}
+ window.idmiRenderAccessConsole=show;
+})();
 
 // V1.9.6: laporan intervensi awan guru. Akses data murid disahkan di Edge Function.
 async function loadCloudInterventionProgress(){
