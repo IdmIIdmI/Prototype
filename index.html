@@ -1293,6 +1293,11 @@ const loadSchool=()=>{try{const d=JSON.parse(localStorage.getItem('ma_school_dem
 d.activityFocus=[1,2,3,4,5].includes(Number(d.activityFocus))?Number(d.activityFocus):null;
 return d}catch{return {school:'',users:[],classes:[],tasks:[],results:[],events:[],activityFocus:null}}};
 let schoolData=loadSchool();
+// IDMI privacy fix: jangan paparkan alamat e-mel peribadi sebagai nama sekolah pada dashboard.
+if(typeof schoolData.school==='string'&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(schoolData.school.trim())){
+ schoolData.school='';
+ try{localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));}catch(e){console.warn('IDMI: tidak dapat mengemas kini label sekolah setempat.',e);}
+}
 window.activeStudentCode=null;
 window.activeTaskContext=null;
 function getStudentTeacherCode(studentCode){
