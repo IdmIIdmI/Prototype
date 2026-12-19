@@ -1765,12 +1765,15 @@ document.querySelectorAll('[data-idmi-open]').forEach(b=>b.onclick=()=>{
  window.scrollTo({top:0,behavior:'instant'});
 });document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{schoolRole=b.dataset.role;schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');const universalHome=document.getElementById('idmiUniversalHome');if(universalHome)universalHome.style.display='inline-flex';document.getElementById('schoolRoleArea').style.display='block';renderRole();renderArabSKStudentRegistration();mountIDMIOrbitForTeacher();setupIDMITeacherPages()});document.getElementById('schoolName').onchange=e=>{schoolData.school=e.target.value.trim();saveSchool()};document.getElementById('clearSchoolData').onclick=()=>{alert('Gunakan fungsi RESET DATA DEMO dalam tab Pentadbir.');};
 
+// IDMI V1.11.11 — Giliran sandaran awan lebih tahan gangguan rangkaian.
 // IDMI V1.11.10 — Ketahanan portal apabila WebGL tidak tersedia; fungsi akaun tidak bergantung pada renderer 3D.
  // Auth, sandaran awan, rekod pembelajaran dan dashboard menggunakan project Supabase sedia ada.
  // RLS dan operasi live mesti disahkan pada project sebenar sebelum pengeluaran.
 const ARABSK_SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
 const ARABSK_SUPABASE_KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
 let arabskSupabase=null,arabskSession=null,arabskCloudTimer=null,arabskCloudBusy=false,arabskCloudPending=null;
+// V1.11.11: dirty-flag memastikan perubahan ketika permintaan awan sedang berjalan tidak tercicir.
+let arabskCloudDirty=false,arabskCloudRetryTimer=null,arabskCloudLastError='';
 const arabskCloudModal=document.getElementById('arabskCloudModal');
 const arabskCloudMsg=document.getElementById('arabskCloudMsg');
 const arabskCloudStatus=document.getElementById('arabskCloudStatus');
@@ -1846,19 +1849,52 @@ async function arabskActivityApi(action, extra={}){
 }
 async function arabskCloudGetSession(){const c=arabskCloudClient();const {data,error}=await c.auth.getSession();if(error)throw error;arabskSession=data.session;arabskCloudSetStatus(arabskSession?('log masuk: '+arabskSession.user.email):'belum log masuk');return arabskSession;}
 async function arabskCloudRead(){const c=arabskCloudClient();const {data,error}=await c.from('arabsk_cloud_backups').select('payload,updated_at').eq('owner_id',arabskSession.user.id).maybeSingle();if(error)throw error;return data;}
-async function arabskCloudWrite(){if(!arabskSession||arabskCloudBusy)return;if(!navigator.onLine){arabskCloudSetStatus('luar talian · data kekal disimpan pada peranti');return;}arabskCloudBusy=true;try{const c=arabskCloudClient();const payload=JSON.parse(localStorage.getItem('ma_school_demo')||'{}');const {error}=await c.from('arabsk_cloud_backups').upsert({owner_id:arabskSession.user.id,payload,updated_at:new Date().toISOString()},{onConflict:'owner_id'});if(error)throw error;arabskCloudSetStatus('disimpan · '+new Date().toLocaleTimeString('ms-MY'));}catch(e){arabskCloudSetStatus('gagal simpan: '+(e.message||'ralat'));console.error('ArabSK cloud save:',e);throw e;}finally{arabskCloudBusy=false;}}
+async function arabskCloudWrite(){
+ if(!arabskSession)return;
+ arabskCloudDirty=true;
+ if(!navigator.onLine){arabskCloudSetStatus('luar talian · perubahan menunggu untuk disandar');return;}
+ if(arabskCloudBusy){arabskCloudSetStatus('sedang menyimpan · perubahan terkini menunggu giliran');return;}
+ arabskCloudBusy=true;
+ try{
+  // Ulang sehingga tiada perubahan baharu berlaku sepanjang permintaan terakhir.
+  while(arabskCloudDirty&&arabskSession&&navigator.onLine){
+   arabskCloudDirty=false;
+   const snapshot=localStorage.getItem('ma_school_demo')||'{}';
+   const payload=JSON.parse(snapshot);
+   const c=arabskCloudClient();
+   const {error}=await c.from('arabsk_cloud_backups').upsert({owner_id:arabskSession.user.id,payload,updated_at:new Date().toISOString()},{onConflict:'owner_id'});
+   if(error)throw error;
+   // Jika data berubah ketika permintaan berlangsung, jadualkan satu pusingan lagi.
+   if((localStorage.getItem('ma_school_demo')||'{}')!==snapshot)arabskCloudDirty=true;
+  }
+  arabskCloudLastError='';
+  arabskCloudSetStatus('disimpan · '+new Date().toLocaleTimeString('ms-MY'));
+ }catch(e){
+  arabskCloudDirty=true;arabskCloudLastError=e.message||'ralat';
+  arabskCloudSetStatus('belum disandar · '+arabskCloudLastError);
+  console.error('ArabSK cloud save:',e);
+  throw e;
+ }finally{
+  arabskCloudBusy=false;
+  if(arabskCloudDirty&&arabskSession&&navigator.onLine){
+   clearTimeout(arabskCloudRetryTimer);
+   arabskCloudRetryTimer=setTimeout(()=>arabskCloudWrite().catch(()=>{}),1800);
+  }
+ }
+}
 function arabskQueueCloudSave(){
  if(!arabskSession)return;
+ arabskCloudDirty=true;
  clearTimeout(arabskCloudTimer);
- if(!navigator.onLine){arabskCloudSetStatus('luar talian · data kekal disimpan pada peranti');return;}
- arabskCloudSetStatus('menunggu sandaran…');
- arabskCloudTimer=setTimeout(async()=>{
-  try{await arabskCloudWrite();}
-  catch(e){arabskCloudSetStatus('belum disandar · akan cuba semula apabila talian pulih');}
- },1400);
+ if(!navigator.onLine){arabskCloudSetStatus('luar talian · perubahan menunggu untuk disandar');return;}
+ arabskCloudSetStatus(arabskCloudBusy?'sedang menyimpan · perubahan terkini menunggu giliran':'menunggu sandaran…');
+ arabskCloudTimer=setTimeout(()=>{arabskCloudWrite().catch(()=>{});},900);
 }
 window.addEventListener('online',()=>{if(arabskSession){arabskCloudSetStatus('talian pulih · menyambung sandaran…');arabskQueueCloudSave();}});
-window.addEventListener('offline',()=>arabskCloudSetStatus('luar talian · data kekal pada peranti'));
+window.addEventListener('offline',()=>arabskCloudSetStatus('luar talian · perubahan menunggu untuk disandar'));
+window.addEventListener('focus',()=>{if(arabskSession&&arabskCloudDirty&&navigator.onLine)arabskQueueCloudSave();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&arabskSession&&arabskCloudDirty&&navigator.onLine)arabskQueueCloudSave();});
+window.addEventListener('pagehide',()=>{if(arabskSession&&arabskCloudDirty)arabskCloudSetStatus('ada perubahan belum disahkan tersimpan · buka semula portal ketika talian tersedia');});
 async function arabskVerifyAccountRole(){
  if(!arabskSession?.user?.id)throw new Error('Sesi tidak sah.');
  const c=arabskCloudClient();
