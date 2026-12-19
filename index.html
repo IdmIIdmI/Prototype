@@ -2063,7 +2063,7 @@ const publicTeacherSignup=document.getElementById('arabskSignUp');if(publicTeach
 document.getElementById('arabskSignIn').onclick=async()=>{
  const b=document.getElementById('arabskSignIn');b.disabled=true;
  try{
-  const loginId=document.getElementById('arabskEmail').value.trim(),email=arabskLoginIdToEmail(loginId),password=document.getElementById('arabskPassword').value;
+  const loginId=document.getElementById('arabskEmail').value.trim(),email=loginId.includes('@')?loginId.toLowerCase():arabskLoginIdToEmail(loginId),password=document.getElementById('arabskPassword').value;
   if(!password)throw new Error('Masukkan kata laluan.');
   arabskCloudMessage('Sedang log masuk ke ArabSK…');
   const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});
