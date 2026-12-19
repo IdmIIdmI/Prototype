@@ -2980,4 +2980,33 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
+<script id="idmi-login-open-hotfix">
+(function(){
+ function bindIDMILoginOpen(){
+  var open=document.getElementById('arabskCloudOpen');
+  var modal=document.getElementById('arabskCloudModal');
+  var close=document.getElementById('arabskCloudClose');
+  if(open&&modal&&!open.dataset.idmiHotfix){
+   open.dataset.idmiHotfix='1';
+   open.addEventListener('click',function(ev){
+    ev.preventDefault();
+    modal.style.display='block';
+    modal.style.visibility='visible';
+    modal.style.opacity='1';
+    modal.setAttribute('aria-hidden','false');
+    var msg=document.getElementById('arabskCloudMsg');
+    if(msg&&!document.getElementById('arabskEmail')?.value)msg.textContent='Masukkan ID pengguna atau e-mel Master Admin dan kata laluan.';
+    document.body.style.overflow='hidden';
+   },true);
+  }
+  if(close&&!close.dataset.idmiHotfix){
+   close.dataset.idmiHotfix='1';
+   close.addEventListener('click',function(){if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}document.body.style.overflow='';},true);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindIDMILoginOpen);
+ else bindIDMILoginOpen();
+ setTimeout(bindIDMILoginOpen,500);
+})();
+</script>
 </body></html>
