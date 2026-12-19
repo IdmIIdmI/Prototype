@@ -3105,4 +3105,97 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
+
+<script id="idmi-login-independent-fix-v1">
+(function(){
+ 'use strict';
+ const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
+ const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
+ let client=null, busy=false;
+ const $=id=>document.getElementById(id);
+ function say(t){
+  const el=$('arabskCloudMsg');
+  if(el){el.textContent=t;el.style.display='block';}
+  else alert(t);
+ }
+ function status(t){const el=$('arabskCloudStatus');if(el)el.textContent='Awan ArabSK: '+t;}
+ function supa(){
+  if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Pustaka Supabase tidak berjaya dimuatkan. Semak sambungan internet dan muat semula portal.');
+  if(!client)client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  return client;
+ }
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function api(session,action,extra={}){
+  const r=await fetch(URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw new Error(d.message||d.error||('Ralat pelayan (HTTP '+r.status+').'));
+  return d;
+ }
+ function fallbackPanel(role,session){
+  let p=$('idmiLiveAccessPanel');
+  if(!p){p=document.createElement('section');p.id='idmiLiveAccessPanel';p.style.cssText='display:block;max-width:900px;margin:18px auto;padding:18px;border-radius:18px;background:#102b35;color:#f5f8f5;font:15px system-ui;box-shadow:0 8px 28px #0003';const host=$('schoolPanel')||document.body;host.appendChild(p);}
+  p.style.display='block';
+  const field=(id,label,type='text',ph='')=>'<label style="display:block;margin:10px 0 4px">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+ph+'" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #9aaeb2;background:#fff;color:#17252a">';
+  const button=(id,label)=>'<button id="'+id+'" type="button" style="margin:10px 6px 4px 0;padding:11px 15px;border:0;border-radius:9px;background:#f3c95c;color:#14252b;font-weight:700">'+label+'</button>';
+  if(role==='master_admin'){
+   p.innerHTML='<h2>IDMI · Master Admin</h2><p>Pengurusan sekolah, kelulusan akses dan akaun pentadbir sekolah.</p><div id="idmiAccessMsg">Memuatkan permohonan…</div><h3>Daftar sekolah</h3>'+field('idmiSchoolName','Nama rasmi sekolah')+field('idmiSchoolCode','Kod sekolah')+button('idmiCreateSchool','DAFTAR SEKOLAH')+'<div id="idmiRequests"></div><hr><h3>Cipta akaun School Admin</h3><label>Sekolah yang telah diluluskan</label><select id="idmiSchoolPick" style="width:100%;padding:12px;border-radius:9px"></select>'+field('idmiAdminName','Nama penuh')+field('idmiAdminEmail','Emel log masuk','email')+field('idmiAdminPass','Kata laluan sementara','password','Minimum 10 aksara')+button('idmiCreateAdmin','CIPTA SCHOOL ADMIN');
+   const msg=$('idmiAccessMsg'),box=$('idmiRequests'),pick=$('idmiSchoolPick');
+   async function load(){
+    try{
+     const d=await api(session,'list_school_requests'),rows=d.requests||[],approved=[];
+     box.innerHTML=rows.map(x=>{const sc=x.schools||{};if(sc.status==='approved')approved.push({id:x.school_id,name:sc.school_name,code:sc.school_code});return '<article style="padding:12px;margin:9px 0;border:1px solid #56717a;border-radius:12px"><b>'+esc(sc.school_name||'Sekolah')+'</b> · '+esc(sc.school_code||'')+'<div>Status: '+esc(x.status)+' | '+esc(sc.status)+'</div>'+(x.status==='pending'?'<button data-req="'+esc(x.id)+'" data-decision="approve">LULUSKAN</button> <button data-req="'+esc(x.id)+'" data-decision="reject">TOLAK</button>':(x.status==='approved'&&sc.status==='approved'?'<button data-req="'+esc(x.id)+'" data-decision="revoke">GANTUNG AKSES SEKOLAH</button>':''))+'</article>';}).join('')||'Tiada permohonan sekolah.';
+     pick.innerHTML='<option value="">Pilih sekolah diluluskan</option>'+approved.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' ('+esc(x.code)+')</option>').join('');
+     box.querySelectorAll('[data-req]').forEach(b=>b.onclick=async()=>{try{await api(session,'review_school_request',{request_id:b.dataset.req,decision:b.dataset.decision});msg.textContent='Keputusan berjaya direkodkan.';await load();}catch(e){msg.textContent=e.message;}});
+     msg.textContent='Permohonan dimuatkan: '+rows.length;
+    }catch(e){msg.textContent='Gagal memuatkan permohonan: '+e.message;}
+   }
+   $('idmiCreateSchool').onclick=async()=>{const school_name=$('idmiSchoolName').value.trim(),school_code=$('idmiSchoolCode').value.trim();try{if(school_name.length<3||school_code.length<3)throw new Error('Masukkan nama dan kod sekolah (minimum 3 aksara).');await api(session,'create_school_request',{school_name,school_code});msg.textContent='Sekolah didaftarkan. Semak senarai dan tekan LULUSKAN.';await load();}catch(e){msg.textContent='Gagal daftar sekolah: '+e.message;}};
+   $('idmiCreateAdmin').onclick=async()=>{const school_id=pick.value,full_name=$('idmiAdminName').value.trim(),email=$('idmiAdminEmail').value.trim(),password=$('idmiAdminPass').value;try{if(!school_id||!full_name||!email||password.length<10)throw new Error('Lengkapkan semua medan. Kata laluan minimum 10 aksara.');await api(session,'create_school_admin',{school_id,full_name,email,password});msg.textContent='Akaun School Admin berjaya dicipta.';$('idmiAdminPass').value='';}catch(e){msg.textContent='Gagal: '+e.message;}};
+   load();
+  }else{
+   p.innerHTML='<h2>IDMI · School Admin</h2><p>Daftar guru untuk sekolah yang telah diluluskan.</p><div id="idmiAccessMsg"></div>'+field('idmiTeacherName','Nama penuh guru')+field('idmiTeacherEmail','Emel log masuk','email')+field('idmiTeacherPass','Kata laluan sementara','password','Minimum 10 aksara')+button('idmiCreateTeacher','DAFTAR GURU');
+   $('idmiCreateTeacher').onclick=async()=>{const msg=$('idmiAccessMsg'),full_name=$('idmiTeacherName').value.trim(),email=$('idmiTeacherEmail').value.trim(),password=$('idmiTeacherPass').value;try{if(!full_name||!email||password.length<10)throw new Error('Lengkapkan semua medan. Kata laluan minimum 10 aksara.');await api(session,'create_teacher',{full_name,email,password});msg.textContent='Akaun guru berjaya didaftarkan.';$('idmiTeacherPass').value='';}catch(e){msg.textContent='Gagal: '+e.message;}};
+  }
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ async function handle(ev){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  const b=$('arabskSignIn');if(busy||!b)return;
+  busy=true;b.disabled=true;
+  try{
+   const raw=($('idmiLoginIdentity')?.value||'').trim(),password=$('idmiLoginSecret')?.value||'';
+   if(!raw)throw new Error('Masukkan ID akaun.');
+   if(!password)throw new Error('Masukkan kata laluan.');
+   const email=raw.includes('@')?raw.toLowerCase():raw.toLowerCase()+'@arabsk.edu.my';
+   say('Sedang mengesahkan akaun IDMI…');
+   const {data,error}=await supa().auth.signInWithPassword({email,password});
+   if(error)throw error;
+   const session=data.session;if(!session)throw new Error('Sesi log masuk tidak diterima.');
+   const {data:profile,error:profileError}=await supa().from('profiles').select('id,role,full_name,school_id,access_status').eq('id',session.user.id).maybeSingle();
+   if(profileError)throw new Error('Akaun berjaya disahkan tetapi profil tidak dapat dibaca: '+profileError.message);
+   const role=String(profile?.role||'').toLowerCase();
+   if(!['master_admin','school_admin'].includes(role))throw new Error('Akaun ini bukan Master Admin atau School Admin. Peranan dikesan: '+(role||'tiada rekod')+'.');
+   if(String(profile?.access_status||'active')!=='active')throw new Error('Akses akaun belum aktif atau telah disekat.');
+   if(role!=='master_admin'&&!profile.school_id)throw new Error('Akaun School Admin belum dipautkan kepada sekolah.');
+   window.arabskVerifiedRole=role;window.idmiProfile=profile;window.arabskSession=session;
+   status('akaun disambungkan · '+role);
+   say('Akaun disahkan. Membuka panel '+(role==='master_admin'?'Master Admin':'School Admin')+'…');
+   if(typeof window.idmiRenderAccessConsole==='function'){
+    await window.idmiRenderAccessConsole(role);
+    const panel=$('idmiLiveAccessPanel');if(!panel||panel.style.display==='none')throw new Error('Panel pentadbiran gagal dipaparkan.');
+   }else fallbackPanel(role,session);
+   const modal=$('arabskCloudModal');if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
+   document.body.style.overflow='';
+   status('akaun disambungkan · '+role);
+  }catch(e){say('Log masuk gagal: '+(e?.message||String(e)));status('log masuk gagal');}
+  finally{busy=false;b.disabled=false;}
+ }
+ function bind(){
+  const b=$('arabskSignIn');if(b&&!b.dataset.idmiIndependentFix){b.dataset.idmiIndependentFix='1';b.addEventListener('click',handle,true);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ window.addEventListener('load',bind);
+})();
+</script>
+
 </body></html>
