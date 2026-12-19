@@ -569,7 +569,7 @@ body.menu-open #menu{display:none!important}
  <div id="panelContent"></div><div class="panelBottom"><button id="panelMain">⌂ MENU UTAMA</button></div>
 </div></div>
 <div id="schoolPanel" class="idmiLanding" style="display:block"><div class="schoolCard"><div class="panelHead"><div class="schoolHeading"><div class="schoolEyebrow">ARABSK • EDUCATOR HUB</div><h2 class="idmiWordmark">I.D.M.I</h2><div class="idmiFullName">INTEGRATED DIGITAL MASTERY INTELLIGENCE</div></div></div><div id="idmiOrbitParking" style="display:none"><div id="idmiOrbitStage" aria-label="Pencapaian murid bergerak"><div class="idmiOrbitTitle">IDMI • STUDENT ACHIEVEMENT</div><div id="idmiOrbitBubbles"></div></div></div><p class="schoolNote">Data pembelajaran pada fail ini disimpan pada peranti masing-masing. Fungsi sandaran awan menyimpan satu salinan akaun guru; ia belum mengedarkan tugasan dan rekod secara langsung ke semua peranti murid.</p><label>Nama sekolah</label><input id="schoolName" class="schoolField" placeholder="Contoh: SK Contoh"><div id="arabskCloudStatus" class="schoolNote">Awan: belum log masuk</div>
-<div id="idmiLocalBackup" class="schoolList" style="margin-top:12px"><b>💾 Sandaran data peranti</b><p class="schoolNote">Simpan salinan data murid, kelas, tugasan, keputusan dan bukti suara ke telefon. Gunakan fail sandaran ini jika bertukar peranti atau data terpadam.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="schoolBtn" id="idmiExportBackup" type="button">⬇️ MUAT TURUN SANDARAN</button><button class="schoolBtn" id="idmiImportBackup" type="button">⬆️ PULIHKAN SANDARAN</button><input id="idmiBackupFile" type="file" accept=".json,application/json" style="display:none"></div><div id="idmiBackupStatus" class="schoolNote" aria-live="polite">Sandaran manual tersedia walaupun tanpa internet.</div></div><button class="schoolBtn" id="arabskCloudOpen" type="button" onclick="var m=document.getElementById('arabskCloudModal');if(m){m.removeAttribute('hidden');m.style.cssText+=';display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;overflow:auto!important;';document.body.appendChild(m);document.body.style.overflow='hidden';}else{alert('Borang log masuk tidak ditemui. Sila muat semula portal.');}">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div></div></div><button id="idmiDrawerTab" type="button" aria-controls="idmiSideDrawer" aria-expanded="false">☰ MENU PdP</button><button id="idmiTeacherServicesTab" type="button" aria-controls="idmiSideDrawer">🧑‍🏫 KHIDMAT GURU</button><div id="idmiDrawerShade"></div><aside id="idmiSideDrawer" aria-label="Menu pintas IDMI"><div class="idmiDrawerBrand"><b>I.D.M.I</b><small>INTEGRATED DIGITAL MASTERY INTELLIGENCE</small></div><section class="idmiDrawerPane active" data-drawer-pane="pdp"><div class="idmiDrawerSection">PEMBELAJARAN & PENGAJARAN</div><button class="idmiDrawerLink home" data-home="1"><span class="ico">⌂</span> MENU UTAMA IDMI</button><div class="idmiDrawerHint">Akses ruang pembelajaran, aktiviti Bahasa Arab, pengurusan kelas, tugasan, RPH, pemantauan murid dan intervensi melalui menu utama IDMI.</div></section><section class="idmiDrawerPane" data-drawer-pane="khidmat" hidden><div class="idmiDrawerSection">PAUTAN PERKHIDMATAN GURU</div><a class="idmiDrawerLink hrmis" href="https://hrmis2.eghrmis.gov.my/" target="_blank" rel="noopener"><span class="ico">👤</span> HRMIS 2.0</a><a class="idmiDrawerLink delima" href="https://d2.delima.edu.my/" target="_blank" rel="noopener"><span class="ico">📘</span> DELIMa</a><a class="idmiDrawerLink idme" href="https://idme.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🪪</span> idMe</a><a class="idmiDrawerLink gaji" href="https://epenyatagaji-laporan.anm.gov.my/" target="_blank" rel="noopener"><span class="ico">💳</span> ePenyata Gaji</a><a class="idmiDrawerLink splkpm" href="https://splkpm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏅</span> SPLKPM</a><a class="idmiDrawerLink operasi" href="https://eoperasi.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">⚙️</span> e-Operasi</a><a class="idmiDrawerLink apdm" href="https://apdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">👥</span> APDM</a><a class="idmiDrawerLink ssdm" href="https://ssdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🛡️</span> SSDM</a><a class="idmiDrawerLink pajsk" href="https://pajsk.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏃</span> PAJSK</a><a class="idmiDrawerLink epangkat" href="https://epangkat.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">📈</span> e-Pangkat</a><a class="idmiDrawerLink epsa" href="https://www.epsa.gov.my/" target="_blank" rel="noopener"><span class="ico">🎓</span> EPSA</a></section></aside><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Log masuk menggunakan ID ArabSK atau e-mel Master Admin, bersama kata laluan akaun.</p><label>ID pengguna / e-mel Master Admin</label><input id="arabskEmail" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" class="schoolField" placeholder="ID guru atau e-mel Master Admin"><label>Kata laluan</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Kata laluan akaun"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn">LOG MASUK</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
+<div id="idmiLocalBackup" class="schoolList" style="margin-top:12px"><b>💾 Sandaran data peranti</b><p class="schoolNote">Simpan salinan data murid, kelas, tugasan, keputusan dan bukti suara ke telefon. Gunakan fail sandaran ini jika bertukar peranti atau data terpadam.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="schoolBtn" id="idmiExportBackup" type="button">⬇️ MUAT TURUN SANDARAN</button><button class="schoolBtn" id="idmiImportBackup" type="button">⬆️ PULIHKAN SANDARAN</button><input id="idmiBackupFile" type="file" accept=".json,application/json" style="display:none"></div><div id="idmiBackupStatus" class="schoolNote" aria-live="polite">Sandaran manual tersedia walaupun tanpa internet.</div></div><button class="schoolBtn" id="arabskCloudOpen" type="button" onclick="var m=document.getElementById('arabskCloudModal');if(m){m.removeAttribute('hidden');m.style.cssText+=';display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;inset:0!important;z-index:2147483647!important;overflow:auto!important;';document.body.appendChild(m);document.body.style.overflow='hidden';}else{alert('Borang log masuk tidak ditemui. Sila muat semula portal.');}">☁️ LOG MASUK / SYNC ARABSK</button><div class="schoolTabs"><button data-role="admin">Pentadbir</button><button data-role="teacher">Guru</button><button data-role="student">Murid</button></div><section id="idmiDashboard" class="idmiDash" aria-live="polite"></section><div id="schoolRoleArea"></div></div></div><button id="idmiDrawerTab" type="button" aria-controls="idmiSideDrawer" aria-expanded="false">☰ MENU PdP</button><button id="idmiTeacherServicesTab" type="button" aria-controls="idmiSideDrawer">🧑‍🏫 KHIDMAT GURU</button><div id="idmiDrawerShade"></div><aside id="idmiSideDrawer" aria-label="Menu pintas IDMI"><div class="idmiDrawerBrand"><b>I.D.M.I</b><small>INTEGRATED DIGITAL MASTERY INTELLIGENCE</small></div><section class="idmiDrawerPane active" data-drawer-pane="pdp"><div class="idmiDrawerSection">PEMBELAJARAN & PENGAJARAN</div><button class="idmiDrawerLink home" data-home="1"><span class="ico">⌂</span> MENU UTAMA IDMI</button><div class="idmiDrawerHint">Akses ruang pembelajaran, aktiviti Bahasa Arab, pengurusan kelas, tugasan, RPH, pemantauan murid dan intervensi melalui menu utama IDMI.</div></section><section class="idmiDrawerPane" data-drawer-pane="khidmat" hidden><div class="idmiDrawerSection">PAUTAN PERKHIDMATAN GURU</div><a class="idmiDrawerLink hrmis" href="https://hrmis2.eghrmis.gov.my/" target="_blank" rel="noopener"><span class="ico">👤</span> HRMIS 2.0</a><a class="idmiDrawerLink delima" href="https://d2.delima.edu.my/" target="_blank" rel="noopener"><span class="ico">📘</span> DELIMa</a><a class="idmiDrawerLink idme" href="https://idme.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🪪</span> idMe</a><a class="idmiDrawerLink gaji" href="https://epenyatagaji-laporan.anm.gov.my/" target="_blank" rel="noopener"><span class="ico">💳</span> ePenyata Gaji</a><a class="idmiDrawerLink splkpm" href="https://splkpm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏅</span> SPLKPM</a><a class="idmiDrawerLink operasi" href="https://eoperasi.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">⚙️</span> e-Operasi</a><a class="idmiDrawerLink apdm" href="https://apdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">👥</span> APDM</a><a class="idmiDrawerLink ssdm" href="https://ssdm.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🛡️</span> SSDM</a><a class="idmiDrawerLink pajsk" href="https://pajsk.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">🏃</span> PAJSK</a><a class="idmiDrawerLink epangkat" href="https://epangkat.moe.gov.my/" target="_blank" rel="noopener"><span class="ico">📈</span> e-Pangkat</a><a class="idmiDrawerLink epsa" href="https://www.epsa.gov.my/" target="_blank" rel="noopener"><span class="ico">🎓</span> EPSA</a></section></aside><div id="arabskCloudModal" style="display:none;position:fixed;z-index:2000;inset:0;background:#071525ee;overflow:auto;padding:18px"><div style="max-width:480px;margin:6vh auto;background:#263b24;border:1px solid #ffe17a;border-radius:20px;padding:20px;color:#fffdf2"><h2>☁️ ArabSK · Akaun Guru</h2><p style="font-size:13px;line-height:1.5">Log masuk menggunakan ID ArabSK atau e-mel Master Admin, bersama kata laluan akaun.</p><label>ID pengguna / e-mel Master Admin</label><input id="arabskEmail" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" class="schoolField" placeholder="ID guru atau e-mel Master Admin"><label>Kata laluan</label><input id="arabskPassword" type="password" autocomplete="current-password" class="schoolField" placeholder="Kata laluan akaun"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="schoolBtn" id="arabskSignIn" type="button">LOG MASUK</button><button class="schoolBtn" id="arabskSignOut" style="background:#ffc3b8;color:#321">LOG KELUAR</button></div><div id="arabskCloudMsg" class="schoolNote" aria-live="polite"></div><div id="arabskCloudChoice" style="display:none;margin-top:12px"><p>Ada sandaran awan untuk akaun ini. Pilih tindakan:</p><button class="schoolBtn" id="arabskRestore">PULIHKAN DATA AWAN KE PERANTI</button><button class="schoolBtn" id="arabskUpload">SIMPAN DATA PERANTI KE AWAN</button></div><button class="schoolBtn" id="arabskOpenTeacherControl" type="button" style="display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#d9f5ff,#76c9e8);color:#173044">MASUK KE KAWALAN GURU</button><button class="exit" id="arabskCloudClose" style="margin-top:12px">TUTUP</button></div></div><div id="toast"></div><div id="modeBadge">🗣️ MOD BINA AYAT <button id="endMode">TAMAT</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -3049,44 +3049,39 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
-<script id="idmi-login-independent-v10">
+<script id="idmi-login-independent-v11">
 (function(){
- const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
- const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
- function boot(){
-  const btn=document.getElementById('arabskSignIn');
-  const msg=document.getElementById('arabskCloudMsg');
-  const email=document.getElementById('arabskEmail');
-  const pass=document.getElementById('arabskPassword');
-  if(!btn||btn.dataset.idmiIndependentBound==='1')return;
-  btn.dataset.idmiIndependentBound='1';
-  btn.addEventListener('click',async function(ev){
-   ev.preventDefault();ev.stopImmediatePropagation();
-   const login=(email?.value||'').trim().toLowerCase();
-   const password=pass?.value||'';
-   const say=t=>{if(msg)msg.textContent=t;};
-   if(!login||!password){say('Masukkan e-mel dan kata laluan dahulu.');return;}
-   if(!window.supabase?.createClient){say('Sambungan Supabase belum dimuatkan. Muat semula portal.');return;}
-   btn.disabled=true;say('Menyambung ke akaun IDMI…');
-   try{
-    const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    const {data,error}=await client.auth.signInWithPassword({email:login,password});
-    if(error)throw error;
-    if(!data?.session?.access_token)throw new Error('Sesi log masuk tidak diterima.');
-    say('Pengesahan kata laluan berjaya. Menyediakan sesi IDMI…');
-    sessionStorage.setItem('idmi_auto_open_after_login','1');
-    setTimeout(()=>location.reload(),700);
-   }catch(err){say('Log masuk gagal: '+(err?.message||String(err)));btn.disabled=false;}
-  },true);
- }
- function autoOpen(){
-  if(sessionStorage.getItem('idmi_auto_open_after_login')!=='1')return;
-  sessionStorage.removeItem('idmi_auto_open_after_login');
-  const opener=document.getElementById('arabskCloudOpen');
-  if(opener){opener.click();}else{const m=document.getElementById('arabskCloudModal');if(m)m.style.display='block';}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{boot();autoOpen();});
- else{boot();autoOpen();}
+ const SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
+ const SUPABASE_KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
+ document.addEventListener('click',async function(ev){
+  const button=ev.target && ev.target.closest ? ev.target.closest('#arabskSignIn') : null;
+  if(!button)return;
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  const emailInput=document.getElementById('arabskEmail');
+  const passwordInput=document.getElementById('arabskPassword');
+  const message=document.getElementById('arabskCloudMsg');
+  const say=t=>{if(message){message.textContent=t;message.style.display='block';}};
+  const email=(emailInput?.value||'').trim().toLowerCase();
+  const password=passwordInput?.value||'';
+  if(!email||!password){say('Masukkan e-mel dan kata laluan dahulu.');return;}
+  if(!window.supabase || typeof window.supabase.createClient!=='function'){
+   say('Modul sambungan Supabase tidak tersedia. Muat semula portal dan cuba lagi.');return;
+  }
+  button.disabled=true;
+  say('Sedang mengesahkan akaun dengan Supabase…');
+  try{
+   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const result=await client.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   if(!result.data || !result.data.session)throw new Error('Sesi log masuk tidak diterima daripada pelayan.');
+   say('Kata laluan diterima. Menyediakan sesi IDMI…');
+   sessionStorage.setItem('idmi_auto_open_after_login','1');
+   setTimeout(function(){location.reload();},900);
+  }catch(error){
+   say('Log masuk gagal: '+(error && error.message ? error.message : String(error)));
+   button.disabled=false;
+  }
+ },true);
 })();
 </script>
 </body></html>
