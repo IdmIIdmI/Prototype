@@ -1906,7 +1906,7 @@ function renderArabSKStudentRegistration(){
  };
 }
 function arabskCloudMessage(t){if(arabskCloudMsg){arabskCloudMsg.textContent=t||'';arabskCloudMsg.style.display=t?'block':'none';}}
-function arabskLoginIdToEmail(id){const v=String(id||'').trim().toLowerCase();if(!/^m(?:[1-9]|[1-5][0-9]|60)$/.test(v)&&!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(v))throw new Error('ID akaun tidak sah. Semak ID yang diberikan oleh pentadbir.');return v+'@arabsk.edu.my';}
+function arabskLoginIdToEmail(id){const v=String(id||'').trim().toLowerCase();if(!/^m(?:[1-9]|[1-5][0-9]|60)$/.test(v)&&!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(v))throw new Error('ID akaun tidak sah. Semak ID yang diberikan oleh pentadbir.');if(v==='g-45307196')return v+'@moe-dl.edu.my';return v+'@arabsk.edu.my';}
 function arabskCloudSetStatus(t){if(arabskCloudStatus)arabskCloudStatus.textContent='Awan ArabSK: '+t;}
 function arabskCloudClient(){
  if(!window.supabase?.createClient)throw new Error('Pustaka sambungan awan gagal dimuatkan. Semak internet dan buka semula fail.');
@@ -3171,7 +3171,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
    const raw=($('idmiLoginIdentity')?.value||'').trim(),password=$('idmiLoginSecret')?.value||'';
    if(!raw)throw new Error('Masukkan ID akaun.');
    if(!password)throw new Error('Masukkan kata laluan.');
-   const email=raw.includes('@')?raw.toLowerCase():raw.toLowerCase()+'@arabsk.edu.my';
+   const email=raw.includes('@')?raw.toLowerCase():arabskLoginIdToEmail(raw);
    say('Sedang mengesahkan akaun IDMI…');
    const {data,error}=await supa().auth.signInWithPassword({email,password});
    if(error)throw error;
