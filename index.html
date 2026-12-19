@@ -3048,4 +3048,45 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  setTimeout(repair,300);
 })();
 </script>
+
+<script id="idmi-login-independent-v10">
+(function(){
+ const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
+ const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
+ function boot(){
+  const btn=document.getElementById('arabskSignIn');
+  const msg=document.getElementById('arabskCloudMsg');
+  const email=document.getElementById('arabskEmail');
+  const pass=document.getElementById('arabskPassword');
+  if(!btn||btn.dataset.idmiIndependentBound==='1')return;
+  btn.dataset.idmiIndependentBound='1';
+  btn.addEventListener('click',async function(ev){
+   ev.preventDefault();ev.stopImmediatePropagation();
+   const login=(email?.value||'').trim().toLowerCase();
+   const password=pass?.value||'';
+   const say=t=>{if(msg)msg.textContent=t;};
+   if(!login||!password){say('Masukkan e-mel dan kata laluan dahulu.');return;}
+   if(!window.supabase?.createClient){say('Sambungan Supabase belum dimuatkan. Muat semula portal.');return;}
+   btn.disabled=true;say('Menyambung ke akaun IDMI…');
+   try{
+    const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const {data,error}=await client.auth.signInWithPassword({email:login,password});
+    if(error)throw error;
+    if(!data?.session?.access_token)throw new Error('Sesi log masuk tidak diterima.');
+    say('Pengesahan kata laluan berjaya. Menyediakan sesi IDMI…');
+    sessionStorage.setItem('idmi_auto_open_after_login','1');
+    setTimeout(()=>location.reload(),700);
+   }catch(err){say('Log masuk gagal: '+(err?.message||String(err)));btn.disabled=false;}
+  },true);
+ }
+ function autoOpen(){
+  if(sessionStorage.getItem('idmi_auto_open_after_login')!=='1')return;
+  sessionStorage.removeItem('idmi_auto_open_after_login');
+  const opener=document.getElementById('arabskCloudOpen');
+  if(opener){opener.click();}else{const m=document.getElementById('arabskCloudModal');if(m)m.style.display='block';}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{boot();autoOpen();});
+ else{boot();autoOpen();}
+})();
+</script>
 </body></html>
