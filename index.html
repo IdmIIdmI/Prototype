@@ -3084,4 +3084,30 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  },true);
 })();
 </script>
+
+<script id="idmi-post-login-resume-v12">
+(function(){
+ function resume(){
+  try{
+   if(sessionStorage.getItem('idmi_auto_open_after_login')!=='1')return;
+   sessionStorage.removeItem('idmi_auto_open_after_login');
+   var n=0;
+   var timer=setInterval(function(){
+    n++;
+    var open=document.getElementById('arabskCloudOpen');
+    if(open && typeof open.onclick==='function'){
+     clearInterval(timer);
+     open.click();
+    }else if(n>=30){
+     clearInterval(timer);
+     var m=document.getElementById('arabskCloudModal');
+     if(m){m.style.display='block';var msg=document.getElementById('arabskCloudMsg');if(msg)msg.textContent='Sesi log masuk telah diterima. Muat semula portal sekali lagi jika kawalan guru belum muncul.';}
+    }
+   },250);
+  }catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resume);
+ else resume();
+})();
+</script>
 </body></html>
