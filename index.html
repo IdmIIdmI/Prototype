@@ -1273,11 +1273,11 @@ function getStudentTeacherCode(studentCode){
 function getTeacherOpenActivities(teacherCode){return arabskRemoteOpenActivities;}
 refreshActivityFocusUI();
 // V1.8.18: log peristiwa append-only supaya sejarah percubaan tidak hilang apabila ringkasan tugasan dikemas kini.
-function logLearningEvent(event){schoolData.events=Array.isArray(schoolData.events)?schoolData.events:[];const ctx=window.activeTaskContext||{};const task=schoolData.tasks.find(t=>t.id===(event.taskId||ctx.taskId));schoolData.events.push({eventId:'evt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentCode:event.studentCode||ctx.studentCode||'',taskId:event.taskId||ctx.taskId||'',teacherCode:task?.teacherCode||'',className:task?.className||'',taskTitle:task?.title||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',occurredAt:new Date().toISOString()});if(schoolData.events.length>10000)schoolData.events=schoolData.events.slice(-10000);}
+function logLearningEvent(event){schoolData.events=Array.isArray(schoolData.events)?schoolData.events:[];const ctx=window.activeTaskContext||{};const task=schoolData.tasks.find(t=>t.id===(event.taskId||ctx.taskId));schoolData.events.push({eventId:'evt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentCode:event.studentCode||ctx.studentCode||window.activeStudentCode||'',taskId:event.taskId||ctx.taskId||'',teacherCode:task?.teacherCode||'',className:task?.className||'',taskTitle:task?.title||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',occurredAt:new Date().toISOString()});if(schoolData.events.length>10000)schoolData.events=schoolData.events.slice(-10000);const latest=schoolData.events[schoolData.events.length-1];if(latest?.studentCode&&typeof arabskQueueLearningAttempt==='function')arabskQueueLearningAttempt(latest);}
 function saveTaskResult(taskId,studentCode,mark,total,kind){const task=schoolData.tasks.find(t=>t.id===taskId);if(!task)return;const old=schoolData.results.findIndex(r=>r.taskId===taskId&&r.studentCode===studentCode);const submittedAt=new Date().toISOString();const result={taskId,studentCode,teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,mark:mark===null?null:Number(mark),total:total===null?null:Number(total),kind,status:'Selesai',submittedAt};if(old>=0)schoolData.results[old]=result;else schoolData.results.push(result);logLearningEvent({studentCode,taskId,eventType:'tugasan_dihantar',section:kind,detail:mark===null?'Tugasan dihantar tanpa markah automatik':`Markah ${mark}/${total}`});saveSchool();}
 function saveSchool(){localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));if(typeof arabskQueueCloudSave==='function')arabskQueueCloudSave();renderSchoolUsers();renderIDMIDashboard();renderStudentMonitoring();if(typeof renderIDMIOrbit==='function')renderIDMIOrbit()}
 // Rekod kosa kata agregat dikekalkan; setiap cubaan turut disimpan sebagai peristiwa berasingan.
-function recordWordAttempt(item,section,ok){const code=window.activeTaskContext?.studentCode;if(!code||!item)return;schoolData.mastery=schoolData.mastery||{};schoolData.mastery[code]=schoolData.mastery[code]||{};const key=item.ms;const rec=schoolData.mastery[code][key]||{ar:item.ar,ms:item.ms,attempts:0,correct:0,wrong:0,sections:[]};rec.ar=item.ar;rec.ms=item.ms;rec.attempts=(rec.attempts||0)+1;if(ok)rec.correct=(rec.correct||0)+1;else rec.wrong=(rec.wrong||0)+1;if(!rec.sections.includes(section))rec.sections.push(section);rec.lastAttempt=new Date().toISOString();schoolData.mastery[code][key]=rec;logLearningEvent({studentCode:code,eventType:'percubaan_kosa_kata',section,wordAr:item.ar,wordMs:item.ms,correct:!!ok,detail:ok?'Jawapan betul':'Jawapan salah'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));if(typeof arabskQueueCloudSave==='function')arabskQueueCloudSave();}
+function recordWordAttempt(item,section,ok){const code=window.activeTaskContext?.studentCode||window.activeStudentCode;if(!code||!item)return;schoolData.mastery=schoolData.mastery||{};schoolData.mastery[code]=schoolData.mastery[code]||{};const key=item.ms;const rec=schoolData.mastery[code][key]||{ar:item.ar,ms:item.ms,attempts:0,correct:0,wrong:0,sections:[]};rec.ar=item.ar;rec.ms=item.ms;rec.attempts=(rec.attempts||0)+1;if(ok)rec.correct=(rec.correct||0)+1;else rec.wrong=(rec.wrong||0)+1;if(!rec.sections.includes(section))rec.sections.push(section);rec.lastAttempt=new Date().toISOString();schoolData.mastery[code][key]=rec;logLearningEvent({studentCode:code,eventType:'percubaan_kosa_kata',section,wordAr:item.ar,wordMs:item.ms,correct:!!ok,detail:ok?'Jawapan betul':'Jawapan salah'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));if(typeof arabskQueueCloudSave==='function')arabskQueueCloudSave();}
 function getStudentLearningProfile(studentCode){const events=(schoolData.events||[]).filter(e=>e.studentCode===studentCode).sort((a,b)=>new Date(a.occurredAt)-new Date(b.occurredAt));const attempts=events.filter(e=>e.eventType==='percubaan_kosa_kata');const completed=events.filter(e=>e.eventType==='tugasan_dihantar');const correct=attempts.filter(e=>e.correct===true).length;const wrong=attempts.filter(e=>e.correct===false).length;const latest=events.length?events[events.length-1]:null;const errors={};attempts.filter(e=>e.correct===false).forEach(e=>{const k=e.wordMs||'Tidak dikenal pasti';errors[k]=(errors[k]||0)+1});return {events,attempts:attempts.length,correct,wrong,completed:completed.length,latest,errors};}
 function masteryAttempts(m){return Number(m?.attempts??m?.correct??0)}
 function masteryStatus(m){const attempts=masteryAttempts(m);if(!m||!attempts)return {label:'Belum dicuba',pct:0};const pct=Math.round((m.correct||0)/attempts*100);if(attempts>=3&&pct>=80)return {label:'Menguasai',pct};return {label:'Perlu latihan',pct};}
@@ -1661,7 +1661,7 @@ function renderRole(){
 
  }
  }else{
-  const students=schoolData.users.filter(u=>u.role==='student');roleArea.innerHTML=`<h3>Ruang murid</h3>${students.length?`<label>Nama murid</label><select id="activeStudent" class="schoolField">${students.map(st=>`<option value="${escSchool(st.code)}">${escSchool(st.name)}</option>`).join('')}</select><div class="schoolList"><b>Kelas</b><div id="studentClasses"></div></div><div class="schoolList"><b>Tugasan saya</b><div id="studentTasks"></div></div><button class="schoolBtn" id="goPlay">Mula permainan</button>`:'<p>Belum ada akaun murid. Minta pentadbir mendaftarkan akaun demo.</p>'}<p class="schoolNote">Tugasan dan rekod ini disimpan pada peranti yang sama. Belum ada log masuk sebenar atau penyegerakan berpusat.</p>`;
+  const students=schoolData.users.filter(u=>u.role==='student');roleArea.innerHTML=`<h3>Ruang murid</h3>${students.length?`<label>Nama murid</label><select id="activeStudent" class="schoolField">${students.map(st=>`<option value="${escSchool(st.code)}">${escSchool(st.name)}</option>`).join('')}</select><div class="schoolList"><b>Kelas</b><div id="studentClasses"></div></div><div class="schoolList"><b>Tugasan saya</b><div id="studentTasks"></div></div><button class="schoolBtn" id="goPlay">Mula permainan</button>`:'<p>Belum ada akaun murid. Minta pentadbir mendaftarkan akaun demo.</p>'}<p class="schoolNote">Akaun murid yang telah log masuk akan menghantar rekod aktiviti ke pangkalan data awan apabila internet tersedia.</p>`;
   if(students.length){const draw=()=>{const code=document.getElementById('activeStudent').value;window.activeStudentCode=code;refreshActivityFocusUI();const classes=schoolData.classes.filter(c=>c.studentCodes.includes(code));document.getElementById('studentClasses').innerHTML=classes.map(c=>`<div class="schoolItem"><span><b>${escSchool(c.name)}</b><br><small>Guru: ${escSchool(schoolData.users.find(u=>u.code===c.teacherCode)?.name||'Belum ditetapkan')}</small></span></div>`).join('')||'<p class="small">Belum dimasukkan ke mana-mana kelas.</p>';const tasks=schoolData.tasks.filter(t=>classes.some(c=>c.name===t.className&&c.teacherCode===t.teacherCode));document.getElementById('studentTasks').innerHTML=tasks.map(t=>{const r=schoolData.results.find(x=>x.taskId===t.id&&x.studentCode===code);return `<div class="schoolItem"><span><b>${escSchool(t.title)}</b><br><small>${escSchool(t.className)} · ${escSchool(t.activityLabel)} · SP ${escSchool(t.sp||'—')}</small>${t.objective?`<br><small>Objektif: ${escSchool(t.objective)}</small>`:''}${t.instructions?`<br><small>Arahan: ${escSchool(t.instructions).replace(/\n/g,' · ')}</small>`:''}<br><small>Status: ${r?'Selesai'+(r.mark!==null?' · Markah '+r.mark+'/'+r.total:''):'Belum dihantar'}</small>${t.note?`<br><small>${escSchool(t.note)}</small>`:''}</span><button class="schoolBtn" data-starttask="${escSchool(t.id)}" style="padding:6px 9px">${r?'Ulang':'Mula'}</button></div>`}).join('')||'<p class="small">Tiada tugasan diberikan.</p>';document.querySelectorAll('[data-starttask]').forEach(b=>b.onclick=()=>{const task=schoolData.tasks.find(t=>t.id===b.dataset.starttask);if(!task)return;schoolPanel.style.display='none';document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');showReturnMainButton();controls.enabled=true;window.activeTaskContext={taskId:task.id,studentCode:code};logLearningEvent({studentCode:code,taskId:task.id,eventType:'tugasan_dimulakan',section:task.activityLabel,detail:'Murid memulakan tugasan'});localStorage.setItem('ma_school_demo',JSON.stringify(schoolData));if(typeof arabskQueueCloudSave==='function')arabskQueueCloudSave();openPanel(task.activity);if(task.activity===1){setTimeout(()=>renderSpeakingTask(task,code),250)}else if(task.activity!==5){setTimeout(()=>{const area=document.getElementById('panelContent');if(!area||document.getElementById('submitTaskResult'))return;const b=document.createElement('button');b.id='submitTaskResult';b.className='choice';b.textContent='✓ Hantar tugasan selesai';b.style.cssText='display:block;margin:14px auto;background:#b9f6ca;color:#123';b.onclick=()=>{saveTaskResult(task.id,code,null,null,task.activityLabel);window.activeTaskContext=null;b.disabled=true;b.textContent='✓ Tugasan telah dihantar';alert('Tugasan berjaya dihantar.');};area.appendChild(b);},250)}});};draw();document.getElementById('activeStudent').onchange=draw;document.getElementById('goPlay').onclick=()=>{schoolPanel.style.display='none';document.getElementById('menu').style.display='none';document.body.classList.remove('menu-open');showReturnMainButton();controls.enabled=true};}
  }
 }
@@ -1884,7 +1884,7 @@ function renderArabSKStudentRegistration(){
  };
 }
 function arabskCloudMessage(t){if(arabskCloudMsg)arabskCloudMsg.textContent=t;}
-function arabskLoginIdToEmail(id){const v=String(id||'').trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(v))throw new Error('ID mesti 3–32 aksara: huruf, nombor, titik, garis atau garis bawah.');return v+'@arabsk.edu.my';}
+function arabskLoginIdToEmail(id){const v=String(id||'').trim().toLowerCase();if(!/^m(?:[1-9]|[1-5][0-9]|60)$/.test(v)&&!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(v))throw new Error('ID mesti ID murid M1–M60 atau 3–32 aksara huruf/nombor.');return v+'@arabsk.edu.my';}
 function arabskCloudSetStatus(t){if(arabskCloudStatus)arabskCloudStatus.textContent='Awan ArabSK: '+t;}
 function arabskCloudClient(){
  if(!window.supabase?.createClient)throw new Error('Pustaka sambungan awan gagal dimuatkan. Semak internet dan buka semula fail.');
@@ -1911,6 +1911,30 @@ async function arabskActivityApi(action, extra={}){
  if(!res.ok||out.success===false)throw new Error(out.message||out.error||('Permintaan kawalan aktiviti gagal (HTTP '+res.status+').'));
  return out;
 }
+const ARABSK_PENDING_ATTEMPTS_KEY='arabsk_pending_learning_attempts_v1';
+function arabskReadPendingLearningAttempts(){try{const a=JSON.parse(localStorage.getItem(ARABSK_PENDING_ATTEMPTS_KEY)||'[]');return Array.isArray(a)?a:[];}catch{return [];}}
+function arabskQueueLearningAttempt(event){
+ if(!event?.studentCode)return;
+ const queue=arabskReadPendingLearningAttempts();if(queue.some(x=>x.eventId===event.eventId))return;
+ queue.push({eventId:event.eventId,studentCode:event.studentCode,taskId:event.taskId||'',eventType:event.eventType||'aktiviti',section:event.section||'',wordAr:event.wordAr||'',wordMs:event.wordMs||'',correct:typeof event.correct==='boolean'?event.correct:null,detail:event.detail||'',taskTitle:event.taskTitle||'',occurredAt:event.occurredAt||new Date().toISOString()});
+ localStorage.setItem(ARABSK_PENDING_ATTEMPTS_KEY,JSON.stringify(queue.slice(-5000)));arabskFlushLearningAttempts();
+}
+let arabskLearningFlushBusy=false;
+async function arabskFlushLearningAttempts(){
+ if(arabskLearningFlushBusy||!navigator.onLine||!arabskSession?.access_token||String(window.arabskVerifiedRole||'')!=='student')return;
+ const queue=arabskReadPendingLearningAttempts();if(!queue.length)return;arabskLearningFlushBusy=true;
+ try{
+  while(queue.length&&navigator.onLine&&arabskSession?.access_token&&String(window.arabskVerifiedRole||'')==='student'){
+   const event=queue[0];
+   const response=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+arabskSession.access_token},body:JSON.stringify({action:'record_learning_attempt',event})});
+   const result=await response.json().catch(()=>({}));if(!response.ok||result.success===false)throw new Error(result.message||result.error||('Rekod gagal dihantar (HTTP '+response.status+').'));
+   queue.shift();localStorage.setItem(ARABSK_PENDING_ATTEMPTS_KEY,JSON.stringify(queue));
+  }
+  if(!queue.length)arabskCloudSetStatus('rekod aktiviti murid disegerakkan');
+ }catch(e){arabskCloudSetStatus('rekod aktiviti menunggu penghantaran · '+(e.message||String(e)));}
+ finally{arabskLearningFlushBusy=false;}
+}
+window.addEventListener('online',()=>arabskFlushLearningAttempts());
 async function arabskCloudGetSession(){const c=arabskCloudClient();const {data,error}=await c.auth.getSession();if(error)throw error;arabskSession=data.session;arabskCloudSetStatus(arabskSession?('log masuk: '+arabskSession.user.email):'belum log masuk');return arabskSession;}
 async function arabskCloudRead(){const c=arabskCloudClient();const {data,error}=await c.from('arabsk_cloud_backups').select('payload,updated_at').eq('owner_id',arabskSession.user.id).maybeSingle();if(error)throw error;return data;}
 async function arabskCloudWrite(){
@@ -1965,21 +1989,35 @@ async function arabskVerifyAccountRole(){
  const {data,error}=await c.from('profiles').select('id,role,full_name').eq('id',arabskSession.user.id).maybeSingle();
  if(error)throw new Error('Tidak dapat mengesahkan peranan akaun melalui profiles: '+error.message);
  const role=String(data?.role||'').toLowerCase();
- if(!['teacher','admin','administrator'].includes(role))throw new Error('Akaun ini bukan akaun guru/pentadbir yang diluluskan. Hubungi pentadbir.');
+ if(!['teacher','admin','administrator','student'].includes(role))throw new Error('Peranan akaun ArabSK tidak sah. Hubungi pentadbir.');
  window.arabskVerifiedRole=role;
  return role;
 }
 async function arabskCloudAfterLogin(){const row=await arabskCloudRead();if(row){arabskCloudPending=row;document.getElementById('arabskCloudChoice').style.display='block';arabskCloudMessage('Sandaran ditemui, dikemas kini: '+new Date(row.updated_at).toLocaleString('ms-MY')+'. Pilih pulih atau simpan data peranti.');}else{document.getElementById('arabskCloudChoice').style.display='none';arabskCloudMessage('Akaun berjaya disambungkan. Belum ada sandaran awan; data peranti semasa boleh disimpan.');await arabskCloudWrite();}}
+function arabskEnterStudentSpace(){
+ const user=arabskSession?.user;
+ if(!user||String(window.arabskVerifiedRole||'')!=='student')throw new Error('Akaun murid belum disahkan.');
+ const code=String(user.user_metadata?.arabsk_login_id||user.email?.split('@')[0]||'').trim().toUpperCase();
+ if(!/^M([1-9]|[1-5][0-9]|60)$/.test(code))throw new Error('ID akaun murid tidak sah.');
+ const name=String(user.user_metadata?.full_name||code).trim();
+ if(!schoolData.users.some(u=>String(u.code||'').toUpperCase()===code))schoolData.users.push({name,code,role:'student',email:user.email,authProvider:'supabase'});
+ window.activeStudentCode=code;schoolRole='student';
+ schoolPanel.classList.remove('idmiLanding');schoolPanel.classList.add('idmiRoleView');schoolPanel.style.display='block';
+ renderRole();
+ const picker=document.getElementById('activeStudent');if(picker){picker.value=code;picker.dispatchEvent(new Event('change'));}
+ arabskCloudModal.style.display='none';arabskFlushLearningAttempts();
+}
 document.getElementById('arabskCloudOpen').onclick=async()=>{
  arabskCloudModal.style.display='block';
  arabskCloudMessage('Menyemak sesi akaun guru…');
  try{
   await arabskCloudGetSession();
   if(arabskSession){
+   const verifiedRole=await arabskVerifyAccountRole();
    arabskCloudSetStatus('log masuk: '+arabskSession.user.email);
    await refreshRemoteActivityAccess();
-   try{await arabskCloudAfterLogin();}
-   catch(e){arabskCloudMessage('Log masuk berjaya, tetapi sandaran awan gagal dibaca: '+(e.message||String(e))+'. Kawalan aktiviti telah disemak.');}
+   try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
+   if(verifiedRole==='student')arabskEnterStudentSpace();
   }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
  }catch(e){arabskCloudMessage('Gagal menyemak sesi: '+(e.message||String(e)));}
 };
@@ -2012,12 +2050,15 @@ document.getElementById('arabskSignIn').onclick=async()=>{
   arabskCloudSetStatus('log masuk: '+loginId);
   arabskCloudMessage('Log masuk berjaya. Mengesahkan peranan akaun…');
   const verifiedRole=await arabskVerifyAccountRole();
-  renderArabSKStudentRegistration();
-  if(verifiedRole==='teacher')await refreshRemoteActivityAccess();
-  try{
-   await arabskCloudAfterLogin();
-  }catch(e){
-   arabskCloudMessage('Log masuk berjaya dan sesi guru aktif. Namun sandaran awan bermasalah: '+(e.message||String(e))+'. Kawalan aktiviti telah disemak.');
+  if(verifiedRole==='student'){
+   await refreshRemoteActivityAccess();
+   try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun murid aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
+   arabskEnterStudentSpace();
+  }else{
+   renderArabSKStudentRegistration();
+   if(verifiedRole==='teacher')await refreshRemoteActivityAccess();
+   try{await arabskCloudAfterLogin();}
+   catch(e){arabskCloudMessage('Log masuk berjaya. Namun sandaran awan bermasalah: '+(e.message||String(e))+'.');}
   }
  }catch(e){
   arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));
