@@ -2000,7 +2000,7 @@ window.addEventListener('offline',()=>arabskCloudSetStatus('luar talian · perub
 window.addEventListener('focus',()=>{if(arabskSession&&arabskCloudDirty&&navigator.onLine)arabskQueueCloudSave();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&arabskSession&&arabskCloudDirty&&navigator.onLine)arabskQueueCloudSave();});
 window.addEventListener('pagehide',()=>{if(arabskSession&&arabskCloudDirty)arabskCloudSetStatus('ada perubahan belum disahkan tersimpan · buka semula portal ketika talian tersedia');});
-async async function arabskVerifyAccountRole(){
+async function arabskVerifyAccountRole(){
  if(!arabskSession?.user?.id)throw new Error('Sesi tidak sah.');
  const c=arabskCloudClient();
  const {data,error}=await c.from('profiles').select('id,role,full_name,school_id,access_status').eq('id',arabskSession.user.id).maybeSingle();
