@@ -2061,37 +2061,45 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
 // Pendaftaran akaun guru awam dimatikan. Pentadbir mesti mewujudkan akaun melalui proses pentadbiran yang disahkan di server. Client-side hiding bukan kawalan keselamatan; Edge Function/RLS mesti menguatkuasakan peranan.
 const publicTeacherSignup=document.getElementById('arabskSignUp');if(publicTeacherSignup)publicTeacherSignup.remove();
 document.getElementById('arabskSignIn').onclick=async()=>{
- const b=document.getElementById('arabskSignIn');b.disabled=true;
+ const b=document.getElementById('arabskSignIn');
+ if(b.disabled)return;
+ b.disabled=true;
  try{
-  const loginId=document.getElementById('arabskEmail').value.trim(),email=loginId.includes('@')?loginId.toLowerCase():arabskLoginIdToEmail(loginId),password=document.getElementById('arabskPassword').value;
+  const loginId=document.getElementById('arabskEmail').value.trim();
+  const email=loginId.includes('@')?loginId.toLowerCase():arabskLoginIdToEmail(loginId);
+  const password=document.getElementById('arabskPassword').value;
+  if(!loginId)throw new Error('Masukkan ID pengguna atau e-mel Master Admin.');
   if(!password)throw new Error('Masukkan kata laluan.');
-  arabskCloudMessage('Sedang log masuk ke ArabSK…');
+  arabskCloudMessage('Sedang mengesahkan akaun Master Admin…');
   const {data,error}=await arabskCloudClient().auth.signInWithPassword({email,password});
   if(error)throw error;
   arabskSession=data.session||null;
-  if(!arabskSession)throw new Error('Log masuk tidak memulangkan sesi. Cuba semula.');
+  if(!arabskSession)throw new Error('Sesi log masuk tidak diterima. Cuba semula.');
   arabskCloudSetStatus('akaun disambungkan');
-  arabskCloudMessage('Log masuk berjaya. Mengesahkan peranan akaun…');
   const verifiedRole=await arabskVerifyAccountRole();
-  if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
+  if(verifiedRole==='master_admin'||verifiedRole==='school_admin'){
+   if(typeof window.idmiRenderAccessConsole!=='function')throw new Error('Panel pentadbiran belum dimuatkan. Muat semula portal dan cuba lagi.');
+   arabskCloudMessage('Akaun disahkan. Membuka panel '+(verifiedRole==='master_admin'?'Master Admin':'School Admin')+'…');
+   await window.idmiRenderAccessConsole(verifiedRole);
+   const accessPanel=document.getElementById('idmiLiveAccessPanel');
+   if(!accessPanel||accessPanel.style.display==='none')throw new Error('Panel pentadbiran gagal dipaparkan.');
+   arabskCloudModal.style.display='none';
+   arabskCloudModal.setAttribute('aria-hidden','true');
+   document.body.style.overflow='';
+   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
+   setTimeout(()=>accessPanel.scrollIntoView({behavior:'smooth',block:'start'}),180);
+   return;
+  }
   if(verifiedRole==='student'){
    await refreshRemoteActivityAccess();
    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun murid aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
    arabskEnterStudentSpace();
-  }else{
-   renderArabSKStudentRegistration();
-   if(verifiedRole==='teacher')await refreshRemoteActivityAccess();
-   try{await arabskCloudAfterLogin();}
-   catch(e){arabskCloudMessage('Log masuk berjaya. Namun sandaran awan bermasalah: '+(e.message||String(e))+'.');}
-   if(['master_admin','school_admin'].includes(verifiedRole)){
-    arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
-    arabskCloudMessage('Log masuk berjaya. Membuka panel '+(verifiedRole==='master_admin'?'Master Admin':'School Admin')+'…');
-    arabskCloudModal.style.display='none';
-    document.body.style.overflow='';
-    const accessPanel=document.getElementById('idmiLiveAccessPanel');
-    if(accessPanel){accessPanel.style.display='block';setTimeout(()=>accessPanel.scrollIntoView({behavior:'smooth',block:'start'}),150);}
-   }
+   return;
   }
+  renderArabSKStudentRegistration();
+  if(verifiedRole==='teacher')await refreshRemoteActivityAccess();
+  try{await arabskCloudAfterLogin();}
+  catch(e){arabskCloudMessage('Log masuk berjaya. Namun sandaran awan bermasalah: '+(e.message||String(e))+'.');}
  }catch(e){
   arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));
   arabskCloudSetStatus('log masuk gagal');
