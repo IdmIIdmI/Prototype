@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>IDMI ArabSK V1.10.64 — Jurulatih Sebutan Adaptif</title>
+<title>IDMI ArabSK V1.11.12 — Portal Guru Login Stabil</title>
 <style>
 :root{--navy:#263b24;--cyan:#b4d47a;--gold:#f4c95d;--white:#fffdf2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;background:#263b24;color:var(--white)}
@@ -2232,20 +2232,42 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    if(verifiedRole==='master_admin'||verifiedRole==='school_admin'){
     if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
    }else if(verifiedRole==='teacher'){
-     const teacherButton=document.getElementById('arabskOpenTeacherControl');
-     if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
-     // Jalankan pengendali Ruang Guru secara terus selepas profil disahkan.
-     // Ini mengelakkan klik sintetik terlepas ketika modal log masuk masih aktif.
-     window.arabskVerifiedRole='teacher';
-     arabskCloudMessage('Akaun disahkan. Membuka Ruang Guru…');
-     const openTeacher=teacherButton.onclick;
-     if(typeof openTeacher!=='function')throw new Error('Fungsi pembukaan Ruang Guru belum dimuatkan. Muat semula portal.');
-     await openTeacher.call(teacherButton);
-     Promise.resolve().then(()=>window.refreshRemoteActivityAccess?.()).catch(e=>console.warn('IDMI activity access:',e));
-     Promise.resolve().then(()=>window.arabskCloudAfterLogin?.()).catch(e=>{
-      console.warn('IDMI cloud backup:',e);
-     });
-    }else if(verifiedRole==='student'){
+      // Buka portal guru terus daripada pengesahan profil; tidak bergantung pada butang tersembunyi.
+      window.arabskVerifiedRole='teacher';
+      arabskCloudMessage('Akaun disahkan. Membuka Ruang Guru…');
+      schoolRole='teacher';
+      schoolPanel.classList.remove('idmiLanding');
+      schoolPanel.classList.add('idmiRoleView');
+      schoolPanel.style.setProperty('display','block','important');
+      schoolPanel.style.setProperty('visibility','visible','important');
+      schoolPanel.style.setProperty('opacity','1','important');
+      schoolPanel.style.setProperty('z-index','99999','important');
+      const roleHost=document.getElementById('schoolRoleArea')||roleArea;
+      if(roleHost)roleHost.style.setProperty('display','block','important');
+      const menu=document.getElementById('menu');
+      if(menu)menu.style.setProperty('display','none','important');
+      document.body.classList.remove('menu-open');
+      const home=document.getElementById('idmiUniversalHome');
+      if(home)home.style.display='inline-flex';
+      arabskCloudModal.style.display='none';
+      arabskCloudModal.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+      try{renderRole();}
+      catch(e){
+       console.error('IDMI renderRole:',e);
+       if(roleHost)roleHost.innerHTML='<section class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Akaun guru berjaya disahkan. Paparan penuh sedang dipulihkan.</p><p class="schoolNote">Ralat paparan: '+String(e.message||e).replace(/[&<>"]/g,'')+'</p></section>';
+      }
+      const safe=(label,fn)=>{try{if(typeof fn==='function')fn();}catch(e){console.error('IDMI '+label+':',e);}};
+      safe('direktori guru',renderSchoolUsers);
+      Promise.resolve().then(()=>idmiLoadTeacherProgress()).then(()=>idmiLoadTeacherAssignments()).catch(e=>console.error('IDMI data awan guru:',e));
+      safe('pendaftaran murid',renderArabSKStudentRegistration);
+      safe('orbit guru',mountIDMIOrbitForTeacher);
+      safe('navigasi guru',setupIDMITeacherPages);
+      safe('tetapan aktiviti',refreshActivityFocusUI);
+      window.scrollTo({top:0,behavior:'instant'});
+      Promise.resolve().then(()=>window.refreshRemoteActivityAccess?.()).catch(e=>console.warn('IDMI activity access:',e));
+      Promise.resolve().then(()=>window.arabskCloudAfterLogin?.()).catch(e=>console.warn('IDMI cloud backup:',e));
+   }else if(verifiedRole==='student'){
     arabskEnterStudentSpace();
    }
   }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
