@@ -3277,19 +3277,30 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
    const {data:profile,error:profileError}=await supa().from('profiles').select('id,role,full_name,school_id,access_status').eq('id',session.user.id).maybeSingle();
    if(profileError)throw new Error('Akaun berjaya disahkan tetapi profil tidak dapat dibaca: '+profileError.message);
    const role=String(profile?.role||'').toLowerCase();
-   if(!['master_admin','school_admin'].includes(role))throw new Error('Akaun ini bukan Master Admin atau School Admin. Peranan dikesan: '+(role||'tiada rekod')+'.');
+   if(!['master_admin','school_admin','teacher'].includes(role))throw new Error('Peranan akaun ini belum dibenarkan untuk portal IDMI. Peranan dikesan: '+(role||'tiada rekod')+'.');
    if(String(profile?.access_status||'active')!=='active')throw new Error('Akses akaun belum aktif atau telah disekat.');
-   if(role!=='master_admin'&&!profile.school_id)throw new Error('Akaun School Admin belum dipautkan kepada sekolah.');
+   if(role!=='master_admin'&&!profile.school_id)throw new Error('Akaun '+role+' belum dipautkan kepada sekolah.');
    window.arabskVerifiedRole=role;window.idmiProfile=profile;window.arabskSession=session;
+   arabskSession=session;
    status('akaun disambungkan · '+role);
-   say('Akaun disahkan. Membuka panel '+(role==='master_admin'?'Master Admin':'School Admin')+'…');
-   if(typeof window.idmiRenderAccessConsole==='function'){
-    await window.idmiRenderAccessConsole(role);
-    const panel=$('idmiLiveAccessPanel');if(!panel||panel.style.display==='none')throw new Error('Panel pentadbiran gagal dipaparkan.');
-   }else fallbackPanel(role,session);
-   const modal=$('arabskCloudModal');if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
-   document.body.style.overflow='';
-   status('akaun disambungkan · '+role);
+   if(role==='teacher'){
+    say('Akaun guru disahkan. Membuka ruang Guru…');
+    await refreshRemoteActivityAccess();
+    try{await arabskCloudAfterLogin();}catch(syncError){arabskCloudMessage('Akaun guru aktif; sync awan belum selesai: '+(syncError.message||String(syncError)));}
+    const teacherButton=document.getElementById('arabskOpenTeacherControl');
+    if(!teacherButton)throw new Error('Butang ruang Guru tidak ditemui. Muat semula portal.');
+    teacherButton.click();
+    status('akaun disambungkan · teacher');
+   }else{
+    say('Akaun disahkan. Membuka panel '+(role==='master_admin'?'Master Admin':'School Admin')+'…');
+    if(typeof window.idmiRenderAccessConsole==='function'){
+     await window.idmiRenderAccessConsole(role);
+     const panel=$('idmiLiveAccessPanel');if(!panel||panel.style.display==='none')throw new Error('Panel pentadbiran gagal dipaparkan.');
+    }else fallbackPanel(role,session);
+    const modal=$('arabskCloudModal');if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
+    document.body.style.overflow='';
+    status('akaun disambungkan · '+role);
+   }
   }catch(e){say('Log masuk gagal: '+(e?.message||String(e)));status('log masuk gagal');}
   finally{busy=false;b.disabled=false;}
  }
