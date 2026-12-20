@@ -2700,25 +2700,26 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 (function(){
  function bind(){
   var btn=document.getElementById('arabskSignOut');
-  if(!btn||btn.dataset.idmiLogoutBridge==='1')return;
-  btn.dataset.idmiLogoutBridge='1';
-  btn.addEventListener('click',async function(ev){
+  if(!btn||btn.dataset.idmiLogoutBridge==='2')return;
+  btn.dataset.idmiLogoutBridge='2';
+  btn.addEventListener('click',function(ev){
    ev.preventDefault();ev.stopImmediatePropagation();
    var msg=document.getElementById('arabskCloudMsg');
    var say=function(t){if(msg){msg.textContent=t;msg.style.display='block';}};
    var old=btn.textContent;btn.disabled=true;btn.textContent='SEDANG LOG KELUAR…';
    try{
-    if(!window.supabase||!window.supabase.createClient)throw new Error('Sambungan Supabase belum dimuatkan.');
-    var client=window.supabase.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    var result=await client.auth.signOut();
-    if(result.error)throw result.error;
-    say('Log keluar berjaya. Sesi akaun telah ditamatkan.');
-    var identity=document.getElementById('idmiLoginIdentity');var password=document.getElementById('idmiLoginSecret');
-    if(password)password.value='';
+    // Tamatkan sesi setempat serta-merta; tidak bergantung pada respons rangkaian.
+    try{localStorage.removeItem('sb-feaqbjqfzmwzteabmnel-auth-token');}catch(_){}
+    try{sessionStorage.removeItem('sb-feaqbjqfzmwzteabmnel-auth-token');}catch(_){}
+    try{Object.keys(localStorage).filter(k=>k.startsWith('sb-feaqbjqfzmwzteabmnel-')&&/auth-token/i.test(k)).forEach(k=>localStorage.removeItem(k));}catch(_){}
+    window.arabskVerifiedRole=null;
+    var password=document.getElementById('idmiLoginSecret');if(password)password.value='';
+    var status=document.getElementById('arabskCloudStatus');if(status)status.textContent='Awan: belum log masuk';
+    say('Log keluar berjaya. Sesi pada peranti ini telah ditamatkan.');
     var modal=document.getElementById('arabskCloudModal');
     if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
     document.body.style.overflow='';
-    window.arabskVerifiedRole=null;
+    setTimeout(function(){location.reload();},350);
    }catch(e){say('Log keluar gagal: '+(e&&e.message?e.message:String(e)));console.error('IDMI logout bridge',e);}
    finally{btn.disabled=false;btn.textContent=old||'LOG KELUAR';}
   },true);
