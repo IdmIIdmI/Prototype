@@ -155,7 +155,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
   <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
   <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><div style="height:12px"></div><section id="idmiStudentTasks" style="margin:14px auto 8px;max-width:620px;padding:14px;border:1px solid #d7e6b8;border-radius:16px;background:#f8fff0;color:#263b24;text-align:left"><h3 style="margin:0 0 8px">📚 Tugasan daripada guru</h3><p style="font-size:13px">Log masuk untuk memuatkan tugasan kelas.</p></section><p class="small">Simpan data pada peranti atau sandarkan melalui akaun guru ArabSK.</p>
-  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · IDMI V1.13.3 · PORTAL MURID</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · IDMI V1.13.5 · PORTAL MURID</p>
  </div>
 </div>
 <div id="panel"><div class="panelCard">
@@ -1260,7 +1260,7 @@ try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatu
     const status=taskText(card,'p',task.submitted?'✓ Telah dihantar':'Belum dihantar','font-weight:800;color:'+(task.submitted?'#176b36':'#8a5a00')+';font-size:12px;margin:7px 0');
     const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
     const start=document.createElement('button');start.type='button';start.textContent='MULA AKTIVITI';start.disabled=!!task.submitted;start.style.cssText='padding:9px 12px;border:0;border-radius:9px;background:#176b8a;color:#fff;font-weight:800';
-    const send=document.createElement('button');send.type='button';send.textContent='HANTAR SELEPAS SELESAI';send.disabled=true;send.style.cssText='padding:9px 12px;border:0;border-radius:9px;background:#f1c75b;color:#24313b;font-weight:800';
+    const send=document.createElement('button');send.type='button';send.textContent='PENGESAHAN SIAP (MURID)';send.disabled=true;send.style.cssText='padding:9px 12px;border:0;border-radius:9px;background:#f1c75b;color:#24313b;font-weight:800';
     start.addEventListener('click',()=>{
      const activity=Number(task.activity||1);
      if(!allowedActivities.includes(activity)){status.textContent='Aktiviti ini masih dikunci. Minta guru membukanya dahulu.';status.style.color='#a33';return;}
@@ -1269,12 +1269,12 @@ try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatu
      if(!activityButton){status.textContent='Butang aktiviti tidak ditemui. Muat semula portal.';return;}
      window.activeTaskContext={id:String(task.id),title:String(task.title||'Tugasan'),activity};
      activityButton.click();send.disabled=false;start.disabled=true;
-     status.textContent='Aktiviti dibuka. Selesaikan latihan, kembali ke menu, kemudian tekan HANTAR.';
+     status.textContent='Aktiviti dibuka. Selepas selesai, kembali ke menu dan sahkan penghantaran. Pengesahan ini direkod sebagai pengakuan murid, bukan pengesahan automatik markah.';
     });
     send.addEventListener('click',async()=>{
      send.disabled=true;send.textContent='MENGHANTAR…';
      try{
-      await studentTaskApi('submit_idmi_assignment',{assignment_id:String(task.id),activity_key:'idmi_task_'+Number(task.activity||1),answer:{status:'completed',student_confirmed:true,completed_at:new Date().toISOString()},question_data:{title:String(task.title||'Tugasan'),activity:Number(task.activity||1),activity_label:String(task.activity_label||'Aktiviti')}});
+      await studentTaskApi('submit_idmi_assignment',{assignment_id:String(task.id),activity_key:'idmi_task_'+Number(task.activity||1),answer:{status:'student_confirmed_completed',student_confirmed:true,verification:'student_self_report',completed_at:new Date().toISOString()},question_data:{title:String(task.title||'Tugasan'),activity:Number(task.activity||1),activity_label:String(task.activity_label||'Aktiviti')}});
       status.textContent='✓ Tugasan berjaya dihantar kepada guru.';status.style.color='#176b36';start.disabled=true;send.textContent='TELAH DIHANTAR';
      }catch(e){status.textContent=e.message||'Hantaran gagal.';status.style.color='#a33';send.disabled=false;send.textContent='CUBA HANTAR SEMULA';}
     });
