@@ -608,6 +608,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+/* IDMI_MODULE_RUNTIME_GUARD_V1: tangkap ralat semasa modul utama bermula. */
+try {
+
+
 const root=document.getElementById('scene');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xc9d9a1); scene.fog=new THREE.Fog(0xc9d9a1,22,48);
 const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,100); camera.position.set(0,5.2,12.8);
@@ -2397,6 +2401,15 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
 // Paparan pertama fail ialah halaman rasmi IDMI (bukan menu kelas 3D).
 showIDMILanding();
 
+
+} catch (idmiModuleBootError) {
+  console.error('IDMI_MODULE_BOOT_ERROR', idmiModuleBootError);
+  const box = document.createElement('div');
+  box.id = 'idmiModuleBootError';
+  box.style.cssText = 'position:fixed;left:10px;right:10px;bottom:76px;z-index:2147483647;padding:14px;border:3px solid #b45309;border-radius:14px;background:#fff7ed;color:#7c2d12;font:14px/1.5 Arial;max-height:40vh;overflow:auto;white-space:pre-wrap';
+  box.textContent = 'IDMI · RALAT PERMULAAN MODUL\\n' + (idmiModuleBootError?.stack || idmiModuleBootError?.message || String(idmiModuleBootError));
+  document.body.appendChild(box);
+}
 </script>
 
 <script>
