@@ -2127,11 +2127,18 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
   await arabskCloudGetSession();
   if(arabskSession){
    const verifiedRole=await arabskVerifyAccountRole();
-   if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
-   arabskCloudSetStatus('akaun disambungkan');
-   await refreshRemoteActivityAccess();
-   try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun aktif; sandaran peranti belum berjaya: '+(e.message||String(e)));}
-   if(verifiedRole==='student')arabskEnterStudentSpace();
+   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
+   if(verifiedRole==='master_admin'||verifiedRole==='school_admin'){
+    if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
+   }else if(verifiedRole==='teacher'){
+    await refreshRemoteActivityAccess();
+    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun guru aktif; sandaran awan belum berjaya: '+(e.message||String(e)));}
+    const teacherButton=document.getElementById('arabskOpenTeacherControl');
+    if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
+    teacherButton.click();
+   }else if(verifiedRole==='student'){
+    arabskEnterStudentSpace();
+   }
   }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
  }catch(e){arabskCloudMessage('Gagal menyemak sesi: '+(e.message||String(e)));}
 };
