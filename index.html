@@ -3089,9 +3089,18 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     say('Berjaya. Panel PENTADBIR SEKOLAH telah dibuka.');
     panel.scrollIntoView({block:'start',behavior:'smooth'});
    }else if(role==='teacher'){
-    say('Akaun guru disahkan. Membuka ruang guru…');
+    say('Akaun guru disahkan. Menyediakan Ruang Guru…');
     const b=el('arabskOpenTeacherControl');
-    if(b)b.click();else throw new Error('Butang ruang guru tidak ditemui.');
+    if(!b)throw new Error('Butang Ruang Guru tidak ditemui.');
+    let ready=0;
+    while(typeof b.onclick!=='function' && ready<80){
+     await new Promise(resolve=>setTimeout(resolve,250));ready++;
+    }
+    if(typeof b.onclick!=='function')throw new Error('Modul Ruang Guru gagal dimuatkan. Sesi akaun sah, tetapi paparan belum boleh dibuka.');
+    b.click();
+    await new Promise(resolve=>setTimeout(resolve,300));
+    const modal=el('arabskCloudModal');
+    if(modal && getComputedStyle(modal).display!=='none')throw new Error('Ruang Guru tidak berjaya dibuka. Modul paparan tidak memberi tindak balas.');
    }else{
     throw new Error('Peranan akaun tidak dibenarkan untuk log masuk pentadbir.');
    }
