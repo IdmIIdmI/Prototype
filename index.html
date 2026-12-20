@@ -3119,12 +3119,13 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 (function(){
  const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
  const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
- let session=null;
+ const ARABSK_SUPABASE_URL=URL, ARABSK_SUPABASE_KEY=KEY;
+ let session=null, arabskSession=null;
  async function api(action,extra={}){
   if(!session?.access_token){
    if(!window.supabase?.createClient)throw new Error('Pustaka sambungan Supabase belum tersedia.');
    const client=window.__idmiAdminClient||(window.__idmiAdminClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
-   const got=await client.auth.getSession(); if(got.error)throw got.error; session=got.data.session;
+   const got=await client.auth.getSession(); if(got.error)throw got.error; session=got.data.session; arabskSession=session;
   }
   if(!session?.access_token)throw new Error('Sesi log masuk tiada. Log masuk semula.');
   const response=await fetch(URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});
@@ -3132,7 +3133,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  }
  window.idmiRenderAccessConsole=async function(role){
   const client=window.__idmiAdminClient||(window.__idmiAdminClient=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
-  const got=await client.auth.getSession();if(got.error)throw got.error;session=got.data.session;
+  const got=await client.auth.getSession();if(got.error)throw got.error;session=got.data.session;arabskSession=session;
   if(!session?.access_token)throw new Error('Sesi Pentadbir tiada. Log masuk semula.');
   const {data:profile,error}=await client.from('profiles').select('role,access_status,school_id').eq('id',session.user.id).single();
   if(error)throw error;if(profile.role!=='school_admin'||profile.access_status!=='active')throw new Error('Akaun bukan Pentadbir Sekolah aktif.');
