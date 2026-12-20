@@ -3039,6 +3039,35 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
+<!-- IDMI_ROLE_LOGIN_BUTTONS_V1 -->
+<script>
+(function(){
+ const modal=()=>document.getElementById('arabskCloudModal');
+ function openFor(role,e){
+  const b=e.target&&e.target.closest?e.target.closest('[data-role]'):null;
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  window.idmiRequestedRole=role;
+  const m=modal();if(!m){alert('Borang log masuk IDMI tidak ditemui.');return;}
+  if(m.parentElement!==document.body)document.body.appendChild(m);
+  m.removeAttribute('hidden');
+  Object.assign(m.style,{display:'block',visibility:'visible',opacity:'1',position:'fixed',inset:'0',zIndex:'2147483647'});
+  m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  const msg=document.getElementById('arabskCloudMsg');
+  if(msg)msg.textContent='Log masuk sebagai '+(role==='admin'?'Pentadbir':role==='teacher'?'Guru':'Murid')+'. Masukkan ID / e-mel dan kata laluan.';
+  const label=document.querySelector('#arabskCloudModal label[for="idmiLoginIdentity"]');
+  if(label)label.textContent=role==='student'?'ID Murid':'ID Pentadbir / e-mel guru';
+  const input=document.getElementById('idmiLoginIdentity');if(input)input.focus({preventScroll:true});
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest?e.target.closest('[data-role]'):null;
+  if(!b)return;
+  const map={admin:'admin',teacher:'teacher',student:'student'};
+  openFor(map[b.dataset.role]||'admin',e);
+ },true);
+})();
+</script>
+
 <!-- IDMI_LOGIN_CLICK_FALLBACK_V1 -->
 <script>
 (function(){
@@ -3071,6 +3100,9 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
    if(profile.access_status!=='active')throw new Error('Akaun tidak aktif. Hubungi pentadbir sekolah.');
    const role=String(profile.role||'').toLowerCase();
    window.arabskVerifiedRole=role;window.arabskSession=data.session;window.idmiProfile=profile;
+   const requested=String(window.idmiRequestedRole||'').toLowerCase();
+   const roleMatches=requested==='admin' ? role==='school_admin' : requested==='teacher' ? role==='teacher' : requested==='student' ? role==='student' : true;
+   if(!roleMatches)throw new Error('Akaun ini bukan akaun '+(requested==='admin'?'Pentadbir':requested==='teacher'?'Guru':'Murid')+'. Sila gunakan akaun yang betul.');
    if(role==='school_admin'){
     const modal=el('arabskCloudModal');
     if(!modal)throw new Error('Ruang akaun tidak ditemui.');
@@ -3101,8 +3133,15 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     await new Promise(resolve=>setTimeout(resolve,300));
     const modal=el('arabskCloudModal');
     if(modal && getComputedStyle(modal).display!=='none')throw new Error('Ruang Guru tidak berjaya dibuka. Modul paparan tidak memberi tindak balas.');
+   }else if(role==='student'){
+    say('Akaun murid disahkan. Membuka ruang murid…');
+    let ready=0;
+    while(typeof window.arabskEnterStudentSpace!=='function' && ready<80){await new Promise(resolve=>setTimeout(resolve,250));ready++;}
+    if(typeof window.arabskEnterStudentSpace!=='function')throw new Error('Modul ruang murid belum siap dimuatkan.');
+    window.arabskEnterStudentSpace();
+    const modal=el('arabskCloudModal');if(modal)modal.style.display='none';
    }else{
-    throw new Error('Peranan akaun tidak dibenarkan untuk log masuk pentadbir.');
+    throw new Error('Peranan akaun tidak dibenarkan.');
    }
   }catch(e){console.error('IDMI standalone login:',e);say('LOG MASUK GAGAL: '+(e.message||String(e)));}
   finally{busy=false;btn.disabled=false;btn.textContent=old||'LOG MASUK';}
