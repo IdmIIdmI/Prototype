@@ -2685,7 +2685,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     say('Log masuk berjaya. Membuka ruang akaun…');
     var open=document.getElementById('arabskCloudOpen');
     if(!open)throw new Error('Butang pengesahan akaun tidak ditemui.');
-    open.click();
+    if(typeof open.onclick==='function'){await open.onclick();}else{throw new Error('Fungsi pembukaan akaun IDMI belum dimuatkan. Sesi log masuk berjaya tetapi modul ruang akaun gagal dimulakan.');}
    }catch(e){say('Log masuk gagal: '+(e&&e.message?e.message:String(e)));console.error('IDMI auth bridge',e);}
    finally{btn.disabled=false;btn.textContent=old||'LOG MASUK';}
   },true);
