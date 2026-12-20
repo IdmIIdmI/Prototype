@@ -2636,28 +2636,47 @@ document.addEventListener('click',async e=>{
 
 
 
-// IDMI logout fix: tangkap sentuhan/klik secara capture supaya butang sentiasa menerima input.
+// IDMI V1.13.6 — log keluar yang konsisten pada telefon dan desktop.
 const arabskSignOutButton=document.getElementById('arabskSignOut');
 if(arabskSignOutButton){
  arabskSignOutButton.type='button';
- arabskSignOutButton.style.cssText+=';position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;cursor:pointer';
- arabskSignOutButton.addEventListener('click',async(event)=>{
-  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+ arabskSignOutButton.addEventListener('click',async function(event){
+  event.preventDefault();
+  event.stopPropagation();
   if(arabskSignOutButton.dataset.busy==='1')return;
   arabskSignOutButton.dataset.busy='1';
   arabskSignOutButton.disabled=true;
+  arabskCloudMessage('Sedang log keluar…');
   try{
-   arabskCloudMessage('Sedang log keluar…');
-   const {error}=await arabskCloudClient().auth.signOut({scope:'local'});
+   const client=arabskCloudClient();
+   const {error}=await client.auth.signOut({scope:'local'});
    if(error)throw error;
-   arabskSession=null;arabskCloudPending=null;
-   const choice=document.getElementById('arabskCloudChoice');if(choice)choice.style.display='none';
+   arabskSession=null;
+   arabskCloudPending=null;
+   window.arabskVerifiedRole=null;
+   window.idmiProfile=null;
+   const choice=document.getElementById('arabskCloudChoice');
+   if(choice)choice.style.display='none';
+   const secret=document.getElementById('idmiLoginSecret');
+   if(secret)secret.value='';
    arabskCloudSetStatus('telah log keluar');
-   arabskCloudMessage('Log keluar berjaya. Membuka semula pintu masuk IDMI…');
-   setTimeout(()=>window.location.reload(),500);
+   arabskCloudMessage('Log keluar berjaya. Membuka semula halaman IDMI…');
+   window.location.reload();
   }catch(e){
-   arabskCloudMessage('Log keluar gagal: '+(e.message||String(e)));
-   arabskSignOutButton.disabled=false;arabskSignOutButton.dataset.busy='0';
+   // Fallback: buang sesi setempat Supabase jika API signOut gagal.
+   try{
+    const keys=Object.keys(localStorage).filter(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));
+    keys.forEach(k=>localStorage.removeItem(k));
+    arabskSession=null;
+    window.arabskVerifiedRole=null;
+    window.idmiProfile=null;
+    arabskCloudMessage('Sesi setempat telah ditamatkan. Halaman IDMI dimuat semula.');
+    window.location.reload();
+   }catch(cleanError){
+    arabskCloudMessage('Log keluar gagal: '+(e.message||String(e)));
+    arabskSignOutButton.disabled=false;
+    arabskSignOutButton.dataset.busy='0';
+   }
   }
  },true);
 }
