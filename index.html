@@ -2234,12 +2234,15 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    }else if(verifiedRole==='teacher'){
      const teacherButton=document.getElementById('arabskOpenTeacherControl');
      if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
-     // Gunakan pengendali asal dalam skop aplikasi supaya schoolRole dan sesi dalaman dikemas kini.
+     // Jalankan pengendali Ruang Guru secara terus selepas profil disahkan.
+     // Ini mengelakkan klik sintetik terlepas ketika modal log masuk masih aktif.
      window.arabskVerifiedRole='teacher';
-     teacherButton.click();
+     arabskCloudMessage('Akaun disahkan. Membuka Ruang Guru…');
+     const openTeacher=teacherButton.onclick;
+     if(typeof openTeacher!=='function')throw new Error('Fungsi pembukaan Ruang Guru belum dimuatkan. Muat semula portal.');
+     await openTeacher.call(teacherButton);
      Promise.resolve().then(()=>window.refreshRemoteActivityAccess?.()).catch(e=>console.warn('IDMI activity access:',e));
      Promise.resolve().then(()=>window.arabskCloudAfterLogin?.()).catch(e=>{
-      window.arabskCloudMessage?.('Ruang Guru aktif. Sandaran awan belum selesai: '+(e.message||String(e)));
       console.warn('IDMI cloud backup:',e);
      });
     }else if(verifiedRole==='student'){
