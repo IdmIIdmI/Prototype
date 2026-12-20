@@ -3038,3 +3038,75 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  },{capture:true,passive:false});
 })();
 </script>
+
+<!-- IDMI_LOGIN_CLICK_FALLBACK_V1 -->
+<script>
+(function(){
+ const SUPABASE_URL='https://feaqbjqfzmwzteabmnel.supabase.co';
+ const SUPABASE_KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
+ let busy=false, client=null;
+ function el(id){return document.getElementById(id)}
+ function say(msg){
+  const box=el('arabskCloudMsg');
+  if(box){box.style.display='block';box.textContent=msg;}
+ }
+ async function login(btn){
+  if(busy)return; busy=true;
+  const identity=(el('idmiLoginIdentity')?.value||'').trim().toLowerCase();
+  const password=el('idmiLoginSecret')?.value||'';
+  const old=btn.textContent;btn.disabled=true;btn.textContent='SEDANG LOG MASUK…';
+  try{
+   if(!identity||!password)throw new Error('Masukkan ID Pentadbir dan kata laluan.');
+   if(!window.supabase?.createClient)throw new Error('Pustaka sambungan belum dimuatkan. Muat semula halaman.');
+   if(!client)client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const email=identity==='admin'?'idmi7885@gmail.com':identity;
+   if(!email.includes('@'))throw new Error('ID akaun tidak dikenali. Gunakan ID admin atau e-mel berdaftar.');
+   say('Menyambung ke pangkalan data…');
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   if(!data?.user)throw new Error('Log masuk tidak menghasilkan sesi.');
+   say('Log masuk berjaya. Menyemak akses pentadbir…');
+   const {data:profile,error:pe}=await client.from('profiles').select('role,access_status,school_id').eq('id',data.user.id).single();
+   if(pe)throw pe;
+   if(profile.access_status!=='active')throw new Error('Akaun tidak aktif. Hubungi pentadbir sekolah.');
+   const role=String(profile.role||'').toLowerCase();
+   window.arabskVerifiedRole=role;window.arabskSession=data.session;window.idmiProfile=profile;
+   if(role==='school_admin'){
+    const modal=el('arabskCloudModal');
+    if(!modal)throw new Error('Ruang akaun tidak ditemui.');
+    modal.style.setProperty('display','block','important');
+    modal.style.setProperty('visibility','visible','important');
+    modal.style.setProperty('opacity','1','important');
+    modal.style.setProperty('z-index','2147483647','important');
+    modal.setAttribute('aria-hidden','false');
+    if(typeof window.idmiRenderAccessConsole!=='function')throw new Error('Modul panel pentadbir belum dimuatkan. Muat semula portal.');
+    await window.idmiRenderAccessConsole('school_admin');
+    const panel=el('idmiAccessConsole');
+    if(!panel)throw new Error('Panel pentadbir gagal dibina.');
+    panel.style.display='block';panel.style.visibility='visible';
+    say('Berjaya. Panel PENTADBIR SEKOLAH telah dibuka.');
+    panel.scrollIntoView({block:'start',behavior:'smooth'});
+   }else if(role==='teacher'){
+    say('Akaun guru disahkan. Membuka ruang guru…');
+    const b=el('arabskOpenTeacherControl');
+    if(b)b.click();else throw new Error('Butang ruang guru tidak ditemui.');
+   }else{
+    throw new Error('Peranan akaun tidak dibenarkan untuk log masuk pentadbir.');
+   }
+  }catch(e){console.error('IDMI standalone login:',e);say('LOG MASUK GAGAL: '+(e.message||String(e)));}
+  finally{busy=false;btn.disabled=false;btn.textContent=old||'LOG MASUK';}
+ }
+ function bind(){
+  const b=el('arabskSignIn');if(!b||b.dataset.idmiStandaloneLogin==='1')return;
+  b.dataset.idmiStandaloneLogin='1';
+  b.addEventListener('click',function(e){
+   e.preventDefault();e.stopImmediatePropagation();
+   login(b);
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);
+ else bind();
+ window.addEventListener('load',bind);
+ setTimeout(bind,500);setTimeout(bind,1500);
+})();
+</script>
