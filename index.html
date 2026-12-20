@@ -2150,6 +2150,36 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
   }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
  }catch(e){arabskCloudMessage('Gagal menyemak sesi: '+(e.message||String(e)));}
 };
+
+ // IDMI_LOGIN_HANDLER_V1 — pemegang tindakan log masuk utama.
+ const idmiSignInButton=document.getElementById('arabskSignIn');
+ if(idmiSignInButton)idmiSignInButton.onclick=async()=>{
+  const identity=String(document.getElementById('idmiLoginIdentity')?.value||'').trim();
+  const password=String(document.getElementById('idmiLoginSecret')?.value||'');
+  if(!identity||!password){arabskCloudMessage('Masukkan ID / e-mel dan kata laluan.');return;}
+  idmiSignInButton.disabled=true;idmiSignInButton.textContent='SEDANG LOG MASUK…';
+  arabskCloudMessage('Mengesahkan akaun dengan Supabase…');
+  try{
+   const email=identity.includes('@')?identity.toLowerCase():arabskLoginIdToEmail(identity);
+   const client=arabskCloudClient();
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   if(!data?.session)throw new Error('Log masuk tidak menghasilkan sesi. Cuba semula.');
+   arabskSession=data.session;
+   arabskCloudMessage('Log masuk berjaya. Menyemak peranan akaun…');
+   document.getElementById('arabskCloudOpen')?.click();
+  }catch(e){arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));console.error('IDMI sign in:',e);}
+  finally{idmiSignInButton.disabled=false;idmiSignInButton.textContent='LOG MASUK';}
+ };
+ const idmiPasswordInput=document.getElementById('idmiLoginSecret');
+ const idmiIdentityInput=document.getElementById('idmiLoginIdentity');
+ [idmiPasswordInput,idmiIdentityInput].forEach(el=>{if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();idmiSignInButton?.click();}});});
+ const idmiSignOutButton=document.getElementById('arabskSignOut');
+ if(idmiSignOutButton)idmiSignOutButton.onclick=async()=>{
+  try{const client=arabskCloudClient();const {error}=await client.auth.signOut();if(error)throw error;arabskSession=null;window.arabskVerifiedRole=null;arabskCloudMessage('Log keluar berjaya.');}
+  catch(e){arabskCloudMessage('Log keluar gagal: '+(e.message||String(e)));}
+ };
+
 document.getElementById('arabskCloudClose').onclick=()=>arabskCloudModal.style.display='none';
 document.getElementById('arabskOpenTeacherControl').onclick=()=>{
   if(!arabskSession?.access_token||!['teacher','admin','administrator'].includes(String(window.arabskVerifiedRole||''))){
