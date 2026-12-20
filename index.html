@@ -2135,12 +2135,16 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    if(verifiedRole==='master_admin'||verifiedRole==='school_admin'){
     if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
    }else if(verifiedRole==='teacher'){
-    await refreshRemoteActivityAccess();
-    try{await arabskCloudAfterLogin();}catch(e){arabskCloudMessage('Akaun guru aktif; sandaran awan belum berjaya: '+(e.message||String(e)));}
-    const teacherButton=document.getElementById('arabskOpenTeacherControl');
-    if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
-    teacherButton.click();
-   }else if(verifiedRole==='student'){
+     const teacherButton=document.getElementById('arabskOpenTeacherControl');
+     if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
+     // Buka ruang guru terus; sync tidak boleh menyekat kemasukan.
+     teacherButton.click();
+     Promise.resolve().then(()=>window.refreshRemoteActivityAccess?.()).catch(e=>console.warn('IDMI activity access:',e));
+     Promise.resolve().then(()=>window.arabskCloudAfterLogin?.()).catch(e=>{
+      window.arabskCloudMessage?.('Ruang Guru aktif. Sandaran awan belum selesai: '+(e.message||String(e)));
+      console.warn('IDMI cloud backup:',e);
+     });
+    }else if(verifiedRole==='student'){
     arabskEnterStudentSpace();
    }
   }else{arabskCloudMessage('Belum log masuk. Masukkan ID pengguna dan kata laluan.');}
