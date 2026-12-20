@@ -2738,7 +2738,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
   if(btn && !btn.dataset.idmiRelocateBound){
    btn.dataset.idmiRelocateBound='1';
    var show=function(e){
-    if(e){e.preventDefault();e.stopPropagation();}
+    if(e){e.preventDefault();}
     var m=document.getElementById('arabskCloudModal');
     if(!m)return;
     if(m.parentElement!==document.body)document.body.appendChild(m);
