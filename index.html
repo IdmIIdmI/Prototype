@@ -2034,12 +2034,16 @@ async function idmiLoadTeacherAssignments() {
     schoolData.tasks.push(task);
    }
    schoolData.results = schoolData.results.filter(r => !(r.remoteSubmission && String(r.taskId) === String(a.id)));
-   (a.submissions || []).forEach(sub => schoolData.results.push({
-    taskId:String(a.id),studentCode:String(sub.student_name || "Murid"),
-    teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,
-    mark:sub.score==null?null:Number(sub.score),total:sub.score==null?null:100,
-    kind:"Hantaran murid",status:"Selesai",submittedAt:sub.attempted_at,remoteSubmission:true
-   }));
+   (a.submissions || []).forEach(sub => {
+    const matchedStudent=(window.idmiCloudProgress||[]).find(p=>String(p.id)===String(sub.student_id));
+    schoolData.results.push({
+     taskId:String(a.id),studentCode:String(matchedStudent?.code||sub.student_id||sub.student_name||"Murid"),
+     studentName:String(sub.student_name||matchedStudent?.name||"Murid"),
+     cloudStudentId:String(sub.student_id||""),teacherCode:task.teacherCode,className:task.className,taskTitle:task.title,
+     mark:sub.score==null?null:Number(sub.score),total:sub.score==null?null:100,
+     kind:"Hantaran murid",status:"Selesai",submittedAt:sub.attempted_at,remoteSubmission:true
+    });
+   });
   });
   saveSchool();
   renderRole();
@@ -2289,12 +2293,13 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
   }
   const safe=(label,fn)=>{try{if(typeof fn==='function')fn();}catch(e){console.error('IDMI '+label+':',e);}};
   safe('direktori guru',renderSchoolUsers);
-  try{const progressLoad=idmiLoadTeacherProgress();if(progressLoad&&typeof progressLoad.catch==='function')progressLoad.catch(e=>console.error('IDMI senarai murid:',e));}catch(e){console.error('IDMI senarai murid:',e);}
+  const progressLoad=idmiLoadTeacherProgress();
+  progressLoad.then(()=>idmiLoadTeacherAssignments()).catch(e=>console.error('IDMI data awan guru:',e));
   safe('pendaftaran murid',renderArabSKStudentRegistration);
   safe('orbit guru',mountIDMIOrbitForTeacher);
   safe('navigasi guru',setupIDMITeacherPages);
   safe('tetapan aktiviti',refreshActivityFocusUI);
-  try{const taskLoad=idmiLoadTeacherAssignments();if(taskLoad&&typeof taskLoad.catch==='function')taskLoad.catch(e=>console.error('IDMI tugasan guru:',e));}catch(e){console.error('IDMI tugasan guru:',e);}
+
   window.scrollTo({top:0,behavior:'instant'});
  };
  if(importBtn&&file)importBtn.onclick=()=>file.click();
