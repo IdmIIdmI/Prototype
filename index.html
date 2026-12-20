@@ -1511,7 +1511,7 @@ function renderRole(){
  }else if(schoolRole==='teacher'){
   const teachers=schoolData.users.filter(u=>u.role==='teacher'),students=schoolData.users.filter(u=>u.role==='student');
   const totalClasses=schoolData.classes.length,totalStudents=students.length,totalTasks=schoolData.tasks.length;
-  roleArea.innerHTML=`<div class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Semua urusan kelas, tugasan dan pemantauan murid dalam satu tempat.</p><div class="teacherStats"><div><strong>${totalClasses}</strong><span>Kelas</span></div><div><strong>${totalStudents}</strong><span>Murid berdaftar</span></div><div><strong>${totalTasks}</strong><span>Tugasan</span></div></div></div><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Analisis berdasarkan rekod pembelajaran yang tersedia pada peranti ini. Paparan ini menunjukkan penguasaan, kesalahan, percubaan dan keputusan semakan intervensi setiap murid.</p><div class="monitorFilters"><label for="monitorClassFilter">Tapis kelas</label><select id="monitorClassFilter" class="schoolField"><option value="all">Semua kelas</option></select><label for="monitorSearch">Cari nama / kod murid</label><input id="monitorSearch" class="schoolField" type="search" placeholder="Taip nama atau kod murid…"></div><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Kemas kini paparan</button><div id="cloudInterventionStatus" class="schoolNote">Ringkasan rekod setempat.</div><div id="cloudInterventionResults"></div></div><div class="schoolList" id="arabskLiveDiagnostics" style="border:1px solid #b8d9ce;background:linear-gradient(145deg,#effaf6,#fff)">
+  roleArea.innerHTML=`<div class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p id="idmiTeacherCloudStatus" class="schoolNote">Menyegerakkan senarai murid daripada pangkalan data IDMI…</p><p>Semua urusan kelas, tugasan dan pemantauan murid dalam satu tempat.</p><div class="teacherStats"><div><strong>${totalClasses}</strong><span>Kelas</span></div><div><strong>${totalStudents}</strong><span>Murid berdaftar</span></div><div><strong>${totalTasks}</strong><span>Tugasan</span></div></div></div><div class="schoolNote">Kapasiti ArabSK: 45 murid sebagai kelas operasi biasa; sehingga 60 hanya had sasaran ujian. Sistem memberi amaran apabila kelas melebihi 45 dan menghalang pendaftaran melebihi 60.</div><div class="schoolList" id="cloudInterventionDashboard"><b>📊 Pemantauan kemajuan & intervensi murid</b><p class="small">Analisis berdasarkan rekod pembelajaran yang tersedia pada peranti ini. Paparan ini menunjukkan penguasaan, kesalahan, percubaan dan keputusan semakan intervensi setiap murid.</p><div class="monitorFilters"><label for="monitorClassFilter">Tapis kelas</label><select id="monitorClassFilter" class="schoolField"><option value="all">Semua kelas</option></select><label for="monitorSearch">Cari nama / kod murid</label><input id="monitorSearch" class="schoolField" type="search" placeholder="Taip nama atau kod murid…"></div><button class="schoolBtn" type="button" id="refreshCloudIntervention">↻ Kemas kini paparan</button><div id="cloudInterventionStatus" class="schoolNote">Ringkasan rekod setempat.</div><div id="cloudInterventionResults"></div></div><div class="schoolList" id="arabskLiveDiagnostics" style="border:1px solid #b8d9ce;background:linear-gradient(145deg,#effaf6,#fff)">
 <b>🧠 Enjin Diagnostik ArabSK V1.10.69 · Sambungan Supabase langsung</b>
 <p class="small">Membaca rekod learning_attempts menggunakan sesi guru yang sedang log masuk. Data hanya boleh dibaca mengikut polisi RLS Supabase. Simpanan membezakan snapshot baharu daripada rekod yang sama supaya sejarah tidak berganda.</p>
 <button class="schoolBtn" type="button" id="runLiveDiagnostics">↻ Baca rekod awan & analisis</button>
@@ -1989,6 +1989,33 @@ async function idmiLoadStudentAssignments(code) {
  }
 }
 
+async function idmiLoadTeacherProgress() {
+ const status=document.getElementById("idmiTeacherCloudStatus");
+ try {
+  const result=await idmiTaskApi("get_student_progress");
+  const rows=Array.isArray(result.students)?result.students:[];
+  const cloudUsers=rows.map(p=>({name:String(p.name||"Murid"),code:String(p.code||p.id),role:"student",cloudId:String(p.id),classLabel:String(p.classLabel||"")}));
+  const cloudCodes=new Set(cloudUsers.map(u=>u.code));
+  schoolData.users=schoolData.users.filter(u=>u.role!=="student"||!cloudCodes.has(String(u.code)));
+  schoolData.users.push(...cloudUsers);
+  const byId=new Map();
+  rows.forEach(p=>(p.classIds||[]).forEach((id,i)=>{
+   const key=String(id);if(!byId.has(key))byId.set(key,{id:key,cloudId:key,name:String((p.classLabel||"").split(", ")[i]||"Kelas"),teacherCode:"cloud",studentCodes:[]});
+   byId.get(key).studentCodes.push(String(p.code||p.id));
+  }));
+  const cloudClassIds=new Set(byId.keys());
+  schoolData.classes=schoolData.classes.filter(c=>!cloudClassIds.has(String(c.cloudId||"")));
+  schoolData.classes.push(...byId.values());
+  window.idmiCloudProgress=rows;
+  renderIDMIDashboard();renderStudentMonitoring();
+  if(status)status.textContent=rows.length+" murid dimuatkan daripada pangkalan data IDMI.";
+  return rows;
+ } catch(e) {
+  if(status)status.textContent="Data murid awan gagal dimuatkan: "+(e.message||String(e));
+  throw e;
+ }
+}
+
 async function idmiLoadTeacherAssignments() {
  try {
   const result = await idmiTaskApi("list_idmi_assignments");
@@ -2262,6 +2289,7 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
   }
   const safe=(label,fn)=>{try{if(typeof fn==='function')fn();}catch(e){console.error('IDMI '+label+':',e);}};
   safe('direktori guru',renderSchoolUsers);
+  try{const progressLoad=idmiLoadTeacherProgress();if(progressLoad&&typeof progressLoad.catch==='function')progressLoad.catch(e=>console.error('IDMI senarai murid:',e));}catch(e){console.error('IDMI senarai murid:',e);}
   safe('pendaftaran murid',renderArabSKStudentRegistration);
   safe('orbit guru',mountIDMIOrbitForTeacher);
   safe('navigasi guru',setupIDMITeacherPages);
