@@ -2276,9 +2276,28 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    if(!data?.session)throw new Error('Log masuk tidak menghasilkan sesi. Cuba semula.');
    arabskSession=data.session;
    arabskCloudMessage('Log masuk berjaya. Menyemak peranan akaun…');
-   const accountRouter=document.getElementById('arabskCloudOpen');
-   if(typeof accountRouter?.onclick!=='function')throw new Error('Fungsi semakan peranan belum tersedia.');
-   await accountRouter.onclick();
+   // Laluan terus selepas login: jangan panggil semula pengendali butang buka modal.
+   const verifiedRole=await arabskVerifyAccountRole();
+   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
+   if(verifiedRole==='school_admin'){
+    const modal=document.getElementById('arabskCloudModal');
+    if(!modal)throw new Error('Ruang pentadbiran tidak ditemui.');
+    modal.style.setProperty('display','block','important');
+    modal.style.setProperty('visibility','visible','important');
+    modal.style.setProperty('opacity','1','important');
+    modal.style.setProperty('z-index','2147483647','important');
+    modal.setAttribute('aria-hidden','false');
+    await window.idmiRenderAccessConsole('school_admin');
+    const panel=document.getElementById('idmiAccessConsole');
+    if(panel){panel.style.display='block';panel.style.visibility='visible';panel.scrollIntoView({block:'start'});}
+    arabskCloudMessage('Pentadbir disahkan. Panel PENGURUSAN IDMI dibuka.');
+   }else if(verifiedRole==='teacher'){
+    const open=document.getElementById('arabskCloudOpen');
+    if(typeof open?.onclick==='function')await open.onclick();
+    else throw new Error('Portal guru belum tersedia.');
+   }else{
+    throw new Error('Akaun ini bukan akaun pentadbir atau guru.');
+   }
   }catch(e){arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));console.error('IDMI sign in:',e);}
   finally{idmiSignInButton.disabled=false;idmiSignInButton.textContent='LOG MASUK';}
  };
