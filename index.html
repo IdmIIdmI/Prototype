@@ -2207,12 +2207,18 @@ document.getElementById('arabskSignIn').onclick=async()=>{
    return;
   }
   if(verifiedRole==='teacher'){
-   await refreshRemoteActivityAccess();
-   try{await arabskCloudAfterLogin();}
-   catch(e){arabskCloudMessage('Akaun guru disahkan; sandaran awan belum selesai: '+(e.message||String(e))+'.');}
    const teacherButton=document.getElementById('arabskOpenTeacherControl');
    if(!teacherButton)throw new Error('Butang Ruang Guru tidak ditemui. Muat semula portal.');
+   // Ruang Guru dibuka dahulu; kerja rangkaian berjalan di latar dan tidak menyekat login.
    teacherButton.click();
+   arabskCloudModal.style.display='none';
+   arabskCloudModal.setAttribute('aria-hidden','true');
+   document.body.style.overflow='';
+   Promise.resolve().then(()=>refreshRemoteActivityAccess()).catch(e=>console.warn('IDMI activity access sync:',e));
+   Promise.resolve().then(()=>arabskCloudAfterLogin()).catch(e=>{
+    arabskCloudMessage('Ruang Guru aktif. Penyegerakan sandaran belum selesai: '+(e.message||String(e)));
+    console.warn('IDMI teacher backup sync:',e);
+   });
    return;
   }
   throw new Error('Peranan akaun tidak mempunyai akses ke portal ini.');
