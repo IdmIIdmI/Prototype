@@ -604,10 +604,25 @@ body.menu-open #menu{display:none!important}
 </script>
 <script type="module" onload="window.__idmiMainModuleLoaded=true;var q=document.getElementById('arabskCloudMsg');if(q&&q.textContent.includes('Modul Ruang Guru'))q.textContent='Modul utama dimuatkan. Fungsi Guru belum didaftarkan.';" onerror="window.__idmiMainModuleLoaded=false;var q=document.getElementById('arabskCloudMsg');if(q){q.style.display='block';q.textContent='RALAT MODUL UTAMA: fail Three.js / modul utama gagal dimuatkan. Semak rangkaian atau CDN.';}">
 
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
+/* IDMI_DYNAMIC_IMPORT_DIAGNOSTIC_V1: tangkap kegagalan CDN/import Three.js dengan mesej nyata. */
+let THREE, OrbitControls, GLTFLoader, idmiImportFailure=null;
+try {
+ const idmiThree=await import('three');
+ const idmiControls=await import('three/addons/controls/OrbitControls.js');
+ const idmiGLTF=await import('three/addons/loaders/GLTFLoader.js');
+ THREE=idmiThree;
+ OrbitControls=idmiControls.OrbitControls;
+ GLTFLoader=idmiGLTF.GLTFLoader;
+} catch (e) {
+ idmiImportFailure=e;
+ console.error('IDMI_THREE_IMPORT_FAILURE',e);
+ const box=document.createElement('div');
+ box.id='idmiModuleBootError';
+ box.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:2147483647;padding:14px;border:3px solid #b45309;border-radius:14px;background:#fff7ed;color:#7c2d12;font:14px/1.5 Arial;max-height:40vh;overflow:auto;white-space:pre-wrap';
+ box.textContent='IDMI · GAGAL MEMUATKAN MODUL 3D\\n'+(e?.stack||e?.message||String(e));
+ document.body.appendChild(box);
+}
+if (!idmiImportFailure) {
 /* IDMI_MODULE_RUNTIME_GUARD_V1: tangkap ralat semasa modul utama bermula. */
 try {
 
@@ -2410,7 +2425,7 @@ showIDMILanding();
   box.textContent = 'IDMI · RALAT PERMULAAN MODUL\\n' + (idmiModuleBootError?.stack || idmiModuleBootError?.message || String(idmiModuleBootError));
   document.body.appendChild(box);
 }
-</script>
+}</script>
 
 <script>
 (()=>{const drawer=document.getElementById('idmiSideDrawer'),tab=document.getElementById('idmiDrawerTab'),shade=document.getElementById('idmiDrawerShade');if(!drawer||!tab||!shade)return;const close=()=>{drawer.classList.remove('open');shade.classList.remove('show');tab.setAttribute('aria-expanded','false')};const open=()=>{drawer.classList.add('open');shade.classList.add('show');tab.setAttribute('aria-expanded','true')};tab.addEventListener('click',()=>drawer.classList.contains('open')?close():open());shade.addEventListener('click',close);drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));drawer.querySelector('[data-home]').addEventListener('click',()=>{close();if(typeof returnToMainMenu==='function')returnToMainMenu();else{const p=document.getElementById('schoolPanel');if(p){p.classList.remove('idmiRoleView');p.classList.add('idmiLanding')}}});let sx=0,sy=0;drawer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});drawer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dx< -55&&Math.abs(dx)>Math.abs(dy))close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
