@@ -2660,41 +2660,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
-<script id="idmi-independent-auth-bridge">
-(function(){
- function bind(){
-  var btn=document.getElementById('arabskSignIn');
-  if(!btn||btn.dataset.idmiAuthBridge==='1')return;
-  btn.dataset.idmiAuthBridge='1';
-  btn.addEventListener('click',async function(ev){
-   ev.preventDefault();ev.stopImmediatePropagation();
-   var identity=(document.getElementById('idmiLoginIdentity')?.value||'').trim();
-   var password=document.getElementById('idmiLoginSecret')?.value||'';
-   var msg=document.getElementById('arabskCloudMsg');
-   var say=function(t){if(msg){msg.textContent=t;msg.style.display='block';}};
-   if(!identity||!password){say('Masukkan ID / e-mel dan kata laluan.');return;}
-   btn.disabled=true;var old=btn.textContent;btn.textContent='SEDANG LOG MASUK…';
-   try{
-    if(!window.supabase||!window.supabase.createClient)throw new Error('Pustaka Supabase belum dimuatkan. Semak sambungan internet dan muat semula.');
-    var client=window.supabase.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    var email=identity.includes('@')?identity.toLowerCase():identity.toLowerCase()+'@arabsk.edu.my';
-    say('Mengesahkan akaun…');
-    var result=await client.auth.signInWithPassword({email:email,password:password});
-    if(result.error)throw result.error;
-    if(!result.data||!result.data.session)throw new Error('Sesi tidak diterima daripada pelayan.');
-    say('Log masuk berjaya. Membuka ruang akaun…');
-    var open=document.getElementById('arabskCloudOpen');
-    if(!open)throw new Error('Butang pengesahan akaun tidak ditemui.');
-    if(typeof open.onclick==='function'){await open.onclick();}else{throw new Error('Fungsi pembukaan akaun IDMI belum dimuatkan. Sesi log masuk berjaya tetapi modul ruang akaun gagal dimulakan.');}
-   }catch(e){say('Log masuk gagal: '+(e&&e.message?e.message:String(e)));console.error('IDMI auth bridge',e);}
-   finally{btn.disabled=false;btn.textContent=old||'LOG MASUK';}
-  },true);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
- window.addEventListener('load',bind);
- setTimeout(bind,800);
-})();
-</script>
+
 
 <script id="idmi-independent-logout-bridge">
 (function(){
