@@ -2928,4 +2928,26 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  }catch(e){status.textContent='IDMI: '+(e.message||String(e));console.error('IDMI direct route',e);}
 })();
 </script>
+<script>
+/* IDMI_AUTO_LOGIN_BRIDGE: guna pengendali login asal supaya sesi JS portal dikongsi. */
+(async function(){
+ const q=new URLSearchParams(location.search);if(!q.has('idmi-autologin'))return;
+ const note=document.createElement('div');note.style.cssText='position:fixed;z-index:2147483647;top:12px;left:12px;right:12px;padding:12px;background:#17352b;color:white;border-radius:10px;font:14px Arial';note.textContent='Membuka ruang akaun…';document.body.appendChild(note);
+ try{
+  const identity=sessionStorage.getItem('idmi_login_identity')||'',password=sessionStorage.getItem('idmi_login_password')||'';
+  sessionStorage.removeItem('idmi_login_identity');sessionStorage.removeItem('idmi_login_password');
+  if(!identity||!password)throw Error('Maklumat log masuk tiada. Kembali ke halaman login baharu.');
+  let tries=0;
+  while(tries++<60){
+   const input=document.getElementById('idmiLoginIdentity'),secret=document.getElementById('idmiLoginSecret'),btn=document.getElementById('arabskSignIn');
+   if(input&&secret&&btn&&typeof btn.onclick==='function'){
+    input.value=identity;secret.value=password;note.textContent='Mengesahkan akaun dan membuka ruang…';btn.click();
+    setTimeout(()=>note.remove(),1800);return;
+   }
+   await new Promise(r=>setTimeout(r,250));
+  }
+  throw Error('Borang login portal tidak siap dimuatkan.');
+ }catch(e){note.textContent='IDMI: '+(e.message||String(e));}
+})();
+</script>
 </body></html>
