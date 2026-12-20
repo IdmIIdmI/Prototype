@@ -2615,7 +2615,31 @@ document.addEventListener('click',async e=>{
 
 
 
-document.getElementById('arabskSignOut').onclick=async()=>{try{const {error}=await arabskCloudClient().auth.signOut();if(error)throw error;arabskSession=null;arabskCloudPending=null;document.getElementById('arabskCloudChoice').style.display='none';arabskCloudSetStatus('telah log keluar');arabskCloudMessage('Log keluar berjaya. Data tempatan tidak dipadam.');}catch(e){arabskCloudMessage(e.message||String(e));}};
+// IDMI logout fix: tangkap sentuhan/klik secara capture supaya butang sentiasa menerima input.
+const arabskSignOutButton=document.getElementById('arabskSignOut');
+if(arabskSignOutButton){
+ arabskSignOutButton.type='button';
+ arabskSignOutButton.style.cssText+=';position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;cursor:pointer';
+ arabskSignOutButton.addEventListener('click',async(event)=>{
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  if(arabskSignOutButton.dataset.busy==='1')return;
+  arabskSignOutButton.dataset.busy='1';
+  arabskSignOutButton.disabled=true;
+  try{
+   arabskCloudMessage('Sedang log keluar…');
+   const {error}=await arabskCloudClient().auth.signOut({scope:'local'});
+   if(error)throw error;
+   arabskSession=null;arabskCloudPending=null;
+   const choice=document.getElementById('arabskCloudChoice');if(choice)choice.style.display='none';
+   arabskCloudSetStatus('telah log keluar');
+   arabskCloudMessage('Log keluar berjaya. Membuka semula pintu masuk IDMI…');
+   setTimeout(()=>window.location.reload(),500);
+  }catch(e){
+   arabskCloudMessage('Log keluar gagal: '+(e.message||String(e)));
+   arabskSignOutButton.disabled=false;arabskSignOutButton.dataset.busy='0';
+  }
+ },true);
+}
 // Pantau perubahan localStorage untuk kunci data sekolah sahaja; simpanan diselaraskan secara tertangguh.
 const arabskOriginalSetItem=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const result=arabskOriginalSetItem.call(this,k,v);if(k==='ma_school_demo'&&!window.__idmiDemoReset)arabskQueueCloudSave();return result;};
