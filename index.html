@@ -2124,6 +2124,52 @@ function arabskEnterStudentSpace(){
  const picker=document.getElementById('activeStudent');if(picker){picker.value=code;picker.dispatchEvent(new Event('change'));}
  arabskCloudModal.style.display='none';arabskFlushLearningAttempts();
 }
+
+// IDMI_ACCESS_CONSOLE_V1 — panel pentadbiran sebenar berasaskan Edge Function.
+window.idmiRenderAccessConsole=async function(role){
+ const modal=document.getElementById('arabskCloudModal');
+ if(!modal)throw new Error('Ruang pentadbiran tidak ditemui.');
+ let host=document.getElementById('idmiAccessConsole');
+ if(!host){host=document.createElement('section');host.id='idmiAccessConsole';host.style.cssText='background:#fff;color:#173448;border-radius:16px;padding:16px;margin:12px 0;max-height:70vh;overflow:auto';modal.appendChild(host);}
+ host.innerHTML='<h3>Pengurusan IDMI</h3><p>Memuatkan kawalan akaun…</p>';
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const field=(id,label,type='text',placeholder='')=>'<label style="display:block;margin:9px 0 4px;font-weight:700">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5df;border-radius:9px">';
+ const button=(id,label)=>'<button id="'+id+'" type="button" style="margin:8px 5px 8px 0;padding:10px 14px;border:0;border-radius:9px;background:#087f86;color:white;font-weight:700">'+label+'</button>';
+ if(role==='school_admin'){
+  host.innerHTML='<h3>🏫 Pentadbir Sekolah · Daftar Guru</h3><p>Daftar akaun guru untuk sekolah yang telah diluluskan.</p>'+field('idmiNewTeacherName','Nama penuh guru')+field('idmiNewTeacherEmail','E-mel log masuk','email')+field('idmiNewTeacherPassword','Kata laluan sementara (minima 10 aksara)','password')+button('idmiCreateTeacher','DAFTAR GURU')+'<p id="idmiAccessMsg" aria-live="polite"></p>';
+  document.getElementById('idmiCreateTeacher').onclick=async()=>{
+   const b=document.getElementById('idmiCreateTeacher'),m=document.getElementById('idmiAccessMsg');
+   const full_name=document.getElementById('idmiNewTeacherName').value.trim(),email=document.getElementById('idmiNewTeacherEmail').value.trim(),password=document.getElementById('idmiNewTeacherPassword').value;
+   if(full_name.length<2||!email||password.length<10){m.textContent='Lengkapkan nama, e-mel dan kata laluan sekurang-kurangnya 10 aksara.';return;}
+   b.disabled=true;m.textContent='Mencipta akaun guru…';
+   try{const r=await idmiTaskApi('create_teacher',{full_name,email,password});m.textContent='Berjaya: '+r.full_name+' ('+r.email+') telah didaftarkan sebagai guru.';document.getElementById('idmiNewTeacherName').value='';document.getElementById('idmiNewTeacherEmail').value='';document.getElementById('idmiNewTeacherPassword').value='';}
+   catch(e){m.textContent='Pendaftaran gagal: '+(e.message||String(e));}
+   finally{b.disabled=false;}
+  };
+  return;
+ }
+ if(role!=='master_admin')throw new Error('Peranan pentadbir tidak dibenarkan.');
+ host.innerHTML='<h3>🛡️ Master Admin · Pengurusan Sekolah</h3><p>Semak permohonan sekolah dan wujudkan akaun pentadbir sekolah.</p><div id="idmiSchoolRequests">Memuatkan permohonan…</div><hr style="border:0;border-top:1px solid #dbe4ea;margin:16px 0"><h4>Daftar School Admin</h4>'+field('idmiAdminSchoolId','ID sekolah yang telah diluluskan')+field('idmiAdminName','Nama penuh pentadbir')+field('idmiAdminEmail','E-mel log masuk','email')+field('idmiAdminPassword','Kata laluan sementara (minima 10 aksara)','password')+button('idmiCreateSchoolAdmin','CIPTA AKAUN PENTADBIR')+'<p id="idmiAccessMsg" aria-live="polite"></p>';
+ const msg=document.getElementById('idmiAccessMsg');
+ const load=async()=>{
+  const box=document.getElementById('idmiSchoolRequests');
+  try{
+   const r=await idmiTaskApi('list_school_requests'),rows=r.requests||[];
+   box.innerHTML='<h4>Permohonan sekolah</h4>'+(rows.length?rows.map(q=>'<article style="border:1px solid #dbe4ea;border-radius:10px;padding:10px;margin:8px 0"><b>'+esc(q.schools?.school_name||'Sekolah')+'</b><br>Kod: '+esc(q.schools?.school_code||'—')+' · Status: '+esc(q.status)+'<br><small>ID sekolah: '+esc(q.school_id)+'</small><br>'+(q.status==='pending'?'<button type="button" data-review="approve" data-id="'+esc(q.id)+'">LULUSKAN</button><button type="button" data-review="reject" data-id="'+esc(q.id)+'">TOLAK</button>':'')+'</article>').join(''):'Tiada permohonan sekolah.');
+   box.querySelectorAll('[data-review]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await idmiTaskApi('review_school_request',{request_id:b.dataset.id,decision:b.dataset.review});await load();}catch(e){msg.textContent='Gagal memproses: '+(e.message||String(e));b.disabled=false;}});
+  }catch(e){box.textContent='Gagal memuatkan permohonan: '+(e.message||String(e));}
+ };
+ await load();
+ document.getElementById('idmiCreateSchoolAdmin').onclick=async()=>{
+  const b=document.getElementById('idmiCreateSchoolAdmin'),full_name=document.getElementById('idmiAdminName').value.trim(),email=document.getElementById('idmiAdminEmail').value.trim(),password=document.getElementById('idmiAdminPassword').value,school_id=document.getElementById('idmiAdminSchoolId').value.trim();
+  if(!school_id||full_name.length<2||!email||password.length<10){msg.textContent='Lengkapkan ID sekolah, nama, e-mel dan kata laluan sekurang-kurangnya 10 aksara.';return;}
+  b.disabled=true;msg.textContent='Mencipta akaun pentadbir…';
+  try{const r=await idmiTaskApi('create_school_admin',{school_id,full_name,email,password});msg.textContent=r.message||'Akaun School Admin berjaya diwujudkan.';}
+  catch(e){msg.textContent='Gagal mencipta akaun: '+(e.message||String(e));}
+  finally{b.disabled=false;}
+ };
+};
+
 document.getElementById('arabskCloudOpen').onclick=async()=>{
  arabskCloudModal.style.display='block';
  arabskCloudMessage('Menyemak sesi akaun guru…');
