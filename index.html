@@ -2000,23 +2000,27 @@ async function idmiLoadStudentAssignments(code) {
 async function idmiLoadTeacherProgress() {
  const status=document.getElementById("idmiTeacherCloudStatus");
  try {
+  const classResult=await idmiTaskApi("get_teacher_classes");
+  const teacherClasses=Array.isArray(classResult.classes)?classResult.classes:[];
   const result=await idmiTaskApi("get_student_progress");
   const rows=Array.isArray(result.students)?result.students:[];
   const cloudUsers=rows.map(p=>({name:String(p.name||"Murid"),code:String(p.code||p.id),role:"student",cloudId:String(p.id),classLabel:String(p.classLabel||"")}));
   const cloudCodes=new Set(cloudUsers.map(u=>u.code));
   schoolData.users=schoolData.users.filter(u=>u.role!=="student"||!cloudCodes.has(String(u.code)));
   schoolData.users.push(...cloudUsers);
-  const byId=new Map();
-  rows.forEach(p=>(p.classIds||[]).forEach((id,i)=>{
-   const key=String(id);if(!byId.has(key))byId.set(key,{id:key,cloudId:key,name:String((p.classLabel||"").split(", ")[i]||"Kelas"),teacherCode:"cloud",studentCodes:[]});
+  const byId=new Map(teacherClasses.map(c=>[String(c.id),{id:String(c.id),cloudId:String(c.id),name:String(c.label||"Kelas"),teacherCode:document.getElementById("activeTeacher")?.value||"cloud",studentCodes:[]}]));
+  rows.forEach(p=>(p.classIds||[]).forEach(id=>{
+   const key=String(id);if(!byId.has(key))byId.set(key,{id:key,cloudId:key,name:String((p.classLabel||"").split(", ")[0]||"Kelas"),teacherCode:document.getElementById("activeTeacher")?.value||"cloud",studentCodes:[]});
    byId.get(key).studentCodes.push(String(p.code||p.id));
   }));
   const cloudClassIds=new Set(byId.keys());
-  schoolData.classes=schoolData.classes.filter(c=>!cloudClassIds.has(String(c.cloudId||"")));
+  schoolData.classes=schoolData.classes.filter(c=>!c.cloudId||!cloudClassIds.has(String(c.cloudId)));
   schoolData.classes.push(...byId.values());
   window.idmiCloudProgress=rows;
   renderIDMIDashboard();renderStudentMonitoring();
-  if(status)status.textContent=rows.length+" murid dimuatkan daripada pangkalan data IDMI.";
+  const stats=document.querySelectorAll(".teacherStats strong");
+  if(stats.length>=3){stats[0].textContent=byId.size;stats[1].textContent=rows.length;stats[2].textContent=schoolData.tasks.filter(t=>t.cloudId).length;}
+  if(status)status.textContent=rows.length+" murid dan "+byId.size+" kelas dimuatkan daripada pangkalan data IDMI.";
   return rows;
  } catch(e) {
   if(status)status.textContent="Data murid awan gagal dimuatkan: "+(e.message||String(e));
