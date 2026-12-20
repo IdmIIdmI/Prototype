@@ -1460,14 +1460,22 @@ function renderStudentMonitoring(){
  const mastery=schoolData.mastery||{},checks=schoolData.interventionChecks||{},events=schoolData.events||[];
  let totalAttempts=0,totalCorrect=0,needsHelp=0,recovered=0;
  const cards=rows.map(u=>{
-  const m=mastery[u.code]||{};const skills=Object.values(m);const attempts=skills.reduce((n,x)=>n+Number(x.attempts||0),0);const correct=skills.reduce((n,x)=>n+Number(x.correct||0),0);const wrong=skills.reduce((n,x)=>n+Number(x.wrong||0),0);const pct=attempts?Math.round(correct/attempts*100):0;
+  const cloud=(window.idmiCloudProgress||[]).find(p=>String(p.code||p.id)===String(u.code)||String(p.id)===String(u.cloudId||'')); 
+  const m=mastery[u.code]||{};const localSkills=Object.values(m);
+  const skills=cloud&&Array.isArray(cloud.sections)?cloud.sections:localSkills;
+  const attempts=cloud?Number(cloud.attempts||0):localSkills.reduce((n,x)=>n+Number(x.attempts||0),0);
+  const correct=cloud?Number(cloud.correct||0):localSkills.reduce((n,x)=>n+Number(x.correct||0),0);
+  const wrong=cloud?Number(cloud.wrong||0):localSkills.reduce((n,x)=>n+Number(x.wrong||0),0);
+  const pct=attempts?Math.round(correct/attempts*100):0;
   totalAttempts+=attempts;totalCorrect+=correct;
-  const weak=skills.filter(x=>Number(x.wrong||0)>0&&masteryStatus(x).label!=='Menguasai').sort((a,b)=>Number(b.wrong||0)-Number(a.wrong||0));
+  const weak=skills.filter(x=>Number(x.wrong||0)>0&&(cloud?Number(x.pct??(x.attempts?x.correct/x.attempts*100:0))<80:masteryStatus(x).label!=='Menguasai')).sort((a,b)=>Number(b.wrong||0)-Number(a.wrong||0));
   const studentChecks=checks[u.code]||{};const checkRows=Object.entries(studentChecks);const hasUnresolved=checkRows.some(([,v])=>v.status==='Masih perlu bimbingan');const hasRecovered=checkRows.some(([,v])=>v.status==='Bukti awal pulih');if(hasUnresolved||weak.length)needsHelp++;else if(hasRecovered)recovered++;
   const cls=classes.filter(c=>(c.studentCodes||[]).includes(u.code)).map(c=>c.name).join(', ')||'Belum ditempatkan';
-  const recent=events.filter(e=>e.studentCode===u.code).sort((a,b)=>new Date(b.occurredAt||0)-new Date(a.occurredAt||0))[0];
+  const recentLocal=events.filter(e=>e.studentCode===u.code).sort((a,b)=>new Date(b.occurredAt||0)-new Date(a.occurredAt||0))[0];
+  const recentCloud=cloud&&Array.isArray(cloud.history)?cloud.history[0]:null;
+  const recent=recentLocal||recentCloud;
   const pill=hasUnresolved||weak.length?'<span class="monitorPill warn">Perlu perhatian</span>':hasRecovered?'<span class="monitorPill good">Pulih selepas semakan</span>':'<span class="monitorPill">Dalam pemantauan</span>';
-  const skillHtml=weak.slice(0,5).map(x=>`<div class="monitorSkill"><span>${escSchool(x.ms||'Kemahiran')} · ${Number(x.wrong||0)} salah</span><b>${Math.round(Number(x.correct||0)/Math.max(1,Number(x.attempts||0))*100)}%</b></div>`).join('');
+  const skillHtml=weak.slice(0,5).map(x=>`<div class="monitorSkill"><span>${escSchool(x.name||x.ms||'Kemahiran')} · ${Number(x.wrong||0)} salah</span><b>${Math.round(Number(x.pct??(Number(x.correct||0)/Math.max(1,Number(x.attempts||0))*100)))}%</b></div>`).join('');
   const checkHtml=checkRows.slice(-5).map(([skill,v])=>`<div class="monitorSkill"><span>${escSchool(skill)}</span><b class="${v.status==='Bukti awal pulih'?'':'monitorWarnText'}">${escSchool(v.status||'Belum disemak')}</b></div>`).join('');
   return `<article class="monitorStudent"><div class="monitorStudentHead"><div><div class="monitorStudentName">${escSchool(u.name)}</div><div class="small">${escSchool(u.code)} · ${escSchool(cls)}</div></div>${pill}</div><div class="monitorPills"><span class="monitorPill">${attempts} percubaan</span><span class="monitorPill good">${correct} betul</span><span class="monitorPill ${wrong?'warn':''}">${wrong} salah</span><span class="monitorPill">${skills.length} kemahiran</span></div><div class="small">Ketepatan keseluruhan: <b>${pct}%</b></div><div class="monitorProgress"><span style="width:${pct}%"></span></div>${skillHtml?`<div class="small"><b>Fokus intervensi dicadangkan</b></div><div class="monitorSkillRows">${skillHtml}</div>`:''}${checkHtml?`<div class="small" style="margin-top:10px"><b>Keputusan semakan intervensi</b></div><div class="monitorSkillRows">${checkHtml}</div>`:''}<div class="small" style="margin-top:9px">Aktiviti terkini: ${recent?escSchool(recent.detail||recent.section||recent.eventType)+' · '+new Date(recent.occurredAt).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'}):'Belum ada rekod aktiviti.'}</div></article>`;
  }).join('');
