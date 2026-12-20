@@ -2989,4 +2989,56 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  else {var n=0;var t=setInterval(function(){if(openLogin()||++n>40)clearInterval(t);},250);}
 })();
 </script>
+<script id="idmi-login-independent-v3">
+(function(){
+ function bind(){
+  const btn=document.getElementById('arabskSignIn');
+  if(!btn||btn.dataset.idmiIndependent==='1')return;
+  btn.dataset.idmiIndependent='1';
+  btn.addEventListener('click',async function(ev){
+   ev.preventDefault();ev.stopImmediatePropagation();
+   const msg=document.getElementById('arabskCloudMsg');
+   const say=t=>{if(msg){msg.style.display='block';msg.textContent=t;}};
+   const identity=(document.getElementById('idmiLoginIdentity')?.value||'').trim();
+   const password=document.getElementById('idmiLoginSecret')?.value||'';
+   if(!identity||!password){say('Masukkan ID akaun dan kata laluan.');return;}
+   btn.disabled=true;btn.textContent='SEDANG LOG MASUK…';say('Menyambung terus ke akaun IDMI…');
+   try{
+    if(!window.supabase?.createClient)throw Error('Pustaka login belum dimuatkan. Muat semula halaman.');
+    const client=window.supabase.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const email=identity.includes('@')?identity.toLowerCase():(identity.toLowerCase()==='g-45307196'?identity.toLowerCase()+'@moe-dl.edu.my':identity.toLowerCase()+'@arabsk.edu.my');
+    const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
+    if(!data.session)throw Error('Sesi tidak diterima.');
+    say('Akaun disahkan. Membuka ruang pengguna…');
+    const {data:p,error:pe}=await client.from('profiles').select('role,access_status,school_id').eq('id',data.user.id).single();if(pe)throw pe;
+    if(p.access_status&&p.access_status!=='active')throw Error('Akaun tidak aktif.');
+    const role=String(p.role||'').toLowerCase();
+    if(role==='teacher'||role==='admin'||role==='administrator'){
+     const panel=document.getElementById('schoolPanel'),host=document.getElementById('schoolRoleArea');
+     if(!panel)throw Error('Panel guru tiada pada halaman.');
+     window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=p;
+     panel.style.setProperty('display','block','important');panel.classList.remove('idmiLanding');panel.classList.add('idmiRoleView');
+     if(host)host.style.display='block';
+     const modal=document.getElementById('arabskCloudModal');if(modal)modal.style.display='none';
+     document.body.style.overflow='';
+     say('Log masuk berjaya. Ruang Guru dibuka.');
+     const home=document.getElementById('idmiUniversalHome');if(home)home.style.display='inline-flex';
+     if(typeof window.renderRole==='function')window.renderRole();
+    }else if(['master_admin','school_admin'].includes(role)){
+     window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=p;
+     const modal=document.getElementById('arabskCloudModal');if(modal)modal.style.display='none';
+     if(typeof window.idmiRenderAccessConsole==='function')await window.idmiRenderAccessConsole(role);else throw Error('Panel pentadbir belum tersedia.');
+    }else if(role==='student'){
+     window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=p;
+     const modal=document.getElementById('arabskCloudModal');if(modal)modal.style.display='none';
+     if(typeof window.arabskEnterStudentSpace==='function')window.arabskEnterStudentSpace();else throw Error('Ruang murid belum tersedia.');
+    }else throw Error('Peranan akaun tidak dikenali: '+role);
+   }catch(e){say('RALAT LOGIN: '+(e.message||String(e)));console.error('IDMI independent login',e);}
+   finally{btn.disabled=false;btn.textContent='LOG MASUK';}
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ let n=0;const timer=setInterval(()=>{bind();if(document.getElementById('arabskSignIn')?.dataset.idmiIndependent==='1'||++n>40)clearInterval(timer);},250);
+})();
+</script>
 </body></html>
