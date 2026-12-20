@@ -574,6 +574,33 @@ body.menu-open #menu{display:none!important}
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
+<script>
+/* IDMI_MODULE_DIAGNOSTICS_V1: expose real module load/runtime failures on screen. */
+(function(){
+ function show(kind,message,detail){
+  const id='idmiModuleDiagnostic';
+  let box=document.getElementById(id);
+  if(!box){
+   box=document.createElement('div');box.id=id;
+   box.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:2147483647;padding:12px 14px;border:2px solid #b45309;border-radius:12px;background:#fff7ed;color:#7c2d12;font:14px/1.45 Arial;box-shadow:0 4px 18px #0003;max-height:38vh;overflow:auto';
+   document.body.appendChild(box);
+  }
+  box.innerHTML='<b>IDMI · RALAT MODUL</b><br>'+String(kind)+': '+String(message||'Ralat tidak diketahui').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'<br><small>'+String(detail||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</small>';
+ }
+ window.addEventListener('error',e=>{
+  if(e.target&&e.target!==window){show('Fail tidak dimuatkan',e.target.src||e.target.href||e.target.tagName,'Semak sambungan rangkaian / CDN');return;}
+  show('JavaScript',e.message,(e.filename||'')+':'+(e.lineno||'')+':'+(e.colno||''));
+ },true);
+ window.addEventListener('unhandledrejection',e=>show('Promise',e.reason?.message||e.reason,'Ralat asynchronous'));
+ window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+   if(typeof document.getElementById('arabskOpenTeacherControl')?.onclick!=='function'){
+    show('Modul utama tidak aktif','Fungsi Ruang Guru tidak didaftarkan','Ini petunjuk modul utama gagal bermula atau terhenti sebelum bahagian login.');
+   }
+  },3500);
+ });
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
