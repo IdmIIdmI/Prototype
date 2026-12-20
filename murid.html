@@ -154,8 +154,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <div style="font-size:48px;margin:8px">📚 ✏️ 📏 🎒 🖊️</div>
   <p><b>TEMA: أَدَوَاتُ الدِّرَاسَةِ</b><br>Alat-alat Pembelajaran</p>
   <p>Masuk ke kelas 3D. Pusing bilik, zum masuk/keluar dan gunakan lima papan pembelajaran untuk menguasai 27 kosa kata alat pembelajaran melalui lima aktiviti.</p>
-  <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><div style="height:12px"></div><p class="small">Simpan data pada peranti atau sandarkan melalui akaun guru ArabSK.</p>
-  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · V1.8.42 · PORTAL MURID</p>
+  <button class="primary" id="enter" type="button">MASUK KELAS ▶</button><div style="height:12px"></div><section id="idmiStudentTasks" style="margin:14px auto 8px;max-width:620px;padding:14px;border:1px solid #d7e6b8;border-radius:16px;background:#f8fff0;color:#263b24;text-align:left"><h3 style="margin:0 0 8px">📚 Tugasan daripada guru</h3><p style="font-size:13px">Log masuk untuk memuatkan tugasan kelas.</p></section><p class="small">Simpan data pada peranti atau sandarkan melalui akaun guru ArabSK.</p>
+  <p class="small" style="margin-top:16px">Hakcipta: IdmI@AbdunFaqeer · IDMI V1.13.3 · PORTAL MURID</p>
  </div>
 </div>
 <div id="panel"><div class="panelCard">
@@ -1231,7 +1231,57 @@ try{arabskCloudGetSession().then(async session=>{if(session){arabskCloudSetStatu
   allowedActivities=[...new Set(out.open_activities.map(Number).filter(n=>[1,2,3,4,5].includes(n)))];
   window.arabskAllowedActivities=allowedActivities;window.refreshArabSKActivityButtons?.();return allowedActivities;
  }
- function showGame(user){session=user;const code=(user.user_metadata?.student_code||user.email?.split('@')[0]||'').toUpperCase();window.activeStudentCode=code;window.activeStudentName=user.user_metadata?.full_name||code;window.arabskStudentPortalSession=true;window.refreshArabSKActivityButtons?.();localStorage.setItem('arabsk_student_session',JSON.stringify({code,name:window.activeStudentName,email:user.email}));gate.style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('studentLogout').style.display='block';}
+ function showGame(user){session=user;const code=(user.user_metadata?.student_code||user.user_metadata?.arabsk_login_id||user.email?.split('@')[0]||'').toUpperCase();window.activeStudentCode=code;window.activeStudentName=user.user_metadata?.full_name||code;window.arabskStudentPortalSession=true;window.refreshArabSKActivityButtons?.();localStorage.setItem('arabsk_student_session',JSON.stringify({code,name:window.activeStudentName,email:user.email}));gate.style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('studentLogout').style.display='block';loadStudentAssignments();}
+ async function studentTaskApi(action,extra={}){
+  const {data,error}=await supa().auth.getSession();if(error)throw error;
+  const token=data.session?.access_token;if(!token)throw new Error('Sesi murid tamat. Log masuk semula.');
+  const response=await fetch(URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+token},body:JSON.stringify({action,...extra})});
+  const out=await response.json().catch(()=>({}));
+  if(!response.ok||out.success===false)throw new Error(out.message||out.error||('Permintaan tugasan gagal (HTTP '+response.status+').'));
+  return out;
+ }
+ function taskText(node,tag,textValue,style){
+  const el=document.createElement(tag);el.textContent=String(textValue??'');if(style)el.style.cssText=style;node.appendChild(el);return el;
+ }
+ async function loadStudentAssignments(){
+  const host=document.getElementById('idmiStudentTasks');if(!host)return;
+  host.innerHTML='<h3 style="margin:0 0 8px">📚 Tugasan daripada guru</h3><p style="font-size:13px">Sedang memuatkan tugasan…</p>';
+  try{
+   const out=await studentTaskApi('list_idmi_assignments');
+   const rows=Array.isArray(out.assignments)?out.assignments:[];
+   host.innerHTML='<h3 style="margin:0 0 8px">📚 Tugasan daripada guru</h3>';
+   if(!rows.length){taskText(host,'p','Belum ada tugasan untuk kelas anda.');return;}
+   rows.forEach(task=>{
+    const card=document.createElement('article');card.style.cssText='margin:10px 0;padding:12px;border:1px solid #cbd9b7;border-radius:12px;background:#fff';
+    taskText(card,'b',task.title||'Tugasan');
+    taskText(card,'p',(task.class_name||'Kelas')+' · '+(task.activity_label||'Aktiviti '+(task.activity||1)),'font-size:12px;margin:5px 0');
+    if(task.instructions)taskText(card,'p',task.instructions,'font-size:13px;white-space:pre-wrap;margin:6px 0');
+    if(task.objective)taskText(card,'p','Objektif: '+task.objective,'font-size:12px;margin:5px 0');
+    const status=taskText(card,'p',task.submitted?'✓ Telah dihantar':'Belum dihantar','font-weight:800;color:'+(task.submitted?'#176b36':'#8a5a00')+';font-size:12px;margin:7px 0');
+    const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const start=document.createElement('button');start.type='button';start.textContent='MULA AKTIVITI';start.disabled=!!task.submitted;start.style.cssText='padding:9px 12px;border:0;border-radius:9px;background:#176b8a;color:#fff;font-weight:800';
+    const send=document.createElement('button');send.type='button';send.textContent='HANTAR SELEPAS SELESAI';send.disabled=true;send.style.cssText='padding:9px 12px;border:0;border-radius:9px;background:#f1c75b;color:#24313b;font-weight:800';
+    start.addEventListener('click',()=>{
+     const activity=Number(task.activity||1);
+     if(!allowedActivities.includes(activity)){status.textContent='Aktiviti ini masih dikunci. Minta guru membukanya dahulu.';status.style.color='#a33';return;}
+     if(document.getElementById('menu').style.display!=='none')document.getElementById('enter').click();
+     const activityButton=document.querySelector('.act[data-act="'+activity+'"]');
+     if(!activityButton){status.textContent='Butang aktiviti tidak ditemui. Muat semula portal.';return;}
+     window.activeTaskContext={id:String(task.id),title:String(task.title||'Tugasan'),activity};
+     activityButton.click();send.disabled=false;start.disabled=true;
+     status.textContent='Aktiviti dibuka. Selesaikan latihan, kembali ke menu, kemudian tekan HANTAR.';
+    });
+    send.addEventListener('click',async()=>{
+     send.disabled=true;send.textContent='MENGHANTAR…';
+     try{
+      await studentTaskApi('submit_idmi_assignment',{assignment_id:String(task.id),activity_key:'idmi_task_'+Number(task.activity||1),answer:{status:'completed',student_confirmed:true,completed_at:new Date().toISOString()},question_data:{title:String(task.title||'Tugasan'),activity:Number(task.activity||1),activity_label:String(task.activity_label||'Aktiviti')}});
+      status.textContent='✓ Tugasan berjaya dihantar kepada guru.';status.style.color='#176b36';start.disabled=true;send.textContent='TELAH DIHANTAR';
+     }catch(e){status.textContent=e.message||'Hantaran gagal.';status.style.color='#a33';send.disabled=false;send.textContent='CUBA HANTAR SEMULA';}
+    });
+    actions.append(start,send);card.appendChild(actions);host.appendChild(card);
+   });
+  }catch(e){host.innerHTML='<h3 style="margin:0 0 8px">📚 Tugasan daripada guru</h3>';taskText(host,'p',e.message||'Gagal memuatkan tugasan.','color:#a33;font-size:13px');}
+ }
  btn.addEventListener('click',async()=>{const raw=document.getElementById('studentLoginId').value.trim();const password=document.getElementById('studentLoginPassword').value;msg.textContent='Sedang mengesahkan akaun…';btn.disabled=true;try{if(!raw||!password)throw new Error('Masukkan ID dan kata laluan.');const email=raw.includes('@')?raw:raw.toLowerCase()+'@arabsk.edu.my';const {data,error}=await supa().auth.signInWithPassword({email,password});if(error)throw error;const user=data.user;if(!user)throw new Error('Akaun tidak dapat disahkan.');const role=user.user_metadata?.role;if(role&&role!=='student')throw new Error('Akaun ini bukan akaun murid.');await loadActivityAccess();msg.textContent=allowedActivities.length?'Akses aktiviti disahkan: '+allowedActivities.map(n=>({1:'Sebutan',2:'Bina Ayat',3:'Soal Jawab',4:'Nombor',5:'Kuiz'})[n]).join(', '):'Log masuk berjaya. Guru belum membuka sebarang aktiviti.';showGame(user);}catch(e){msg.textContent=e.message||'Log masuk gagal. Semak ID dan kata laluan.';}finally{btn.disabled=false;}});
  document.getElementById('studentLoginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
  document.getElementById('studentLogout').addEventListener('click',async()=>{try{await supa().auth.signOut();}catch(e){}session=null;allowedActivities=[];window.arabskAllowedActivities=[];window.arabskStudentPortalSession=false;window.activeStudentCode=null;localStorage.removeItem('arabsk_student_session');document.getElementById('studentLogout').style.display='none';document.getElementById('menu').style.display='none';gate.style.display='flex';document.getElementById('studentLoginPassword').value='';msg.textContent='Anda telah log keluar.';});
