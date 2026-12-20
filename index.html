@@ -1912,9 +1912,9 @@ function renderArabSKStudentRegistration(){
    const response=await fetch(ARABSK_SUPABASE_URL+'/functions/v1/arabsk-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':ARABSK_SUPABASE_KEY,'Authorization':'Bearer '+arabskSession.access_token},body:JSON.stringify({action:'create_student',student_code:code,full_name:name,password,class_id:classId})});
    const result=await response.json().catch(()=>({}));
    if(!response.ok||result.success===false)throw new Error(result.message||result.error||('Pendaftaran gagal (HTTP '+response.status+').'));
-   const email=code.toLowerCase()+'@arabsk.edu.my';
-   if(!schoolData.users.some(u=>String(u.code).toUpperCase()===code))schoolData.users.push({name,code,role:'student',email,authProvider:'supabase'});
-   saveSchool();setMsg('Berjaya! Akaun '+name+' ('+email+') telah didaftarkan.');
+   const loginId=code;
+   if(!schoolData.users.some(u=>String(u.code).toUpperCase()===code))schoolData.users.push({name,code,role:'student',authProvider:'supabase'});
+   saveSchool();setMsg('Berjaya! Akaun '+name+' telah didaftarkan. ID log masuk murid: '+loginId+'. Kata laluan awal: '+password+'.');
    wrap.querySelector('#arStudentName').value='';wrap.querySelector('#arStudentCode').value='';wrap.querySelector('#arStudentGrade').value='1';
   }catch(e){setMsg(e.message||'Ralat semasa mendaftar.');}
   finally{create.disabled=false;create.textContent='＋ DAFTAR MURID KE ARABSK';}
