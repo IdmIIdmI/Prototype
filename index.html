@@ -2900,30 +2900,32 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 
 
 <script>
-/* IDMI_DIRECT_LOGIN_ROUTE: laluan baharu mengelakkan pengendali login lama. */
+/* IDMI_DIRECT_LOGIN_ROUTE: tunggu portal siap sebelum membuka ruang. */
 (async function(){
- if(!new URLSearchParams(location.search).has('idmi-direct'))return;
- const status=document.createElement('div');status.style.cssText='position:fixed;z-index:2147483647;top:12px;left:12px;right:12px;padding:12px;background:#17352b;color:white;border-radius:10px;font:14px Arial';status.textContent='Menyambung sesi IDMI…';document.body.appendChild(status);
+ const params=new URLSearchParams(location.search);
+ if(!params.has('idmi-direct'))return;
+ const status=document.createElement('div');status.style.cssText='position:fixed;z-index:2147483647;top:12px;left:12px;right:12px;padding:12px;background:#17352b;color:white;border-radius:10px;font:14px Arial';status.textContent='Memuatkan ruang IDMI…';document.body.appendChild(status);
  try{
+  if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  await new Promise(resolve=>setTimeout(resolve,500));
   const c=window.supabase.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  const {data,error}=await c.auth.getSession();if(error)throw error;if(!data.session)throw Error('Sesi tidak ditemui. Sila log masuk semula.');
+  const {data,error}=await c.auth.getSession();if(error)throw error;if(!data.session)throw Error('Sesi tidak ditemui. Log masuk semula melalui login-baru.html.');
   const {data:profile,error:pe}=await c.from('profiles').select('role,access_status,school_id').eq('id',data.session.user.id).single();if(pe)throw pe;
   const role=String(profile.role||'').toLowerCase();if(profile.access_status&&profile.access_status!=='active')throw Error('Akaun tidak aktif.');
   if(!['teacher','master_admin','school_admin','admin','administrator','student'].includes(role))throw Error('Peranan akaun tidak sah.');
+  window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=profile;
   if(role==='teacher'||role==='admin'||role==='administrator'){
-   window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=profile;
-   const b=document.getElementById('arabskOpenTeacherControl');if(!b)throw Error('Panel guru tidak ditemui.');
+   const b=document.getElementById('arabskOpenTeacherControl');if(!b||typeof b.onclick!=='function')throw Error('Butang Ruang Guru belum siap dimuatkan. Muat semula sekali lagi.');
    b.click();status.remove();
   }else if(role==='student'){
-   window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=profile;
-   if(typeof window.arabskEnterStudentSpace!=='function')throw Error('Ruang murid tidak tersedia.');
+   if(typeof window.arabskEnterStudentSpace!=='function')throw Error('Ruang murid belum siap dimuatkan.');
    window.arabskEnterStudentSpace();status.remove();
   }else{
-   window.arabskSession=data.session;window.arabskVerifiedRole=role;window.idmiProfile=profile;
    const modal=document.getElementById('arabskCloudModal');if(modal)modal.style.display='block';
+   if(typeof window.idmiRenderAccessConsole!=='function')throw Error('Panel pentadbir tidak tersedia.');
    await window.idmiRenderAccessConsole(role);status.remove();
   }
- }catch(e){status.textContent='IDMI: '+(e.message||String(e))+' | Kembali ke log masuk baharu.';console.error('IDMI direct route',e);}
+ }catch(e){status.textContent='IDMI: '+(e.message||String(e));console.error('IDMI direct route',e);}
 })();
 </script>
 </body></html>
