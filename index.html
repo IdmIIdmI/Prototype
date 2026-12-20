@@ -2376,6 +2376,8 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
 
   window.scrollTo({top:0,behavior:'instant'});
  };
+ const importBtn=document.getElementById('idmiImportBackup');
+ const file=document.getElementById('idmiBackupFile');
  if(importBtn&&file)importBtn.onclick=()=>file.click();
  if(file)file.onchange=async()=>{
   const f=file.files&&file.files[0];if(!f)return;
