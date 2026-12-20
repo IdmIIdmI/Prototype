@@ -2696,6 +2696,37 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
+<script id="idmi-independent-logout-bridge">
+(function(){
+ function bind(){
+  var btn=document.getElementById('arabskSignOut');
+  if(!btn||btn.dataset.idmiLogoutBridge==='1')return;
+  btn.dataset.idmiLogoutBridge='1';
+  btn.addEventListener('click',async function(ev){
+   ev.preventDefault();ev.stopImmediatePropagation();
+   var msg=document.getElementById('arabskCloudMsg');
+   var say=function(t){if(msg){msg.textContent=t;msg.style.display='block';}};
+   var old=btn.textContent;btn.disabled=true;btn.textContent='SEDANG LOG KELUAR…';
+   try{
+    if(!window.supabase||!window.supabase.createClient)throw new Error('Sambungan Supabase belum dimuatkan.');
+    var client=window.supabase.createClient('https://feaqbjqfzmwzteabmnel.supabase.co','sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    var result=await client.auth.signOut();
+    if(result.error)throw result.error;
+    say('Log keluar berjaya. Sesi akaun telah ditamatkan.');
+    var identity=document.getElementById('idmiLoginIdentity');var password=document.getElementById('idmiLoginSecret');
+    if(password)password.value='';
+    var modal=document.getElementById('arabskCloudModal');
+    if(modal){modal.style.display='none';modal.setAttribute('aria-hidden','true');}
+    document.body.style.overflow='';
+    window.arabskVerifiedRole=null;
+   }catch(e){say('Log keluar gagal: '+(e&&e.message?e.message:String(e)));console.error('IDMI logout bridge',e);}
+   finally{btn.disabled=false;btn.textContent=old||'LOG KELUAR';}
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ window.addEventListener('load',bind);setTimeout(bind,800);
+})();
+</script>
 <script id="idmi-login-open-hotfix">
 (function(){
  function bindIDMILoginOpen(){
