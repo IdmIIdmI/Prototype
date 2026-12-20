@@ -2149,8 +2149,16 @@ window.idmiRenderAccessConsole=async function(role){
   return;
  }
  if(role!=='master_admin')throw new Error('Peranan pentadbir tidak dibenarkan.');
- host.innerHTML='<h3>🛡️ Master Admin · Pengurusan Sekolah</h3><p>Semak permohonan sekolah dan wujudkan akaun pentadbir sekolah.</p><div id="idmiSchoolRequests">Memuatkan permohonan…</div><hr style="border:0;border-top:1px solid #dbe4ea;margin:16px 0"><h4>Daftar School Admin</h4>'+field('idmiAdminSchoolId','ID sekolah yang telah diluluskan')+field('idmiAdminName','Nama penuh pentadbir')+field('idmiAdminEmail','E-mel log masuk','email')+field('idmiAdminPassword','Kata laluan sementara (minima 10 aksara)','password')+button('idmiCreateSchoolAdmin','CIPTA AKAUN PENTADBIR')+'<p id="idmiAccessMsg" aria-live="polite"></p>';
+ host.innerHTML='<h3>🛡️ Master Admin · Pengurusan Sekolah</h3><p>Daftar sekolah, semak permohonan dan wujudkan akaun pentadbir sekolah.</p><h4>Daftar sekolah baharu</h4>'+field('idmiNewSchoolName','Nama rasmi sekolah')+field('idmiNewSchoolCode','Kod sekolah')+button('idmiCreateSchool','HANTAR PENDAFTARAN SEKOLAH')+'<p id="idmiSchoolCreateMsg" aria-live="polite"></p><div id="idmiSchoolRequests">Memuatkan permohonan…</div><hr style="border:0;border-top:1px solid #dbe4ea;margin:16px 0"><h4>Daftar School Admin</h4>'+field('idmiAdminSchoolId','ID sekolah yang telah diluluskan')+field('idmiAdminName','Nama penuh pentadbir')+field('idmiAdminEmail','E-mel log masuk','email')+field('idmiAdminPassword','Kata laluan sementara (minima 10 aksara)','password')+button('idmiCreateSchoolAdmin','CIPTA AKAUN PENTADBIR')+'<p id="idmiAccessMsg" aria-live="polite"></p>';
  const msg=document.getElementById('idmiAccessMsg');
+ document.getElementById('idmiCreateSchool').onclick=async()=>{
+  const b=document.getElementById('idmiCreateSchool'),m=document.getElementById('idmiSchoolCreateMsg'),school_name=document.getElementById('idmiNewSchoolName').value.trim(),school_code=document.getElementById('idmiNewSchoolCode').value.trim().toUpperCase();
+  if(school_name.length<3||school_code.length<3){m.textContent='Masukkan nama rasmi dan kod sekolah yang sah.';return;}
+  b.disabled=true;m.textContent='Menghantar pendaftaran sekolah…';
+  try{const r=await idmiTaskApi('create_school_request',{school_name,school_code});m.textContent=(r.message||'Pendaftaran dihantar.')+' ID sekolah: '+r.school_id;await load();}
+  catch(e){m.textContent='Pendaftaran gagal: '+(e.message||String(e));}
+  finally{b.disabled=false;}
+ };
  const load=async()=>{
   const box=document.getElementById('idmiSchoolRequests');
   try{
