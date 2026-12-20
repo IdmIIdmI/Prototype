@@ -1,45 +1,5 @@
-<!doctype html>
-<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDMI | Log Masuk</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#102c25,#244b3c);font-family:Arial,sans-serif;color:#fff}
-main{width:min(100%,430px);background:#fff;color:#17352b;border-radius:22px;padding:26px;box-shadow:0 18px 55px #0005}
-h1{margin:0 0 8px;font-size:27px}p{line-height:1.5;color:#52645c}label{display:block;font-weight:700;margin:15px 0 6px}
-input{width:100%;padding:14px;border:1px solid #bdcbc4;border-radius:10px;font-size:16px}
-button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:10px;background:#e5a83b;color:#172d22;font-weight:800;font-size:16px}
-button:disabled{opacity:.65}#msg{padding:12px;border-radius:9px;background:#f0f4f1;min-height:42px;overflow-wrap:anywhere}small{color:#65756d}
-</style></head><body><main>
-<h1>IDMI</h1><p>Log masuk menggunakan akaun IDMI sedia ada.</p>
-<label for="identity">ID akaun / E-mel</label><input id="identity" autocomplete="username" placeholder="Masukkan ID atau e-mel">
-<label for="password">Kata laluan</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan">
-<button id="go" type="button">LOG MASUK</button><p id="msg" role="status">Sedia untuk log masuk.</p>
-<small>Akaun dan pangkalan data sedia ada dikekalkan.</small>
-</main><script>
-(function(){
-const URL='https://feaqbjqfzmwzteabmnel.supabase.co';
-const KEY='sb_publishable_0-9UEfrGnA6V0Pm2bKALyA_U2BjvCJ7';
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDMI | Log Masuk</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#102c25,#244b3c);font-family:Arial,sans-serif;color:#fff}main{width:min(100%,430px);background:#fff;color:#17352b;border-radius:22px;padding:26px;box-shadow:0 18px 55px #0005}h1{margin:0 0 8px;font-size:27px}p{line-height:1.5;color:#52645c}label{display:block;font-weight:700;margin:15px 0 6px}input{width:100%;padding:14px;border:1px solid #bdcbc4;border-radius:10px;font-size:16px}button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:10px;background:#e5a83b;color:#172d22;font-weight:800;font-size:16px}#msg{padding:12px;border-radius:9px;background:#f0f4f1;min-height:42px;overflow-wrap:anywhere}</style></head><body><main><h1>IDMI</h1><p>Log masuk menggunakan akaun IDMI sedia ada.</p><label>ID akaun / E-mel</label><input id="identity" autocomplete="username" placeholder="Masukkan ID atau e-mel"><label>Kata laluan</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan"><button id="go">LOG MASUK</button><p id="msg">Sedia untuk log masuk.</p></main><script>
 const msg=document.getElementById('msg'),btn=document.getElementById('go');
-function say(t){msg.textContent=t}
-function loadLibrary(){return new Promise((resolve,reject)=>{
- if(window.supabase?.createClient)return resolve();
- const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
- let i=0;function next(){if(window.supabase?.createClient)return resolve();if(i>=sources.length)return reject(Error('Pustaka sambungan gagal dimuatkan. Semak internet dan cuba lagi.'));const sc=document.createElement('script');sc.src=sources[i++];sc.onload=()=>window.supabase?.createClient?resolve():next();sc.onerror=next;document.head.appendChild(sc);}next();
-});}
-function loginEmail(v){v=v.trim().toLowerCase();if(v.includes('@'))return v;if(v==='g-45307196')return v+'@moe-dl.edu.my';return v+'@arabsk.edu.my';}
-btn.onclick=async function(){
- const identity=document.getElementById('identity').value.trim(),password=document.getElementById('password').value;
- if(!identity||!password){say('Masukkan ID dan kata laluan.');return;}
- btn.disabled=true;btn.textContent='MENYEMAK…';say('Menyediakan sambungan log masuk…');
- try{
-  await loadLibrary();const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  say('Mengesahkan akaun…');
-  const {data,error}=await client.auth.signInWithPassword({email:loginEmail(identity),password});if(error)throw error;if(!data.session)throw Error('Sesi log masuk tidak diterima.');
-  say('Menyemak peranan akaun…');
-  const {data:profile,error:pe}=await client.from('profiles').select('role,access_status,school_id').eq('id',data.user.id).single();if(pe)throw pe;
-  if(profile.access_status&&profile.access_status!=='active')throw Error('Akaun belum aktif atau telah disekat.');
-  if(!['master_admin','school_admin','teacher','student','admin','administrator'].includes(String(profile.role).toLowerCase()))throw Error('Peranan akaun tidak sah.');
-  say('Log masuk berjaya. Membuka ruang '+profile.role+'…');location.href='index.html?idmi-direct=1';
- }catch(e){say('RALAT: '+(e.message||String(e)));btn.disabled=false;btn.textContent='LOG MASUK';}
-};
+btn.onclick=()=>{const identity=document.getElementById('identity').value.trim(),password=document.getElementById('password').value;if(!identity||!password){msg.textContent='Masukkan ID dan kata laluan.';return;}try{sessionStorage.setItem('idmi_login_identity',identity);sessionStorage.setItem('idmi_login_password',password);msg.textContent='Membuka portal dan mengesahkan akaun…';location.href='index.html?idmi-autologin=1';}catch(e){msg.textContent='Tidak dapat memulakan login: '+e.message;}};
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
-})();
 </script></body></html>
