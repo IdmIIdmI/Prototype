@@ -601,7 +601,8 @@ body.menu-open #menu{display:none!important}
  });
 })();
 </script>
-<script type="module">
+<script type="module" onload="window.__idmiMainModuleLoaded=true;var q=document.getElementById('arabskCloudMsg');if(q&&q.textContent.includes('Modul Ruang Guru'))q.textContent='Modul utama dimuatkan. Fungsi Guru belum didaftarkan.';" onerror="window.__idmiMainModuleLoaded=false;var q=document.getElementById('arabskCloudMsg');if(q){q.style.display='block';q.textContent='RALAT MODUL UTAMA: fail Three.js / modul utama gagal dimuatkan. Semak rangkaian atau CDN.';}">
+
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
