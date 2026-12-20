@@ -2268,7 +2268,8 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
   idmiSignInButton.disabled=true;idmiSignInButton.textContent='SEDANG LOG MASUK…';
   arabskCloudMessage('Mengesahkan akaun dengan Supabase…');
   try{
-   const email=identity.includes('@')?identity.toLowerCase():arabskLoginIdToEmail(identity);
+   const normalizedIdentity=identity.toLowerCase();
+    const email=normalizedIdentity==='admin@pentadbir'?arabskLoginIdToEmail(normalizedIdentity):(normalizedIdentity.includes('@')?normalizedIdentity:arabskLoginIdToEmail(normalizedIdentity));
    const client=arabskCloudClient();
    const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error)throw error;
