@@ -3338,7 +3338,7 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     say('Akaun guru disahkan. Membuka ruang Guru…');
     // Fungsi dalaman portal utama tidak boleh dicapai dari handler IIFE ini.
     // Kawalan aktiviti dimuatkan semula apabila Ruang Guru dibuka.
-    try{await arabskCloudAfterLogin();}catch(syncError){arabskCloudMessage('Akaun guru aktif; sync awan belum selesai: '+(syncError.message||String(syncError)));}
+    try{await window.arabskCloudAfterLogin();}catch(syncError){window.arabskCloudMessage('Akaun guru aktif; sync awan belum selesai: '+(syncError.message||String(syncError)));}
     const teacherButton=document.getElementById('arabskOpenTeacherControl');
     if(!teacherButton)throw new Error('Butang ruang Guru tidak ditemui. Muat semula portal.');
     teacherButton.click();
