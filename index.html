@@ -3079,7 +3079,9 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     modal.style.setProperty('opacity','1','important');
     modal.style.setProperty('z-index','2147483647','important');
     modal.setAttribute('aria-hidden','false');
-    if(typeof window.idmiRenderAccessConsole!=='function')throw new Error('Modul panel pentadbir belum dimuatkan. Muat semula portal.');
+    let waitCount=0;
+    while(typeof window.idmiRenderAccessConsole!=='function' && waitCount<80){await new Promise(resolve=>setTimeout(resolve,250));waitCount++;}
+    if(typeof window.idmiRenderAccessConsole!=='function')throw new Error('Modul panel pentadbir gagal dimuatkan selepas menunggu 20 saat.');
     await window.idmiRenderAccessConsole('school_admin');
     const panel=el('idmiAccessConsole');
     if(!panel)throw new Error('Panel pentadbir gagal dibina.');
