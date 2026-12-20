@@ -2292,9 +2292,9 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
     if(panel){panel.style.display='block';panel.style.visibility='visible';panel.scrollIntoView({block:'start'});}
     arabskCloudMessage('Pentadbir disahkan. Panel PENGURUSAN IDMI dibuka.');
    }else if(verifiedRole==='teacher'){
-    const open=document.getElementById('arabskCloudOpen');
-    if(typeof open?.onclick==='function')await open.onclick();
-    else throw new Error('Portal guru belum tersedia.');
+    const openTeacher=document.getElementById('arabskOpenTeacherControl');
+    if(typeof openTeacher?.onclick==='function')await openTeacher.onclick();
+    else throw new Error('Fungsi Ruang Guru belum dimuatkan.');
    }else{
     throw new Error('Akaun ini bukan akaun pentadbir atau guru.');
    }
