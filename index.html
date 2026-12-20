@@ -1025,6 +1025,8 @@ async function refreshRemoteActivityAccess(){
  catch(e){arabskRemoteOpenActivities=[];const st=document.getElementById('activityFocusStatus');if(st)st.textContent='Tidak dapat membaca tetapan awan: '+e.message+' Semua aktiviti dikunci sehingga sambungan pulih.';}
  refreshActivityFocusUI();
 }
+// Eksport fungsi supaya handler login bebas dan handler sesi sedia ada berkongsi fungsi yang sama.
+window.refreshRemoteActivityAccess=refreshRemoteActivityAccess;
 function refreshActivityFocusUI(){
  const opened=arabskRemoteOpenActivities;
  const box=document.getElementById('activityFocusControls');
