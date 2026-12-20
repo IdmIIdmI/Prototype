@@ -3178,42 +3178,5 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  throw new Error('Akses pentadbir sekolah sahaja.');
 };
 
-document.getElementById('arabskCloudOpen').onclick=async()=>{
- arabskCloudModal.style.display='block';
- arabskCloudMessage('Menyemak sesi akaun guru…');
- try{
-  await arabskCloudGetSession();
-  if(arabskSession){
-   const verifiedRole=await arabskVerifyAccountRole();
-   arabskCloudSetStatus('akaun disambungkan · '+verifiedRole);
-   if(verifiedRole==='school_admin'){
-    if(window.idmiRenderAccessConsole)await window.idmiRenderAccessConsole(verifiedRole);
-   }else if(verifiedRole==='teacher'){
-      // Buka portal guru terus daripada pengesahan profil; tidak bergantung pada butang tersembunyi.
-      window.arabskVerifiedRole='teacher';
-      arabskCloudMessage('Akaun disahkan. Membuka Ruang Guru…');
-      schoolRole='teacher';
-      schoolPanel.classList.remove('idmiLanding');
-      schoolPanel.classList.add('idmiRoleView');
-      schoolPanel.style.setProperty('display','block','important');
-      schoolPanel.style.setProperty('visibility','visible','important');
-      schoolPanel.style.setProperty('opacity','1','important');
-      schoolPanel.style.setProperty('z-index','99999','important');
-      const roleHost=document.getElementById('schoolRoleArea')||roleArea;
-      if(roleHost)roleHost.style.setProperty('display','block','important');
-      const menu=document.getElementById('menu');
-      if(menu)menu.style.setProperty('display','none','important');
-      document.body.classList.remove('menu-open');
-      const home=document.getElementById('idmiUniversalHome');
-      if(home)home.style.display='inline-flex';
-      arabskCloudModal.style.display='none';
-      arabskCloudModal.setAttribute('aria-hidden','true');
-      document.body.style.overflow='';
-      try{renderRole();}
-      catch(e){
-       console.error('IDMI renderRole:',e);
-       if(roleHost)roleHost.innerHTML='<section class="teacherWelcome"><h3>Selamat datang ke Ruang Guru</h3><p>Akaun guru berjaya disahkan. Paparan penuh sedang dipulihkan.</p><p class="schoolNote">Ralat paparan: '+String(e.message||e).replace(/[&<>"]/g,'')+'</p></section>';
-      }
- };
 })();
 </script>
