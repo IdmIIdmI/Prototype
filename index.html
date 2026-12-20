@@ -598,7 +598,7 @@ body.menu-open #menu{display:none!important}
    if(typeof document.getElementById('arabskOpenTeacherControl')?.onclick!=='function'){
     show('Modul utama tidak aktif','Fungsi Ruang Guru tidak didaftarkan','Ini petunjuk modul utama gagal bermula atau terhenti sebelum bahagian login.');
    }
-  },3500);
+  },20000);
  });
 })();
 </script>
@@ -2360,6 +2360,9 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
 
 document.getElementById('arabskCloudClose').onclick=()=>arabskCloudModal.style.display='none';
 document.getElementById('arabskOpenTeacherControl').onclick=()=>{
+  window.__idmiTeacherHandlerReady=true;
+  document.getElementById('idmiModuleDiagnostic')?.remove();
+  document.getElementById('idmiModuleBootError')?.remove();
   if(!arabskSession?.access_token||!['teacher','admin','administrator'].includes(String(window.arabskVerifiedRole||''))){
    arabskCloudMessage('Akses ditolak. Log masuk akaun guru yang telah diluluskan pentadbir.');return;
   }
