@@ -2950,4 +2950,28 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
  }catch(e){note.textContent='IDMI: '+(e.message||String(e));}
 })();
 </script>
+<script id="idmi-auto-open-login-v2">
+(function(){
+ function openLogin(){
+  if(!new URLSearchParams(location.search).has('idmi-login'))return;
+  var modal=document.getElementById('arabskCloudModal');
+  if(!modal)return false;
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+  modal.removeAttribute('hidden');
+  modal.style.setProperty('display','block','important');
+  modal.style.setProperty('visibility','visible','important');
+  modal.style.setProperty('opacity','1','important');
+  modal.style.setProperty('position','fixed','important');
+  modal.style.setProperty('inset','0','important');
+  modal.style.setProperty('z-index','2147483647','important');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  var field=document.getElementById('idmiLoginIdentity');
+  if(field)setTimeout(function(){field.focus({preventScroll:true});},150);
+  return true;
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){var n=0;var t=setInterval(function(){if(openLogin()||++n>40)clearInterval(t);},250);});
+ else {var n=0;var t=setInterval(function(){if(openLogin()||++n>40)clearInterval(t);},250);}
+})();
+</script>
 </body></html>
