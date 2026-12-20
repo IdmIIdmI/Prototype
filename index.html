@@ -2167,7 +2167,9 @@ document.getElementById('arabskCloudOpen').onclick=async()=>{
    if(!data?.session)throw new Error('Log masuk tidak menghasilkan sesi. Cuba semula.');
    arabskSession=data.session;
    arabskCloudMessage('Log masuk berjaya. Menyemak peranan akaun…');
-   document.getElementById('arabskCloudOpen')?.click();
+   const accountRouter=document.getElementById('arabskCloudOpen');
+   if(typeof accountRouter?.onclick!=='function')throw new Error('Fungsi semakan peranan belum tersedia.');
+   await accountRouter.onclick();
   }catch(e){arabskCloudMessage('Log masuk gagal: '+(e.message||String(e)));console.error('IDMI sign in:',e);}
   finally{idmiSignInButton.disabled=false;idmiSignInButton.textContent='LOG MASUK';}
  };
