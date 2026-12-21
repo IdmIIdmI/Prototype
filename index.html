@@ -3261,38 +3261,59 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
-<!-- IDMI REBUILD MODE: private direct-entry preview. -->
-<style id="idmi-rebuild-open-entry">
-  #arabskCloudModal, #arabskCloudOpen { display:none !important; }
+<!-- IDMI REBUILD MODE: clean teacher preview; no login ID/password UI. -->
+<style id="idmi-clean-teacher-preview">
+  #arabskCloudModal, #arabskCloudOpen, #arabskCloudStatus,
+  #schoolPanel .schoolTabs, #schoolPanel #schoolName { display:none !important; }
 </style>
-<script id="idmi-rebuild-direct-preview">
+<script id="idmi-clean-teacher-preview-init">
 (function(){
-  function enterPreview(){
+  function cleanAndOpen(){
     var panel=document.getElementById('schoolPanel');
-    if(!panel) return;
-    var modal=document.getElementById('arabskCloudModal');
-    var login=document.getElementById('arabskCloudOpen');
-    if(modal) modal.remove();
-    if(login) login.remove();
+    if(!panel) return false;
+
+    // Remove all visible login surfaces and school-setup prompts from this preview.
+    ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.remove();
+    });
+    var schoolName=document.getElementById('schoolName');
+    if(schoolName){
+      var prev=schoolName.previousElementSibling;
+      if(prev && prev.tagName==='LABEL') prev.remove();
+      schoolName.remove();
+    }
+    var intro=panel.querySelector(':scope > .schoolCard > p.schoolNote');
+    if(intro) intro.remove();
+
     panel.classList.remove('idmiLanding');
     panel.classList.add('idmiRoleView');
     panel.style.setProperty('display','block','important');
     panel.style.setProperty('visibility','visible','important');
     panel.style.setProperty('opacity','1','important');
     panel.style.setProperty('z-index','99999','important');
+
     var roleArea=document.getElementById('schoolRoleArea');
     if(roleArea) roleArea.style.setProperty('display','block','important');
     var menu=document.getElementById('menu');
     if(menu) menu.style.setProperty('display','none','important');
     document.body.classList.remove('menu-open');
     document.body.style.overflow='';
+
+    // Directly select the teacher view; do not invoke any login or auth handler.
+    try {
+      schoolRole='teacher';
+      if(typeof renderRole==='function') renderRole();
+    } catch(err) {
+      console.error('IDMI teacher preview:',err);
+      if(roleArea) roleArea.innerHTML='<section class="teacherWelcome"><h3>Ruang Guru</h3><p>Paparan guru tidak dapat dimuatkan: '+String(err.message||err).replace(/[&<>"]/g,'')+'</p></section>';
+    }
     var home=document.getElementById('idmiUniversalHome');
     if(home) home.style.display='inline-flex';
-    var teacherTab=panel.querySelector('[data-role="teacher"]');
-    if(teacherTab) teacherTab.click();
-    else if(typeof window.renderRole==='function') window.renderRole();
+    window.scrollTo({top:0,behavior:'instant'});
+    return true;
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enterPreview,{once:true});
-  else enterPreview();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cleanAndOpen,{once:true});
+  else cleanAndOpen();
+  window.addEventListener('load',cleanAndOpen,{once:true});
 })();
 </script>
