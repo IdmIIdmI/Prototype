@@ -94,7 +94,9 @@ const roster=await api('get_orbit_students',{class_id:rph.class_id}),student_ids
 if(!student_ids.length)throw Error('Tiada murid berdaftar dalam kelas RPH ini.');
 const objective=String(content.objectives).trim();
 const criteria=String(content.success_criteria||'').trim();
-const instructions='TUGASAN MURID — BERDASARKAN OBJEKTIF RPH\n\nOBJEKTIF PEMBELAJARAN (sasaran wajib):\n'+objective+'\n\nARAHAN TUGASAN:\nMurid hendaklah melaksanakan aktiviti berikut untuk mencapai objektif di atas. Setiap aktiviti mesti menghasilkan bukti bahawa objektif pembelajaran telah dicapai.\n'+activities.map((x,n)=>(n+1)+'. '+x).join('\n')+'\n\nSTANDARD PEMBELAJARAN: '+content.sp+'\n\nKRITERIA KEJAYAAN: '+(criteria||'Murid menunjukkan penguasaan objektif melalui hasil aktiviti yang dihantar.')+'\n\nPANDUAN SEMAKAN GURU: Nilai jawapan berdasarkan pencapaian objektif pembelajaran, bukan sekadar murid menghantar tugasan.';
+const themeData=dskpThemes.find(t=>t.key===content.topic);
+const wordList=String(themeData?.words||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,5);
+const instructions='TUGASAN BAHASA ARAB TAHUN 2\\nTema: '+(themeData?.name||content.topic)+'\\n\\nJom buat 3 aktiviti mudah!\\n\\n1. BACA DAN SEBUT\\nBaca 5 perkataan Arab di bawah. Sebut setiap perkataan 2 kali.\\n'+wordList.join('   •   ')+'\\n\\n2. PADANKAN\\nTulis maksud Bahasa Melayu bagi setiap perkataan dan padankan dengan betul.\\n\\n3. TULIS\\nPilih 3 perkataan Arab. Salin setiap perkataan sebanyak 2 kali dalam buku latihan.\\n\\nHantar gambar hasil kerja kepada cikgu. Minta bantuan cikgu jika tidak faham.';
 await api('create_idmi_assignment',{class_id:rph.class_id,lesson_plan_id:rph.id,activity:1,activity_index:0,activity_label:'Semua aktiviti RPH',title:objective.replace(/\s+/g,' ').slice(0,90)||'Tugasan RPH '+rph.lesson_date,instructions,student_ids});
 await loadBase();render();alert('Berjaya! Satu tugasan dihantar kepada '+student_ids.length+' murid kelas.');
 }catch(e){alert('Tugasan belum berjaya dijana: '+(e.message||e))}
@@ -152,7 +154,10 @@ const roster=await api('get_orbit_students',{class_id}),student_ids=(roster.stud
 if(!student_ids.length)throw Error('Kelas ini belum mempunyai murid berdaftar.');
 const activities=String(content.activities).split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)、])\s*/,'').trim()).filter(Boolean);
 if(!activities.length)throw Error('Aktiviti tugasan kosong.');
-const instructions='TUGASAN MURID DARJAH 2\n\nOBJEKTIF PEMBELAJARAN:\n'+content.objectives+'\n\nARAHAN:\nLaksanakan aktiviti berikut dan hantar jawapan atau hasil kerja kepada guru.\n'+activities.map((v,n)=>(n+1)+'. '+v).join('\n')+'\n\nSTANDARD PEMBELAJARAN: '+content.sp+'\n\nKRITERIA KEJAYAAN:\n'+(content.success_criteria||'Murid mencapai objektif pembelajaran melalui aktiviti yang diberikan.')+'\n\nPANDUAN SEMAKAN GURU: Semak jawapan berdasarkan objektif dan kriteria kejayaan.';
+const themeData=dskpThemes.find(t=>t.key===content.topic)||dskpThemes[Number($('rTopic').value)];
+const wordList=String(themeData?.words||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,5);
+const wordsText=wordList.join('   •   ');
+const instructions='TUGASAN BAHASA ARAB TAHUN 2\\nTema: '+(themeData?.name||content.topic)+'\\n\\nJom buat 3 aktiviti mudah!\\n\\n1. BACA DAN SEBUT\\nBaca 5 perkataan Arab di bawah. Sebut setiap perkataan 2 kali.\\n'+wordsText+'\\n\\n2. PADANKAN\\nLukis 5 gambar kecil atau tulis maksud Bahasa Melayu bagi setiap perkataan di atas. Padankan perkataan Arab dengan maksud yang betul.\\n\\n3. TULIS\\nPilih 3 perkataan Arab. Salin setiap perkataan sebanyak 2 kali dalam buku latihan.\\n\\nSEMAK SEBELUM HANTAR\\n□ Saya sudah membaca perkataan.\\n□ Saya sudah memadankan maksud.\\n□ Saya sudah menyalin 3 perkataan.\\n\\nHantar gambar hasil kerja kepada cikgu. Minta bantuan cikgu jika tidak faham.';
 await api('create_idmi_assignment',{class_id,lesson_date,rph_content:content,activity:1,activity_label:'Tugasan RPH — semua aktiviti',title:(content.topic+' · '+content.sp).slice(0,90)||'Tugasan Bahasa Arab Tahun 2',instructions,student_ids});
 rphPublishedKey=key;await loadBase();render();
 notice('rMsg','Berjaya! Satu tugasan terus dihantar kepada semua '+student_ids.length+' murid kelas. RPH tidak disimpan.');
