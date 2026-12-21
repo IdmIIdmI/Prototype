@@ -3261,8 +3261,33 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 })();
 </script>
 
-<!-- IDMI REBUILD MODE: public entry to the learning interface only; privileged admin/teacher/student actions remain authenticated by Supabase. -->
+<!-- IDMI REBUILD MODE: private local preview; no login form shown. -->
 <style id="idmi-rebuild-open-entry">
-  #arabskCloudModal { display: none !important; }
-  #arabskCloudOpen { display: none !important; }
+  #arabskCloudModal, #arabskCloudOpen { display: none !important; }
 </style>
+<script id="idmi-rebuild-direct-preview">
+(function(){
+  function enterPreview(){
+    var panel=document.getElementById('schoolPanel');
+    var modal=document.getElementById('arabskCloudModal');
+    var login=document.getElementById('arabskCloudOpen');
+    if(modal) modal.remove();
+    if(login) login.remove();
+    if(!panel) return;
+    panel.classList.remove('idmiLanding');
+    panel.classList.add('idmiRoleView');
+    panel.style.display='block';
+    var roleArea=document.getElementById('schoolRoleArea');
+    if(roleArea) roleArea.style.display='block';
+    var tabs=panel.querySelector('.schoolTabs');
+    if(tabs) tabs.style.display='grid';
+    var teacher=panel.querySelector('[data-role="teacher"]');
+    if(teacher) teacher.click();
+    var note=panel.querySelector('.schoolNote');
+    if(note && /log masuk menggunakan akaun sekolah/i.test(note.textContent||'')) note.remove();
+    document.body.classList.remove('menu-open');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',enterPreview,{once:true});
+  else enterPreview();
+})();
+</script>
