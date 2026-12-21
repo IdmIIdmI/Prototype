@@ -1830,6 +1830,7 @@ function setupIDMITeacherPages(){
  const dashboard=document.getElementById('idmiDashboard');
  if(dashboard)take(dashboard,1);
  const pager=document.createElement('div');pager.id='idmiTeacherPager';
+ const pagesWrap=document.createElement('div');pagesWrap.className='idmiTeacherPages';
  const pageEls=[];
  pages.forEach((pg,i)=>{
   const section=document.createElement('section');section.className='idmiTeacherPage'+(i===0?' active':'');section.dataset.page=String(i);section.setAttribute('aria-label',pg.title);
@@ -1845,9 +1846,8 @@ function setupIDMITeacherPages(){
  const jumps=document.createElement('div');jumps.className='pageJumps';
  pages.forEach((pg,i)=>{const b=document.createElement('button');b.type='button';b.dataset.jump=String(i);b.textContent=String(i+2);b.title=pg.title;jumps.appendChild(b)});
  pager.append(prev,title,next,home,jumps);
- host.append(...pageEls);
+ host.append(pagesWrap,pager);
  // Satu-satunya navigasi diletakkan selepas kandungan halaman, di bahagian bawah.
- host.appendChild(pager);
  let current=0;
  const render=()=>{
   pageEls.forEach((el,i)=>el.classList.toggle('active',i===current));
