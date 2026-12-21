@@ -80,7 +80,12 @@ $('page').innerHTML='<div class="card"><h2>Analisis pencapaian sebenar murid</h2
 window.idmiPublishSavedRph=async function(rphId){
 const rph=(lessonPlans||[]).find(x=>String(x.id)===String(rphId));
 if(!rph){alert('Rekod RPH tidak ditemui. Muat semula portal.');return}
-const existing=(assignments||[]).some(a=>String(a.lesson_plan_id||a.rph_id||'')===String(rphId));
+const existing=(assignments||[]).some(a=>{
+const raw=String(a.instructions||'');
+if(String(a.lesson_plan_id||a.rph_id||'')===String(rphId))return true;
+if(!raw.startsWith('IDMI_TASK_JSON:'))return false;
+try{return String(JSON.parse(raw.slice('IDMI_TASK_JSON:'.length)).metadata?.lesson_plan_id||'')===String(rphId)}catch(_){return false}
+});
 if(existing){alert('Tugasan untuk RPH ini sudah wujud.');return}
 const content=rph.content||{},activities=String(content.activities||'').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)、])\s*/,'').trim()).filter(Boolean);
 if(!String(content.objectives||'').trim()||!String(content.sp||'').trim()||!activities.length){alert('RPH ini perlu mempunyai objektif, SP dan sekurang-kurangnya satu aktiviti. RPH tidak diubah.');return}
