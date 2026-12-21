@@ -1848,10 +1848,20 @@ function setupIDMITeacherPages(){
  pager.append(prev,title,next,home,jumps);
  host.append(pagesWrap,pager);
  // RPH dan tugasan asal berada bersarang dalam pembungkus Kelas; pindahkan panel sebenar ke halaman masing-masing.
- const rphPanel=host.querySelector('#rphIntegratedWorkspace');
- if(rphPanel && !pageEls[5].contains(rphPanel))pageEls[5].appendChild(rphPanel);
- const taskPanel=host.querySelector('#rphTaskWorkspace');
- if(taskPanel && !pageEls[4].contains(taskPanel))pageEls[4].appendChild(taskPanel);
+ const rphPanel=document.getElementById('rphIntegratedWorkspace');
+ if(rphPanel){
+  pageEls[5].appendChild(rphPanel);
+  rphPanel.style.setProperty('display','block','important');
+  rphPanel.style.setProperty('visibility','visible','important');
+  rphPanel.style.setProperty('opacity','1','important');
+ }
+ const taskPanel=document.getElementById('rphTaskWorkspace');
+ if(taskPanel){
+  pageEls[4].appendChild(taskPanel);
+  taskPanel.style.setProperty('display','block','important');
+  taskPanel.style.setProperty('visibility','visible','important');
+  taskPanel.style.setProperty('opacity','1','important');
+ }
  // Satu-satunya navigasi diletakkan selepas kandungan halaman, di bahagian bawah.
  let current=0;
  const render=()=>{
