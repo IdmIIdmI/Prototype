@@ -2397,8 +2397,33 @@ document.getElementById('arabskOpenTeacherControl').onclick=()=>{
   finally{file.value='';}
  };
 
-// Paparan pertama fail ialah halaman rasmi IDMI (bukan menu kelas 3D).
-showIDMILanding();
+// IDMI: buka terus Ruang Guru untuk pratonton yang diminta.
+(function(){
+ const panel=document.getElementById('schoolPanel');
+ const area=document.getElementById('schoolRoleArea');
+ if(!panel||!area){console.error('IDMI: ruang guru tidak ditemui');return;}
+ panel.classList.remove('idmiLanding');
+ panel.classList.add('idmiRoleView');
+ panel.style.display='block';
+ const tabs=panel.querySelector('.schoolTabs');if(tabs)tabs.remove();
+ ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});
+ const schoolName=document.getElementById('schoolName');if(schoolName){const label=schoolName.previousElementSibling;if(label&&label.tagName==='LABEL')label.remove();schoolName.remove();}
+ Array.from(panel.querySelectorAll('p')).forEach(p=>{if(/log masuk menggunakan akaun sekolah/i.test(p.textContent||''))p.remove();});
+ const menu=document.getElementById('menu');if(menu)menu.style.display='none';
+ document.body.classList.remove('menu-open');
+ area.style.display='block';
+ schoolRole='teacher';
+ try{
+  renderSchoolUsers();
+  renderRole();
+  renderArabSKStudentRegistration();
+  mountIDMIOrbitForTeacher();
+  setupIDMITeacherPages();
+ }catch(e){
+  console.error('IDMI direct teacher render failed',e);
+  area.innerHTML='<section class="teacherWelcome"><h3>Ruang Guru</h3><p>Ralat: '+String(e&&e.message||e).replace(/[&<>]/g,'')+'</p></section>';
+ }
+})();
 
 </script>
 
@@ -3262,36 +3287,3 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 </script>
 
 
-<!-- IDMI REBUILD MODE: clean teacher preview; no login ID/password UI. -->
-<style id="idmi-clean-teacher-preview">
-#arabskCloudModal,#arabskCloudOpen,#arabskCloudStatus,#schoolPanel .schoolTabs,#schoolPanel #schoolName{display:none!important}
-#schoolPanel.idmiRoleView,#schoolPanel.idmiRoleView #schoolRoleArea{display:block!important;visibility:visible!important;opacity:1!important}
-</style>
-<script id="idmi-clean-teacher-preview-init">
-(function(){
- function boot(){
-  const panel=document.getElementById('schoolPanel'),area=document.getElementById('schoolRoleArea');
-  if(!panel||!area){setTimeout(boot,200);return;}
-  ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove();});
-  const tabs=panel.querySelector('.schoolTabs');if(tabs)tabs.remove();
-  const name=document.getElementById('schoolName');if(name){const label=name.previousElementSibling;if(label&&label.tagName==='LABEL')label.remove();name.remove();}
-  panel.classList.remove('idmiLanding');
-  panel.classList.add('idmiRoleView');
-  panel.style.setProperty('display','block','important');
-  area.style.setProperty('display','block','important');
-  const menu=document.getElementById('menu');if(menu)menu.style.display='none';
-  document.body.classList.remove('menu-open');
-  try{
-   schoolRole='teacher';
-   renderRole();
-   renderArabSKStudentRegistration();
-   mountIDMIOrbitForTeacher();
-   setupIDMITeacherPages();
-  }catch(e){
-   console.error('IDMI direct teacher view:',e);
-   area.innerHTML='<section class="teacherWelcome"><h3>Ruang Guru</h3><p>Ralat paparan: '+String(e.message||e).replace(/[&<>]/g,'')+'</p></section>';
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-})();
-</script>
