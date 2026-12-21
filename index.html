@@ -3264,32 +3264,36 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 
 <!-- IDMI REBUILD MODE: clean teacher preview; no login ID/password UI. -->
 <style id="idmi-clean-teacher-preview">
-  #arabskCloudModal, #arabskCloudOpen, #arabskCloudStatus,
-  #schoolPanel .schoolTabs, #schoolPanel #schoolName,
-  #schoolPanel .schoolNote { display:none !important; }
+#arabskCloudModal,#arabskCloudOpen,#arabskCloudStatus,#schoolPanel .schoolTabs,#schoolPanel #schoolName,#schoolPanel .schoolNote{display:none!important}
+#schoolPanel{display:block!important;visibility:visible!important;opacity:1!important}
+#schoolPanel .schoolCard{display:block!important;visibility:visible!important;opacity:1!important}
+#schoolRoleArea{display:block!important;visibility:visible!important;opacity:1!important;min-height:160px}
 </style>
 <script id="idmi-clean-teacher-preview-init">
 (function(){
-  function cleanAndOpen(){
-    var panel=document.getElementById('schoolPanel');
-    if(!panel) return false;
-    ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(function(id){
-      var el=document.getElementById(id); if(el) el.remove();
-    });
-    var tabs=panel.querySelector('.schoolTabs'); if(tabs) tabs.remove();
-    var schoolName=document.getElementById('schoolName');
-    if(schoolName){ var prev=schoolName.previousElementSibling; if(prev&&prev.tagName==='LABEL')prev.remove(); schoolName.remove(); }
-    Array.from(panel.querySelectorAll('p')).forEach(function(p){
-      if(/log masuk menggunakan akaun sekolah/i.test(p.textContent||'')) p.remove();
-    });
-    try { schoolRole='teacher'; } catch(e) {}
-    if(typeof renderRole==='function') renderRole();
-    panel.style.display='block';
-    var area=document.getElementById('schoolRoleArea'); if(area) area.style.display='block';
-    var menu=document.getElementById('idmiMenu'); if(menu) menu.style.display='none';
-    return true;
-  }
-  function start(){ if(cleanAndOpen())return; var n=0,t=setInterval(function(){if(cleanAndOpen()||++n>40)clearInterval(t);},250); }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
+ var tries=0,done=false;
+ function removeOldLogin(){
+  ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
+  var p=document.getElementById('schoolPanel');if(!p)return;
+  var tabs=p.querySelector('.schoolTabs');if(tabs)tabs.remove();
+  var n=document.getElementById('schoolName');if(n){var l=n.previousElementSibling;if(l&&l.tagName==='LABEL')l.remove();n.remove();}
+  Array.from(p.querySelectorAll('p')).forEach(function(x){if(/log masuk menggunakan akaun sekolah/i.test(x.textContent||''))x.remove();});
+ }
+ function boot(){
+  var panel=document.getElementById('schoolPanel'),area=document.getElementById('schoolRoleArea');
+  if(!panel||!area){if(++tries<80)return;return;}
+  removeOldLogin();
+  panel.style.setProperty('display','block','important');
+  area.style.setProperty('display','block','important');
+  try{
+   schoolRole='teacher';
+   if(typeof renderRole==='function')renderRole();
+   if(area.innerHTML.trim().length>20){done=true;return;}
+  }catch(err){console.error('IDMI preview render error:',err);area.innerHTML='<div class="schoolList"><h3>Ruang Guru belum dapat dimuatkan</h3><p>Sistem mengalami ralat paparan. Sila cuba muat semula.</p><small>'+String(err&&err.message||err)+'</small></div>';done=true;return;}
+  if(++tries<80){setTimeout(boot,300);}
+  else{area.innerHTML='<div class="schoolList"><h3>Ruang Guru</h3><p>Kandungan belum berjaya dimuatkan. Muat semula halaman.</p></div>';}
+ }
+ function start(){setTimeout(boot,250);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
