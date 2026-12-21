@@ -3265,7 +3265,8 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
 <!-- IDMI REBUILD MODE: clean teacher preview; no login ID/password UI. -->
 <style id="idmi-clean-teacher-preview">
   #arabskCloudModal, #arabskCloudOpen, #arabskCloudStatus,
-  #schoolPanel .schoolTabs, #schoolPanel #schoolName { display:none !important; }
+  #schoolPanel .schoolTabs, #schoolPanel #schoolName,
+  #schoolPanel .schoolNote { display:none !important; }
 </style>
 <script id="idmi-clean-teacher-preview-init">
 (function(){
@@ -3275,31 +3276,20 @@ window.IDMIAutoLetterLab={open,version:'1.10.59'};
     ['arabskCloudModal','arabskCloudOpen','arabskCloudStatus'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.remove();
     });
+    var tabs=panel.querySelector('.schoolTabs'); if(tabs) tabs.remove();
     var schoolName=document.getElementById('schoolName');
-    if(schoolName){
-      var prev=schoolName.previousElementSibling;
-      if(prev && prev.tagName==='LABEL') prev.remove();
-      schoolName.remove();
-    }
+    if(schoolName){ var prev=schoolName.previousElementSibling; if(prev&&prev.tagName==='LABEL')prev.remove(); schoolName.remove(); }
     Array.from(panel.querySelectorAll('p')).forEach(function(p){
       if(/log masuk menggunakan akaun sekolah/i.test(p.textContent||'')) p.remove();
     });
     try { schoolRole='teacher'; } catch(e) {}
     if(typeof renderRole==='function') renderRole();
     panel.style.display='block';
-    var area=document.getElementById('schoolRoleArea');
-    if(area) area.style.display='block';
-    var menu=document.getElementById('idmiMenu');
-    if(menu) menu.style.display='none';
+    var area=document.getElementById('schoolRoleArea'); if(area) area.style.display='block';
+    var menu=document.getElementById('idmiMenu'); if(menu) menu.style.display='none';
     return true;
   }
-  function start(){
-    if(cleanAndOpen()) return;
-    var n=0, timer=setInterval(function(){
-      if(cleanAndOpen() || ++n>40) clearInterval(timer);
-    },250);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
-  else start();
+  function start(){ if(cleanAndOpen())return; var n=0,t=setInterval(function(){if(cleanAndOpen()||++n>40)clearInterval(t);},250); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
