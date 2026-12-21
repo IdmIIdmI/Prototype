@@ -1847,6 +1847,11 @@ function setupIDMITeacherPages(){
  pages.forEach((pg,i)=>{const b=document.createElement('button');b.type='button';b.dataset.jump=String(i);b.textContent=String(i+2);b.title=pg.title;jumps.appendChild(b)});
  pager.append(prev,title,next,home,jumps);
  host.append(pagesWrap,pager);
+ // RPH dan tugasan asal berada bersarang dalam pembungkus Kelas; pindahkan panel sebenar ke halaman masing-masing.
+ const rphPanel=host.querySelector('#rphIntegratedWorkspace');
+ if(rphPanel && !pageEls[5].contains(rphPanel))pageEls[5].appendChild(rphPanel);
+ const taskPanel=host.querySelector('#rphTaskWorkspace');
+ if(taskPanel && !pageEls[4].contains(taskPanel))pageEls[4].appendChild(taskPanel);
  // Satu-satunya navigasi diletakkan selepas kandungan halaman, di bahagian bawah.
  let current=0;
  const render=()=>{
