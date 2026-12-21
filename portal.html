@@ -80,15 +80,17 @@ $('page').innerHTML='<div class="card"><h2>Analisis pencapaian sebenar murid</h2
 window.idmiPublishSavedRph=async function(rphId){
 const rph=(lessonPlans||[]).find(x=>String(x.id)===String(rphId));
 if(!rph){alert('Rekod RPH tidak ditemui. Muat semula portal.');return}
-const existing=(assignments||[]).some(a=>String(a.instructions||'').includes('"lesson_plan_id":"'+rphId+'"'));
+const existing=(assignments||[]).some(a=>String(a.lesson_plan_id||a.rph_id||'')===String(rphId));
 if(existing){alert('Tugasan untuk RPH ini sudah wujud.');return}
 const content=rph.content||{},activities=String(content.activities||'').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)、])\s*/,'').trim()).filter(Boolean);
 if(!String(content.objectives||'').trim()||!String(content.sp||'').trim()||!activities.length){alert('RPH ini perlu mempunyai objektif, SP dan sekurang-kurangnya satu aktiviti. RPH tidak diubah.');return}
 try{
 const roster=await api('get_orbit_students',{class_id:rph.class_id}),student_ids=(roster.students||[]).map(x=>x.id).filter(Boolean);
 if(!student_ids.length)throw Error('Tiada murid berdaftar dalam kelas RPH ini.');
-const instructions='Objektif pembelajaran: '+content.objectives+'\nStandard pembelajaran: '+content.sp+'\nSemua aktiviti RPH:\n'+activities.map((x,n)=>(n+1)+'. '+x).join('\n')+'\nKriteria kejayaan: '+(content.success_criteria||'Rujuk objektif pembelajaran.');
-await api('create_idmi_assignment',{class_id:rph.class_id,lesson_plan_id:rph.id,activity:1,activity_index:0,activity_label:'Semua aktiviti RPH',title:[content.topic,content.sp].filter(Boolean).join(' · ')||'Tugasan RPH '+rph.lesson_date,instructions,student_ids});
+const objective=String(content.objectives).trim();
+const criteria=String(content.success_criteria||'').trim();
+const instructions='TUGASAN MURID — BERDASARKAN OBJEKTIF RPH\n\nOBJEKTIF PEMBELAJARAN (sasaran wajib):\n'+objective+'\n\nARAHAN TUGASAN:\nMurid hendaklah melaksanakan aktiviti berikut untuk mencapai objektif di atas. Setiap aktiviti mesti menghasilkan bukti bahawa objektif pembelajaran telah dicapai.\n'+activities.map((x,n)=>(n+1)+'. '+x).join('\n')+'\n\nSTANDARD PEMBELAJARAN: '+content.sp+'\n\nKRITERIA KEJAYAAN: '+(criteria||'Murid menunjukkan penguasaan objektif melalui hasil aktiviti yang dihantar.')+'\n\nPANDUAN SEMAKAN GURU: Nilai jawapan berdasarkan pencapaian objektif pembelajaran, bukan sekadar murid menghantar tugasan.';
+await api('create_idmi_assignment',{class_id:rph.class_id,lesson_plan_id:rph.id,activity:1,activity_index:0,activity_label:'Semua aktiviti RPH',title:objective.replace(/\s+/g,' ').slice(0,90)||'Tugasan RPH '+rph.lesson_date,instructions,student_ids});
 await loadBase();render();alert('Berjaya! Satu tugasan dihantar kepada '+student_ids.length+' murid kelas.');
 }catch(e){alert('Tugasan belum berjaya dijana: '+(e.message||e))}
 };
