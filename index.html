@@ -1471,6 +1471,25 @@ async function rphArabicDoc(){
  const blob=await Packer.toBlob(doc);
  if(!blob||blob.size<1500){alert('تعذر إنشاء ملف Word كامل. حاول مرة أخرى.');return;}
  // Use a plain ASCII filename for reliable Android/Chrome download handling.
+ const taskClassObj=schoolData.classes.find(x=>x.name===cl&&x.teacherCode===teacher?.code);
+ if(!taskClassObj?.cloudId){alert('Kelas ini belum disegerakkan ke IDMI. Segerakkan kelas dahulu sebelum menjana RPH dan tugasan.');return;}
+ const existingRphTask=schoolData.tasks.find(t=>t.teacherCode===teacher.code&&t.className===cl&&String(t.sp||'')===String(sp)&&String(t.rphDate||'')===String(date));
+ if(!existingRphTask){
+  const taskTitle=(document.getElementById('taskAssignmentTitle')?.value||document.getElementById('taskTitle')?.value||'').trim();
+  const instructions=(document.getElementById('taskInstructions')?.value||'').trim();
+  const successCriteria=(document.getElementById('taskSuccess')?.value||'').trim();
+  const note=(document.getElementById('taskNote')?.value||'').trim();
+  const labels={1:'Sebutan perkataan',2:'Sebut dan bina ayat',3:'Soal jawab: Apa ini?',4:'Nombor 1–20',5:'Kuiz'};
+  const generateButton=document.getElementById('generateRph');
+  if(generateButton){generateButton.disabled=true;generateButton.textContent='MENYIMPAN RPH & TUGASAN…';}
+  try{
+   const out=await idmiTaskApi('create_idmi_assignment',{class_id:taskClassObj.cloudId,title:taskTitle,activity:Number(activityCode),activity_label:labels[Number(activityCode)]||'Aktiviti pembelajaran',curriculum:document.getElementById('taskCurriculum')?.value||'',theme:document.getElementById('taskTheme')?.value||'',sk:d.sk,sp:d.sp,objective:objectiveInput,instructions,success_criteria:successCriteria,note});
+   const a=out.assignment||{};
+   schoolData.tasks.push({id:String(a.id),cloudId:String(a.id),teacherCode:teacher.code,className:cl,title:taskTitle,activity:Number(activityCode),activityLabel:labels[Number(activityCode)]||'Aktiviti pembelajaran',curriculum:document.getElementById('taskCurriculum')?.value||'',theme:document.getElementById('taskTheme')?.value||'',sk:d.sk,sp:d.sp,objective:objectiveInput,instructions,successCriteria,note,rphDate:date,createdAt:a.created_at||new Date().toISOString()});
+   saveSchool();
+  }catch(e){alert('RPH belum dijana kerana tugasan kelas gagal disimpan: '+(e.message||String(e)));return;}
+  finally{if(generateButton){generateButton.disabled=false;generateButton.textContent='⬇ Jana RPH & tugasan kelas (Word)';}}
+ }
  const fileName=`RPH_Bahasa_Arab_Tahun_2_${date}.docx`;
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
@@ -1596,7 +1615,7 @@ function renderRole(){if(!roleArea){console.error('IDMI: schoolRoleArea tiada da
 </select>
 <div class="schoolList"><b dir="rtl">الحُضُورُ · Kehadiran murid</b><div id="rphAttendance"><p class="small">Pilih kelas untuk memaparkan senarai murid.</p></div></div>
 <div class="schoolNote" id="rphReflectionStatus" dir="rtl">سَيُعِدُّ النِّظَامُ التَّأَمُّلَ بَعْدَ إِرْسَالِ التَّلَامِيذِ لِلْوَاجِبَاتِ وَتَسْجِيلِ النَّتَائِجِ. تُحَلَّلُ حَالِيًّا سِجِلَّاتُ هَذَا الْجِهَازِ فَقَطْ.</div>
-<button class="schoolBtn" id="generateRph">⬇ Jana RPH (Word)</button>
+<button class="schoolBtn" id="generateRph">⬇ Jana RPH & tugasan kelas (Word)</button>
 <p class="schoolNote" dir="rtl">يُنشَأُ مُسْتَنَدُ Word بِاللُّغَةِ الْعَرَبِيَّةِ كَامِلًا، وَيُبْنَى التَّأَمُّلُ عَلَى نَتَائِجِ التَّلَامِيذِ الْمَحْفُوظَةِ.</p>
 </div>
 <div class="schoolList" id="rphTaskWorkspace" style="border:2px solid #d2b66d;background:linear-gradient(145deg,#fffaf0,#fff)">
