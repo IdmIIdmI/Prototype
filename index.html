@@ -1398,12 +1398,14 @@ async function rphArabicDoc(){
  const end=document.getElementById('rphEnd')?.value;
  const sp=document.getElementById('taskSP')?.value;
  const d=ar2FindSP(sp);
+ const objectiveInput=(document.getElementById('taskObjective')?.value||'').trim();
  const themeCode=document.getElementById('taskTheme')?.selectedIndex??0;
  const activityCode=document.getElementById('taskActivity')?.value||'1';
  const classObj=schoolData.classes.find(x=>x.name===cl&&x.teacherCode===teacher?.code);
  const roster=(classObj?.studentCodes||[]).map(id=>schoolData.users.find(u=>u.code===id)).filter(Boolean);
  const statuses=[...document.querySelectorAll('#rphAttendance [data-rph-att]')];
  if(!date||!cl||!d){alert('يرجى اختيار التاريخ والصف ومعيار التعلم.');return;}
+ if(!objectiveInput){alert('Sila lengkapkan objektif pembelajaran sebelum menjana RPH.');document.getElementById('taskObjective')?.focus();return;}
  if(!roster.length){alert('لا يوجد تلاميذ في هذا الصف.');return;}
  if(!statuses.length){alert('لا يوجد تلاميذ في هذا الصف.');return;}
  if(!start||!end||end<=start){alert('يجب أن يكون وقت الانتهاء بعد وقت البداية.');return;}
@@ -1415,7 +1417,7 @@ async function rphArabicDoc(){
  const activityAr=({'1':'نُطْقُ الْمُفْرَدَاتِ','2':'نُطْقُ الْمُفْرَدَاتِ وَتَكْوِينُ الْجُمَلِ','3':'السُّؤَالُ وَالْجَوَابُ: مَا هَذَا؟','4':'الأَعْدَادُ مِنْ وَاحِدٍ إِلَى عِشْرِينَ','5':'التَّدْرِيبَاتُ وَالاخْتِبَارُ'})[activityCode]||'التَّدْرِيبَاتُ اللُّغَوِيَّةُ';
  const skArabic={'1.1':'الاستماع إلى أصوات الحروف الهجائية وتمييزها ونطقها','1.2':'الاستماع إلى المقاطع الصوتية ونطقها في مواقع الكلمة المختلفة','1.3':'الاستماع إلى المفردات ونطقها وفق الموضوعات المحددة','1.4':'الاستماع إلى العبارات ونطقها وفق الموضوعات المحددة','1.5':'الاستماع إلى الأعداد من أحد عشر إلى عشرين ونطقها','2.1':'قراءة الحروف الهجائية في مواقعها المختلفة قراءة صحيحة','2.2':'قراءة المقاطع الصوتية في الكلمات قراءة صحيحة','2.3':'قراءة المفردات وفق الموضوعات المحددة قراءة صحيحة','2.4':'قراءة العبارات وفق الموضوعات المحددة قراءة صحيحة','2.5':'قراءة الأعداد من أحد عشر إلى عشرين قراءة صحيحة','3.1':'نسخ الحروف الهجائية متصلة ومنفصلة نسخًا صحيحًا','3.2':'نسخ المقاطع الصوتية في الكلمات نسخًا صحيحًا','3.3':'نسخ المفردات وفق الموضوعات المحددة نسخًا صحيحًا','3.4':'نسخ العبارات وفق الموضوعات المحددة نسخًا صحيحًا','3.5':'نسخ الأعداد من أحد عشر إلى عشرين نسخًا صحيحًا'};
  const spArabic={'1.1.1':'تقليد أصوات الحروف المسموعة وتكرارها ونطقها','1.1.2':'تحديد أصوات الحروف المسموعة','1.1.3':'التمييز بين أصوات الحروف المسموعة','1.1.4':'تكوين الحروف المسموعة','1.2.1':'تقليد المقاطع المسموعة وتكرارها ونطقها','1.2.2':'تحديد المقاطع المسموعة','1.2.3':'التمييز بين المقاطع المسموعة','1.3.1':'تقليد المفردات وتكرارها ونطقها','1.3.2':'حفظ المفردات المسموعة وتسميعها','1.3.3':'تحديد المفردات المسموعة','1.3.4':'التمييز بين المفردات المسموعة','1.3.5':'تكوين المفردات من الحروف المسموعة','1.3.6':'إنتاج ملصق ودفتر قصاصات للمفردات المسموعة','1.4.1':'الاستماع إلى العبارات وتقليدها وتكرارها ونطقها بالتنغيم الصحيح','1.4.2':'حفظ العبارات المسموعة وتسميعها','1.4.3':'تحديد العبارات المسموعة','1.4.4':'التمييز بين العبارات المسموعة','1.4.5':'تمثيل العبارات المسموعة تمثيلًا عفويًا','1.5.1':'الاستماع إلى الأعداد وتكرارها ونطقها','1.5.2':'ترتيب الأعداد المسموعة شفهيًا','1.5.3':'التمييز بين الأعداد المسموعة','1.5.4':'تسميع الأعداد المحفوظة والعد من ١١ إلى ٢٠','2.3.1':'تقليد المفردات وتكرارها وقراءتها','2.3.2':'تهجئة المفردات','2.3.3':'تحديد المفردات المقروءة','2.3.4':'التمييز بين المفردات المقروءة','2.4.1':'تقليد العبارات وتكرارها وقراءتها بالتنغيم الصحيح','2.5.1':'تقليد الأعداد وتكرارها وقراءتها','3.1.1':'نسخ الحروف الهجائية متصلة ومنفصلة نسخًا صحيحًا','3.2.1':'نسخ المقاطع الصوتية في الكلمات نسخًا صحيحًا','3.3.1':'نسخ المفردات وفق الموضوعات المحددة نسخًا صحيحًا','3.4.1':'نسخ العبارات وفق الموضوعات المحددة نسخًا صحيحًا','3.5.1':'نسخ الأعداد من ١١ إلى ٢٠ نسخًا صحيحًا'};
- const objective='أن يكون التلميذ قادرًا على '+(spArabic[sp]||'أداء المهارة اللغوية المحددة')+'، وأن ينجز خمسة تدريبات على الأقل بنجاح.';
+ const objective=objectiveInput;
  const steps=sp.startsWith('1.')?['يستمع التلميذ إلى النموذج الصوتي للكلمات أو الحروف.','يكرر التلميذ ما يسمعه مرتين على الأقل.','ينطق التلميذ العناصر المستهدفة نطقًا واضحًا.','يحدد التلميذ الإجابة الصحيحة في النشاط التفاعلي.']:sp.startsWith('2.')?['ينظر التلميذ إلى الحروف أو الكلمات المعروضة.','يقرأ التلميذ العناصر المستهدفة قراءة جهرية.','يطابق التلميذ الكلمات بالصور المناسبة.','ينجز التلميذ التدريبات القرائية المحددة.']:['يلاحظ التلميذ نموذج الكتابة المعروض.','ينسخ التلميذ الحروف أو الكلمات وفق النموذج.','يراعي التلميذ اتجاه الكتابة وشكل الحروف واتصالها.','يراجع التلميذ عمله ويصحح الأخطاء.'];
  const relatedTasks=schoolData.tasks.filter(t=>t.teacherCode===teacher?.code&&t.className===cl&&String(t.sp||'')===String(sp));
  const relatedTaskIds=new Set(relatedTasks.map(t=>t.id));
@@ -1425,11 +1427,14 @@ async function rphArabicDoc(){
  const submittedStudents=new Set(submitted.map(r=>r.studentCode));
  const mastered=submitted.filter(r=>r.mark!==null&&r.total>0&&Number(r.mark)/Number(r.total)>=0.8);
  const needsSupport=submitted.filter(r=>r.mark!==null&&r.total>0&&Number(r.mark)/Number(r.total)<0.8);
+ const presentCount=attendance.filter(a=>a.status==='Hadir').length;
+ const absentCount=attendance.length-presentCount;
+ const attendanceReflection=`الْحُضُورُ: ${presentCount}، وَالْغِيَابُ: ${absentCount} مِنْ أَصْلِ ${attendance.length} تِلْمِيذًا.`;
  let reflection='';
- if(!submitted.length){reflection='لَمْ تُرْسَلْ أَيُّ وَاجِبَاتٍ بَعْدُ؛ لِذَلِكَ لَمْ يُعِدَّ النِّظَامُ تَأَمُّلًا نِهَائِيًّا. يُرْجَى انْتِظَارُ إِرْسَالِ التَّلَامِيذِ لِلْوَاجِبَاتِ وَتَسْجِيلِ النَّتَائِجِ.';}
- else if(submittedStudents.size<roster.length){reflection=`أَرْسَلَ ${submittedStudents.size} مِنْ أَصْلِ ${roster.length} تِلْمِيذًا الْوَاجِبَاتِ. هَذَا تَقْيِيمٌ مُؤَقَّتٌ. ${mastered.length} تِلْمِيذًا حَقَّقُوا مُسْتَوَى إِتْقَانٍ لَا يَقِلُّ عَنْ ٨٠٪، وَ${needsSupport.length} تِلْمِيذًا يَحْتَاجُونَ إِلَى دَعْمٍ إِضَافِيٍّ. يَنْبَغِي مُتَابَعَةُ بَقِيَّةِ التَّلَامِيذِ قَبْلَ اعْتِمَادِ التَّأَمُّلِ النِّهَائِيِّ.`;}
- else if(submitted.some(r=>r.mark===null)){reflection=`أَرْسَلَ جَمِيعُ التَّلَامِيذِ الْوَاجِبَاتِ. لَكِنْ بَعْضَ الْوَاجِبَاتِ لَا تَحْتَوِي عَلَى دَرَجَةٍ آليَّةٍ. يَجِبُ عَلَى الْمُعَلِّمِ مُرَاجَعَةُ الأَدِلَّةِ وَاسْتِكْمَالُ التَّقْوِيمِ قَبْلَ اعْتِمَادِ التَّأَمُّلِ.`;}
- else {reflection=`أَرْسَلَ جَمِيعُ التَّلَامِيذِ الْوَاجِبَاتِ. حَقَّقَ ${mastered.length} تِلْمِيذًا مُسْتَوَى إِتْقَانٍ لَا يَقِلُّ عَنْ ٨٠٪، وَيَحْتَاجُ ${needsSupport.length} تِلْمِيذًا إِلَى تَدْرِيبٍ وَدَعْمٍ إِضَافِيٍّ. سَيُقَدِّمُ الْمُعَلِّمُ أَنْشِطَةً عِلَاجِيَّةً لِمَنْ لَمْ يُتْقِنُوا الْمَهَارَةَ، وَأَنْشِطَةً إِثْرَائِيَّةً لِلْمُتْقِنِينَ.`;}
+ if(!submitted.length){reflection=attendanceReflection+' لَمْ تُسَجَّلْ نَتَائِجُ الْوَاجِبَاتِ بَعْدُ؛ لِذَلِكَ يَجِبُ عَلَى الْمُعَلِّمِ تَقْيِيمُ تَحَقُّقِ الْأَهْدَافِ بَعْدَ الدَّرْسِ.';}
+ else if(submittedStudents.size<roster.length){reflection=attendanceReflection+` أَرْسَلَ ${submittedStudents.size} مِنْ أَصْلِ ${roster.length} تِلْمِيذًا الْوَاجِبَاتِ. حَقَّقَ ${mastered.length} تِلْمِيذًا مُسْتَوَى إِتْقَانٍ لَا يَقِلُّ عَنْ ٨٠٪، وَيَحْتَاجُ ${needsSupport.length} تِلْمِيذًا إِلَى دَعْمٍ. يَجِبُ مُتَابَعَةُ بَقِيَّةِ التَّلَامِيذِ قَبْلَ اعْتِمَادِ التَّأَمُّلِ.`;}
+ else if(submitted.some(r=>r.mark===null)){reflection=attendanceReflection+' أَرْسَلَ التَّلَامِيذُ الْوَاجِبَاتِ، لَكِنَّ بَعْضَهَا لَا يَحْتَوِي عَلَى دَرَجَةٍ آليَّةٍ. يَجِبُ عَلَى الْمُعَلِّمِ مُرَاجَعَةُ الأَدِلَّةِ وَاسْتِكْمَالُ التَّقْوِيمِ.';}
+ else {reflection=attendanceReflection+` حَقَّقَ ${mastered.length} تِلْمِيذًا مُسْتَوَى إِتْقَانٍ لَا يَقِلُّ عَنْ ٨٠٪، وَيَحْتَاجُ ${needsSupport.length} تِلْمِيذًا إِلَى تَدْرِيبٍ وَدَعْمٍ إِضَافِيٍّ. سَيُقَدِّمُ الْمُعَلِّمُ أَنْشِطَةً عِلَاجِيَّةً لِمَنْ لَمْ يُتْقِنُوا الْمَهَارَةَ، وَأَنْشِطَةً إِثْرَائِيَّةً لِلْمُتْقِنِينَ.`;}
  const rs=document.getElementById('rphReflectionStatus');if(rs)rs.textContent=reflection;
  const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=window.docx;
  const paras=[];
@@ -1576,7 +1581,7 @@ function renderRole(){if(!roleArea){console.error('IDMI: schoolRoleArea tiada da
 <option value="أعضاء الجسم · Anggota badan">أعضاء الجسم · Anggota badan</option>
 </select>
 <label>Standard Kandungan (SK)</label>
-<input type="hidden" id="taskSK" value="1.3">
+<input type="text" id="taskSK" class="schoolField" value="1.3" readonly aria-label="Kod Standard Kandungan">
 <div class="schoolNote" id="taskSKText">Standard Kandungan akan dipaparkan berdasarkan SP.</div>
 <label>Standard Pembelajaran (SP)</label>
 <select id="taskSP" class="schoolField">${AR2_DSKP.flatMap(k=>k[2].map(sp=>`<option value="${sp[0]}">${sp[0]} · ${sp[1]}</option>`)).join('')}</select>
