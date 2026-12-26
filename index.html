@@ -2077,6 +2077,24 @@ async function idmiLoadTeacherProgress() {
  try {
   const classResult=await idmiTaskApi("get_teacher_classes");
   const teacherClasses=Array.isArray(classResult.classes)?classResult.classes:[];
+  // Populate class selectors immediately; student-progress is a separate request.
+  const activeTeacherCode=String(document.getElementById("activeTeacher")?.value||"");
+  const cloudClasses=teacherClasses.map(c=>({id:String(c.id),cloudId:String(c.id),name:String(c.label||c.name||c.class_name||c.className||"Kelas"),teacherCode:activeTeacherCode,studentCodes:[]}));
+  const cloudClassIdsEarly=new Set(cloudClasses.map(c=>String(c.cloudId)));
+  schoolData.classes=schoolData.classes.filter(c=>!c.cloudId||!cloudClassIdsEarly.has(String(c.cloudId)));
+  schoolData.classes.push(...cloudClasses);
+  const fillRphClasses=()=>{
+   const owned=schoolData.classes.filter(c=>String(c.teacherCode)===activeTeacherCode);
+   ["rphClass","taskClass","reportClass"].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const previous=el.value;
+    el.innerHTML='<option value="">Pilih kelas</option>'+owned.map(c=>'<option value="'+escSchool(c.name)+'">'+escSchool(c.name)+'</option>').join("");
+    if(owned.some(c=>c.name===previous))el.value=previous;
+    else if(owned.length===1)el.value=owned[0].name;
+   });
+   if(typeof rphDrawAttendance==="function")rphDrawAttendance();
+  };
+  fillRphClasses();
   const result=await idmiTaskApi("get_student_progress");
   const rows=Array.isArray(result.students)?result.students:[];
   const cloudUsers=rows.map(p=>({name:String(p.name||"Murid"),code:String(p.code||p.id),role:"student",cloudId:String(p.id),classLabel:String(p.classLabel||"")}));
@@ -2091,12 +2109,7 @@ async function idmiLoadTeacherProgress() {
   const cloudClassIds=new Set(byId.keys());
   schoolData.classes=schoolData.classes.filter(c=>!c.cloudId||!cloudClassIds.has(String(c.cloudId)));
   schoolData.classes.push(...byId.values());
-  // Refresh class selectors after asynchronous cloud hydration so RPH attendance is not left empty.
-  const activeTeacherCode=String(document.getElementById("activeTeacher")?.value||"");
-  const activeClasses=schoolData.classes.filter(c=>String(c.teacherCode)===activeTeacherCode);
-  const fillClassSelect=(id,placeholder)=>{const el=document.getElementById(id);if(!el)return;const previous=el.value;el.innerHTML=(placeholder?'<option value="">Pilih kelas</option>':'')+activeClasses.map(c=>'<option value="'+escSchool(c.name)+'">'+escSchool(c.name)+'</option>').join("");if(activeClasses.some(c=>c.name===previous))el.value=previous;else if(activeClasses.length===1)el.value=activeClasses[0].name;};
-  fillClassSelect("rphClass",true);fillClassSelect("taskClass",true);fillClassSelect("reportClass",true);
-  if(typeof rphDrawAttendance==="function")rphDrawAttendance();
+  fillRphClasses();
   window.idmiCloudProgress=rows;
   renderIDMIDashboard();renderStudentMonitoring();
   const stats=document.querySelectorAll(".teacherStats strong");
