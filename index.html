@@ -1414,8 +1414,7 @@ async function rphArabicDoc(){
  const statuses=[...document.querySelectorAll('#rphAttendance [data-rph-att]')];
  if(!date||!cl||!d){alert('يرجى اختيار التاريخ والصف ومعيار التعلم.');return;}
  if(!objectiveInput){alert('Sila lengkapkan objektif pembelajaran sebelum menjana RPH.');document.getElementById('taskObjective')?.focus();return;}
- if(!roster.length){alert('لا يوجد تلاميذ في هذا الصف.');return;}
- if(!statuses.length){alert('لا يوجد تلاميذ في هذا الصف.');return;}
+ // RPH Word boleh dijana walaupun senarai murid atau kehadiran belum disegerakkan.
  if(!start||!end||end<=start){alert('يجب أن يكون وقت الانتهاء بعد وقت البداية.');return;}
  if(!window.docx){alert('تعذر تحميل مكتبة إنشاء مستند Word. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.');return;}
  const attendance=statuses.map(x=>({name:roster[Number(x.dataset.rphAtt)]?.name||'',status:x.dataset.status||'Hadir'}));
